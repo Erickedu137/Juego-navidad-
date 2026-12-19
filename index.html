@@ -6,7 +6,7 @@
 <title>100 Navideños Dijeron</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.18.0/dist/mqtt.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 /* =====================================================================
@@ -417,7 +417,63 @@ const limpio = (s,n) => String(s ?? '').replace(/\s+/g,' ').trim().slice(0,n);
 const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 const codigoNuevo = () => { const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let c=''; for(let i=0;i<4;i++) c+=a[Math.floor(Math.random()*a.length)]; return c; };
 const pinNuevo = () => String(Math.floor(1000+Math.random()*9000));
-const PEER_OPTS = { debug:0, config:{ iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'}] } };
+/* ---------- red: los mensajes viajan por servidores MQTT públicos (sin conexión directa) ----------
+   Se conecta a varios servidores a la vez y manda cada mensaje por todos; el que llegue primero cuenta.
+   Así funciona aunque los celulares estén en datos móviles y la tele en wifi. */
+const BROKERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://public:public@public.cloud.shiftr.io'];
+const RAIZ = 'cien-navidenos-26/';
+const azar = () => Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
+class Emisor { constructor(){ this._h={}; } on(e,f){ (this._h[e]=this._h[e]||[]).push(f); } emit(e,...a){ (this._h[e]||[]).slice().forEach(f=>{ try{ f(...a); }catch(x){ console.error(x); } }); } }
+class RedConn extends Emisor {
+  constructor(peer, otro, cid){ super(); this.peer=peer; this.otro=otro; this.cid=cid; this.open=false; this.cerrada=false; this.sOut=0; this.sIn=-1; this.ultimo=Date.now(); }
+  send(d){ if (!this.open) throw new Error('cerrada'); this.peer._pub(this.otro, {k:'d', cid:this.cid, s:++this.sOut, d}); }
+  close(){ if (this.cerrada) return; this.peer._pub(this.otro, {k:'x', cid:this.cid}); this._cerrar(); }
+  _cerrar(){ if (this.cerrada) return; this.cerrada=true; this.open=false; clearTimeout(this._t); clearInterval(this._iv); delete this.peer.conns[this.cid]; this.emit('close'); }
+}
+class RedPeer extends Emisor {
+  constructor(id){
+    super(); this.id = typeof id==='string' ? id : 'j'+azar(); this.conns={}; this.open=false; this.destroyed=false; this.vistos=new Map(); this.clientes=[];
+    if (!window.mqtt) { setTimeout(()=>this.emit('error',{type:'network'}),0); return; }
+    BROKERS.forEach(url => { try {
+      const c = mqtt.connect(url, {clientId:'cn_'+azar(), clean:true, connectTimeout:10000, reconnectPeriod:2500, keepalive:30, protocolVersion:4});
+      c.on('connect', () => { c.subscribe(RAIZ+this.id, {qos:0}); if (!this.open) { this.open=true; clearTimeout(this._tAbrir); this.emit('open', this.id); } });
+      c.on('message', (t, buf) => this._llega(buf));
+      c.on('error', () => {});
+      this.clientes.push(c);
+    } catch(e){} });
+    this._tAbrir = setTimeout(() => { if (!this.open && !this.destroyed) this.emit('error', {type:'network'}); }, 15000);
+    this._lat = setInterval(() => this._latido(), 4000);
+  }
+  get conectado(){ return this.clientes.some(c=>c.connected); }
+  _pub(to, m){ m.f=this.id; m.mid=azar(); const s=JSON.stringify(m); this.clientes.forEach(c => { if (c.connected) try{ c.publish(RAIZ+to, s, {qos:0}); }catch(e){} }); }
+  _llega(buf){
+    let m; try{ m = JSON.parse(typeof buf==='string' ? buf : new TextDecoder().decode(buf)); }catch(e){ return; }
+    if (!m || !m.mid || this.vistos.has(m.mid)) return;
+    this.vistos.set(m.mid, 1); if (this.vistos.size > 4000) this.vistos = new Map([...this.vistos].slice(-2000));
+    const c = this.conns[m.cid];
+    if (m.k==='c') {
+      if (c) { this._pub(m.f, {k:'a', cid:m.cid}); return; }
+      const n = new RedConn(this, m.f, m.cid); n.open=true; this.conns[m.cid]=n;
+      this._pub(m.f, {k:'a', cid:m.cid});
+      this.emit('connection', n); setTimeout(()=>n.emit('open'), 0); return;
+    }
+    if (!c) { if (m.k==='d' || m.k==='p') this._pub(m.f, {k:'x', cid:m.cid}); return; }
+    c.ultimo = Date.now();
+    if (m.k==='a') { if (!c.open && !c.cerrada) { c.open=true; clearTimeout(c._t); clearInterval(c._iv); c.emit('open'); } }
+    else if (m.k==='d') { if (m.s <= c.sIn) return; c.sIn = m.s; c.emit('data', m.d); }
+    else if (m.k==='x') c._cerrar();
+  }
+  connect(otro){
+    const cid = azar(), c = new RedConn(this, otro, cid); this.conns[cid] = c;
+    const pedir = () => { if (!c.open && !c.cerrada) this._pub(otro, {k:'c', cid}); };
+    pedir(); c._iv = setInterval(pedir, 1500);
+    c._t = setTimeout(() => { if (!c.open) { c._cerrar(); this.emit('error', {type:'peer-unavailable'}); } }, 10000);
+    return c;
+  }
+  _latido(){ const ahora=Date.now(); Object.values(this.conns).forEach(c => { if (!c.open) return; this._pub(c.otro, {k:'p', cid:c.cid}); if (ahora - c.ultimo > 16000) c._cerrar(); }); }
+  reconnect(){}
+  destroy(){ this.destroyed=true; clearTimeout(this._tAbrir); clearInterval(this._lat); Object.values(this.conns).forEach(c=>c.close()); setTimeout(()=>this.clientes.forEach(c=>{ try{ c.end(true); }catch(e){} }), 300); }
+}
 const multDe = (qi, orden) => { const q = PREGUNTAS[qi]; if (q && [1,2,3].includes(q.x)) return q.x; return orden < 3 ? 1 : orden === 3 ? 2 : 3; };
 const nombreMult = m => m===3 ? 'TRIPLE' : m===2 ? 'DOBLE' : 'SIMPLE';
 
@@ -529,7 +585,7 @@ function iniciarTV(){
     $('#cod-mini').textContent = codigo;
     estadoCon('Conectando…');
     if (peer) { try{ peer.destroy(); }catch(e){} }
-    peer = new Peer(PREFIJO + codigo, PEER_OPTS);
+    peer = new RedPeer(PREFIJO + codigo);
     peer.on('open', () => { intentos=0; estadoCon('✅ Sala lista'); });
     peer.on('connection', manejarConn);
     peer.on('disconnected', () => { estadoCon('Reconectando…',true); setTimeout(()=>{ try{ peer.reconnect(); }catch(e){} },1500); });
@@ -1108,7 +1164,7 @@ function iniciarMovil(rol, codigoIni){
   function conectar(){
     clearTimeout(reintento); con('Conectando a la sala '+codigo+'…');
     if (!peer || peer.destroyed) {
-      peer = new Peer(PEER_OPTS);
+      peer = new RedPeer();
       peer.on('open', abrir);
       peer.on('error', err => {
         if (err.type==='peer-unavailable') { con('No encuentro la sala '+codigo+'. ¿Está abierta la pantalla?', true); programar(); }
