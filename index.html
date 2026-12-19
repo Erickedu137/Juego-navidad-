@@ -125,20 +125,23 @@ const NOMBRES_FAMILIAS = ["Familia Nochebuena", "Familia Rodolfo"];
   @keyframes tache{0%{transform:scale(2.4);opacity:0}15%{transform:scale(1);opacity:1}80%{opacity:1}100%{opacity:0}}
 
   /* Lobby y overlays de TV */
-  .velo{position:fixed;inset:0;z-index:40;background:rgba(6,14,28,.92);display:flex;align-items:center;justify-content:center;padding:4vh 4vw}
-  .lobby{display:grid;grid-template-columns:auto 1fr 1fr;gap:3vw;width:100%;max-width:1500px;align-items:start}
+  .velo{position:fixed;inset:0;z-index:40;background:rgba(6,14,28,.92);display:flex;align-items:safe center;justify-content:center;padding:3vh 4vw;overflow:auto}
+  .lobby{display:grid;grid-template-columns:auto 1fr 1fr;gap:2vh 3vw;width:100%;max-width:1500px;align-items:start}
+  .reglas-tv{grid-column:2/-1;min-height:0!important;font-size:max(14px,1.75vh)}
+  .reglas-tv li{font-size:inherit!important;font-weight:600!important;padding:.3vh 0!important}
+  .reglas-tv h3{font-size:2.6vh!important;color:var(--oro)}
   .qrbox{background:var(--crema);color:var(--noche);border-radius:3vh;padding:2.4vh;text-align:center;width:34vh}
   .qrbox .qr{display:flex;justify-content:center;margin:1vh 0}
   .qrbox .qr img,.qrbox .qr canvas{width:28vh!important;height:28vh!important}
   .qrbox .cod{font-weight:900;font-size:6vh;letter-spacing:.8vh;color:var(--rojo)}
   .qrbox .url{font-size:1.5vh;word-break:break-all;opacity:.7}
-  .col-fam{background:rgba(255,255,255,.05);border-radius:3vh;padding:2.4vh;min-height:40vh}
+  .col-fam{background:rgba(255,255,255,.05);border-radius:3vh;padding:2.4vh;min-height:22vh}
   .col-fam h3{font-size:3.6vh;font-weight:900;margin-bottom:1.4vh}
   .col-fam.a h3{color:#ff8b9a}.col-fam.b h3{color:#7fe3a8}
   .col-fam li{list-style:none;font-size:2.6vh;font-weight:700;padding:.8vh 0;border-bottom:1px solid rgba(255,255,255,.06)}
   .col-fam li.off{opacity:.4}
   .lobby-tit{grid-column:1/-1;text-align:center}
-  .lobby-tit h1{font-size:clamp(40px,9vh,110px)}
+  .lobby-tit h1{font-size:clamp(40px,8vh,100px)}
   .lobby-tit p{font-size:2.4vh;opacity:.85;margin-top:1vh}
   #con-tv{font-size:1.8vh;margin-top:1vh}
   #con-tv.error{color:#ff9a9a}
@@ -306,6 +309,7 @@ const NOMBRES_FAMILIAS = ["Familia Nochebuena", "Familia Rodolfo"];
 
     .velo{align-items:flex-start;padding:14px;overflow:auto}
     .lobby{grid-template-columns:1fr;gap:14px}
+    .reglas-tv{grid-column:1/-1}
     .lobby-tit h1{font-size:46px}
     .lobby-tit p{font-size:16px}
     .qrbox{width:100%;padding:18px;border-radius:20px;font-size:16px}
@@ -476,6 +480,14 @@ class RedPeer extends Emisor {
 }
 const multDe = (qi, orden) => { const q = PREGUNTAS[qi]; if (q && [1,2,3].includes(q.x)) return q.x; return orden < 3 ? 1 : orden === 3 ? 2 : 3; };
 const nombreMult = m => m===3 ? 'TRIPLE' : m===2 ? 'DOBLE' : 'SIMPLE';
+const REGLAS = [
+  '<b>Cara a cara:</b> pasa uno de cada familia. El primero que presiona el botón contesta. Si no dice la respuesta #1, contesta el otro, y gana el control quien diga la respuesta más alta.',
+  '<b>Jugar o pasar:</b> el líder 👑 de la familia con el control decide si juegan la pregunta o se la pasan a la otra familia.',
+  '<b>Por turnos:</b> la familia que juega contesta uno por uno hasta descubrir todo el tablero y se lleva los puntos.',
+  '<b>3 taches = robo:</b> si fallan tres veces, la otra familia tiene UNA oportunidad (la da su líder). Si atina, se roba todos los puntos.',
+  '<b>Rondas:</b> las primeras 3 preguntas valen sencillo, la 4.ª doble y de ahí triple. Gana la primera familia en llegar a 300 y juega el Dinero Rápido.'
+];
+const reglasHTML = () => `<ol style="text-align:left;padding-left:1.3em;display:flex;flex-direction:column;gap:.5em">${REGLAS.map(r=>`<li>${r}</li>`).join('')}</ol>`;
 
 /* ---------- nieve ---------- */
 const cv = $('#nieve'), cx = cv.getContext('2d'); let copos = [];
@@ -567,11 +579,12 @@ function iniciarTV(){
     dice: null,       // {eq, nombre, texto}
     ganoRonda: null, campeon: null, usadas: [],
     dr: null, cuenta: null, final: false,
-    lideres: [null,null] // pid del líder de cada familia
+    lideres: [null,null], // pid del líder de cada familia
+    enf: null, quien: null // cara a cara en curso y quién tiene que contestar
   };
   try {
     const g = JSON.parse(store.get('cn-juego')||'null');
-    if (g) { Object.assign(G, g); G.buzz=null; G.dice=null; G.cuenta=null; if (G.fase==='enf_resp') G.fase='enf'; if (G.dr) G.dr.timer=null;
+    if (g) { Object.assign(G, g); G.buzz=null; G.dice=null; G.cuenta=null; if (G.fase==='enf_resp') { G.fase='enf'; G.enf=null; G.quien=null; } if (G.dr) G.dr.timer=null;
       if (G.qi >= PREGUNTAS.length) { G.qi=-1; G.fase='lobby'; } G.usadas = (G.usadas||[]).filter(i=>i<PREGUNTAS.length); }
     JSON.parse(store.get('cn-jug')||'[]').forEach(j => { jugadores.set(j.pid,{nombre:j.nombre,eq:j.eq,conn:null,online:false,orden:j.orden}); ordenSig=Math.max(ordenSig,j.orden+1); });
   } catch(e){}
@@ -657,10 +670,11 @@ function iniciarTV(){
   function mandaLider(pid){ const j=jugadores.get(pid); if (!j) return false; return G.lideres[j.eq]===pid || !liderActivo(j.eq); }
   function puedeTexto(pid){
     const j = jugadores.get(pid); if (!j) return false;
-    if (G.fase==='enf_resp') return G.buzz && (G.buzz.pid===pid || G.reps[1-G.buzz.eq]===pid);
-    if (G.fase==='juego') return j.eq===G.turno;
-    if (G.fase==='robo') return j.eq===1-G.turno && mandaLider(pid);
-    return false;
+    if (!['enf_resp','juego','robo'].includes(G.fase)) return false;
+    if (G.quien && jugadores.has(G.quien) && jugadores.get(G.quien).online) return pid===G.quien;
+    // si quien tiene el turno no tiene celular conectado, puede escribir su familia
+    const eqTurno = G.fase==='enf_resp' ? (G.enf ? G.enf.contesta : -1) : G.fase==='juego' ? G.turno : 1-G.turno;
+    return j.eq===eqTurno;
   }
 
   /* ----- estado que se manda ----- */
@@ -674,6 +688,8 @@ function iniciarTV(){
       n: q ? q.r.length : 0, revel: q ? q.r.map((r,i)=>G.revel[i]?{txt:r[0],pts:r[1]}:null) : [],
       taches:G.taches, banco:G.banco, mult:G.mult, buzz:G.buzz?{eq:G.buzz.eq,nombre:G.buzz.nombre}:null,
       reps:rn, control:G.control, turno:G.turno, dice:G.dice, ganoRonda:G.ganoRonda, campeon:G.campeon,
+      quien: G.quien ? {nombre: nombreDe(G.quien), eq: jugadores.has(G.quien) ? jugadores.get(G.quien).eq : null} : null,
+      enfContesta: G.enf ? G.enf.contesta : null,
       fams:[lista(0),lista(1)], lideres:ln, liderOn:[liderActivo(0),liderActivo(1)], meta:META_PUNTOS,
       dr: G.dr ? drPublico() : null
     };
@@ -713,6 +729,7 @@ function iniciarTV(){
     s.soyRep = G.reps.includes(pid);
     s.soyLider = G.lideres[j.eq]===pid;
     s.mando = mandaLider(pid);
+    s.meToca = !!G.quien && G.quien===pid;
     s.puedeBuzz = G.fase==='enf' && !G.buzz && G.reps.includes(pid);
     s.gane = !!(G.buzz && G.buzz.pid===pid);
     s.puedeTexto = puedeTexto(pid);
@@ -736,7 +753,7 @@ function iniciarTV(){
     clearTimeout(mostrarTaches.t); mostrarTaches.t = setTimeout(()=>t.innerHTML='',1400);
   }
   function premiar(eq){
-    G.equipos[eq].pts += G.banco; G.ganoRonda = eq; G.fase='fin'; G.dice=null; G.cuenta=null;
+    G.equipos[eq].pts += G.banco; G.ganoRonda = eq; G.fase='fin'; G.dice=null; G.cuenta=null; G.quien=null;
     const nuevoCampeon = G.campeon===null && G.equipos[eq].pts >= META_PUNTOS;
     if (nuevoCampeon) G.campeon = eq;
     sfx.fanfarria(); confeti(nuevoCampeon ? 400 : 160);
@@ -744,7 +761,62 @@ function iniciarTV(){
   }
   function alBuzz(){
     G.cuenta = Date.now() + 5000; sfx.campana();
+    G.enf = { primero: G.buzz.eq, contesta: G.buzz.eq, resp: [null,null] };
+    G.quien = G.buzz.pid || null;
     hablar(`¡${G.buzz.nombre} presionó primero!`);
+  }
+
+  /* ===== reglas automáticas ===== */
+  const nombreDe = p => p && jugadores.has(p) ? jugadores.get(p).nombre : null;
+  // jugadores conectados de una familia: el líder primero y luego en orden de llegada
+  function jugadoresDe(eq){ return [...jugadores].filter(([,j])=>j.eq===eq && j.online).sort((a,b)=>(b[0]===G.lideres[eq])-(a[0]===G.lideres[eq]) || a[1].orden-b[1].orden).map(([p])=>p); }
+  function siguienteQuien(eq, despuesDe){ const l=jugadoresDe(eq); if (!l.length) return null; const i=l.indexOf(despuesDe); return l[(i+1) % l.length]; }
+  function liderOAlguien(eq){ return liderActivo(eq) ? G.lideres[eq] : (jugadoresDe(eq)[0] || null); }
+  function darControl(eq){
+    G.control = eq; G.fase = 'decide'; G.enf = null; G.cuenta = null; G.dice = null;
+    G.quien = liderOAlguien(eq);
+    hablar(`¡${G.equipos[eq].nombre} gana el control! ¿Juegan o pasan?`, {cortar:false, demora:400});
+  }
+  function nuevoEnf(){
+    G.buzz = null; G.enf = null; G.quien = null; G.fase = 'enf'; G.dice = null; G.cuenta = null;
+    elegirReps();
+    hablar('Nadie atinó. ¡Nuevo cara a cara!', {cortar:false, demora:900});
+  }
+  // el conductor califica la respuesta de quien tiene el turno: i = número de respuesta del tablero, -1 = no está (tache)
+  function juzgar(i){
+    const q = PREGUNTAS[G.qi]; if (!q) return;
+    if (i >= q.r.length || (i >= 0 && G.revel[i])) return;
+    if (G.fase === 'fin') { if (i >= 0) { G.revel[i] = true; sfx.correcto(); } return; }
+    if (!['enf_resp','juego','robo'].includes(G.fase)) return;
+    G.cuenta = null; G.dice = null;
+    if (i >= 0) { G.revel[i] = true; G.banco += q.r[i][1] * G.mult; sfx.correcto(); hablar(q.r[i][0]); }
+    else { sfx.tache(); }
+    if (G.fase === 'enf_resp') {
+      const e = G.enf || (G.enf = {primero: G.buzz ? G.buzz.eq : 0, contesta: G.buzz ? G.buzz.eq : 0, resp:[null,null]});
+      const eq = e.contesta; e.resp[eq] = i;
+      if (i < 0) mostrarTaches(1);
+      if (eq === e.primero) {
+        const maxPts = Math.max(...q.r.map(r=>r[1]));
+        if (i >= 0 && q.r[i][1] === maxPts) darControl(eq);            // dijo la #1: control directo
+        else { e.contesta = 1-eq; G.quien = G.reps[1-eq]; G.cuenta = Date.now()+5000;  // contesta el otro
+               hablar(`Ahora contesta ${nombreDe(G.reps[1-eq]) || G.equipos[1-eq].nombre}`, {cortar:false, demora:700}); }
+      } else {
+        const a = e.resp[e.primero], b = i;
+        if (a < 0 && b < 0) nuevoEnf();                                 // nadie atinó
+        else darControl((b >= 0 && (a < 0 || q.r[b][1] > q.r[a][1])) ? eq : e.primero); // gana la respuesta más alta
+      }
+    } else if (G.fase === 'juego') {
+      if (i >= 0) { if (G.revel.every(Boolean)) premiar(G.turno); else G.quien = siguienteQuien(G.turno, G.quien); }
+      else {
+        G.taches = Math.min(3, G.taches+1); mostrarTaches(G.taches);
+        if (G.taches >= 3) { G.fase = 'robo'; G.quien = liderOAlguien(1-G.turno);
+          hablar(`¡Tres taches! ${G.equipos[1-G.turno].nombre} puede robar los puntos`, {cortar:false, demora:900}); }
+        else G.quien = siguienteQuien(G.turno, G.quien);
+      }
+    } else if (G.fase === 'robo') {
+      if (i >= 0) { premiar(1-G.turno); hablar('¡Robaron los puntos!', {cortar:false, demora:200}); }
+      else { mostrarTaches(1); premiar(G.turno); }
+    }
   }
   function leerPregunta(){
     const q = PREGUNTAS[G.qi]; if (!q) return;
@@ -759,7 +831,7 @@ function iniciarTV(){
         const i = m.qi!=null && PREGUNTAS[m.qi] ? m.qi : sigPregunta(); if (i<0) break;
         G.qi=i; if(!G.usadas.includes(i)) G.usadas.push(i);
         G.revel=PREGUNTAS[i].r.map(()=>false); G.taches=0; G.banco=0; G.mult=multDe(i, G.usadas.length-1);
-        G.buzz=null; G.control=null; G.turno=null; G.dice=null; G.ganoRonda=null; G.fase='enf'; G.dr=null; G.cuenta=null; G.final=false;
+        G.buzz=null; G.control=null; G.turno=null; G.dice=null; G.ganoRonda=null; G.fase='enf'; G.dr=null; G.cuenta=null; G.final=false; G.enf=null; G.quien=null;
         elegirReps();
         if (G.usadas.length===1) { sfx.jingle(); confeti(120); } else sfx.campana();
         leerPregunta();
@@ -772,30 +844,15 @@ function iniciarTV(){
         const eq = m.eq===1?1:0; const p = G.reps[eq];
         G.buzz = {eq, pid:p, nombre: p&&jugadores.has(p) ? jugadores.get(p).nombre : G.equipos[eq].nombre}; G.fase='enf_resp'; alBuzz();
         break; }
-      case 'revelar': {
-        if (!q) break; const i = m.i|0; if (i<0 || i>=q.r.length || G.revel[i]) break;
-        G.revel[i]=true; sfx.correcto(); G.cuenta=null;
-        if (G.fase!=='fin') hablar(q.r[i][0]);
-        const pts = q.r[i][1]*G.mult;
-        if (G.fase==='enf' || G.fase==='enf_resp' || G.fase==='decide') { G.banco += pts; }
-        else if (G.fase==='juego') { G.banco += pts; if (G.revel.every(Boolean)) premiar(G.turno); }
-        else if (G.fase==='robo') { G.banco += pts; premiar(1-G.turno); }
-        G.dice=null;
-        break; }
-      case 'tache': {
-        G.cuenta = null;
-        if (G.fase==='juego') { G.taches=Math.min(3,G.taches+1); mostrarTaches(G.taches); sfx.tache(); if (G.taches>=3) { G.fase='robo'; G.dice=null; } }
-        else if (G.fase==='robo') { mostrarTaches(1); sfx.tache(); premiar(G.turno); }
-        else if (G.fase==='enf' || G.fase==='enf_resp') { mostrarTaches(1); sfx.tache(); }
-        if (G.fase!=='fin') G.dice=null;
-        break; }
-      case 'control': {
-        if (!['enf','enf_resp'].includes(G.fase)) break;
-        G.control = m.eq===1?1:0; G.fase='decide'; G.dice=null;
-        break; }
+      case 'revelar': { const i = m.i|0; if (i>=0) juzgar(i); break; }
+      case 'tache': { juzgar(-1); break; }
+      case 'control': { if (['enf','enf_resp'].includes(G.fase)) darControl(m.eq===1?1:0); break; }
       case 'decidir': {
         if (G.fase!=='decide') break;
         G.turno = m.jugar ? G.control : 1-G.control; G.fase='juego'; G.taches=0; G.dice=null;
+        // empieza a contestar el siguiente después de quien pasó al cara a cara
+        G.quien = siguienteQuien(G.turno, G.reps[G.turno]);
+        hablar(`${G.equipos[G.turno].nombre} ${m.jugar?'juega':'recibe la pregunta'}. Contesta ${nombreDe(G.quien) || 'la familia'}`, {cortar:false});
         if (G.revel.every(Boolean)) premiar(G.turno);
         break; }
       case 'darBanco': { if (['juego','robo'].includes(G.fase)) premiar(m.eq===1?1:0); break; }
@@ -891,11 +948,11 @@ function iniciarTV(){
     let t = '';
     switch (G.fase) {
       case 'lobby': t = '🎄 Esperando que empiece el juego…'; break;
-      case 'enf': t = `🔔 Enfrentamiento: <b>${esc(P.reps[0]||eqN(0))}</b> vs <b>${esc(P.reps[1]||eqN(1))}</b> — ¡presionen el botón!`; break;
-      case 'enf_resp': t = `🛎️ ¡<b>${esc(G.buzz.nombre)}</b> (${eqN(G.buzz.eq)}) presionó primero!`; break;
+      case 'enf': t = `🔔 Cara a cara: <b>${esc(P.reps[0]||eqN(0))}</b> vs <b>${esc(P.reps[1]||eqN(1))}</b> — ¡el primero que presione contesta!`; break;
+      case 'enf_resp': t = `🎤 Contesta: <b>${esc(nombreDe(G.quien) || eqN(G.enf?G.enf.contesta:G.buzz.eq))}</b> (${eqN(G.enf?G.enf.contesta:G.buzz.eq)})${G.enf && G.enf.contesta!==G.enf.primero ? ' · si dice una más alta, gana el control' : ' · presionó primero'}`; break;
       case 'decide': t = `🤔 ${eqN(G.control)}: ¿juegan o pasan?`; break;
-      case 'juego': t = `▶️ Juega ${eqN(G.turno)} · ${3-G.taches} oportunidad${3-G.taches===1?'':'es'}`; break;
-      case 'robo': t = `🦹 ¡${eqN(1-G.turno)} puede robar los ${G.banco} puntos!`; break;
+      case 'juego': t = `🎤 Contesta: <b>${esc(nombreDe(G.quien) || eqN(G.turno))}</b> (${eqN(G.turno)}) · ${3-G.taches} oportunidad${3-G.taches===1?'':'es'}`; break;
+      case 'robo': t = `🦹 ¡${eqN(1-G.turno)} puede robar ${G.banco} puntos! Contesta: <b>${esc(nombreDe(G.quien) || eqN(1-G.turno))}</b>`; break;
       case 'fin': t = G.campeon!==null ? `🏆 ¡${eqN(G.campeon)} llegó a ${META_PUNTOS} puntos!` : `⭐ ${eqN(G.ganoRonda)} se lleva ${G.banco} puntos`; break;
       case 'dr': t = G.dr ? `💰 Turno de <b>${esc(G.dr.nombres[G.dr.j-1])}</b> · meta ${META_DINERO_RAPIDO} puntos` : ''; break;
     }
@@ -954,12 +1011,13 @@ function iniciarTV(){
           <div id="con-tv"></div></div>
         <div class="col-fam a"><h3 id="lf0"></h3><ul id="ll0"></ul></div>
         <div class="col-fam b"><h3 id="lf1"></h3><ul id="ll1"></ul></div>
+        <div class="col-fam reglas-tv"><h3>📜 Cómo se juega</h3>${reglasHTML()}</div>
         <div style="grid-column:1/-1;display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
           <button class="btn gris" id="l-ed">📝 Editar preguntas</button>
           <button class="btn oro" id="l-cond">🎤 Conectar conductor</button>
           <button class="btn verde" id="l-ini">▶ Empezar juego</button>
         </div>
-        <div class="ayuda" style="grid-column:1/-1;text-align:center">El conductor controla todo desde su celular. Sin conductor también puedes usar el teclado: <kbd>N</kbd> siguiente pregunta · <kbd>1</kbd>–<kbd>8</kbd> voltear respuesta · <kbd>X</kbd> tache · <kbd>A</kbd>/<kbd>B</kbd> control a una familia · <kbd>J</kbd> jugar · <kbd>P</kbd> pasar</div>
+        <div class="ayuda" style="grid-column:1/-1;text-align:center">El conductor controla todo desde su celular. Sin conductor también puedes usar el teclado: <kbd>N</kbd> siguiente pregunta · <kbd>1</kbd>–<kbd>8</kbd> voltear respuesta · <kbd>X</kbd> no está (tache) · <kbd>A</kbd>/<kbd>B</kbd> familia que presionó primero · <kbd>J</kbd> jugar · <kbd>P</kbd> pasar</div>
       </div>`;
       try { new QRCode($('#qr-l'), {text:linkJugador(), width:400, height:400, colorDark:'#0b1a2e', colorLight:'#fff8ec', correctLevel:QRCode.CorrectLevel.M}); } catch(e){}
       $('#l-cond').onclick = abrirConductor;
@@ -1004,7 +1062,7 @@ function iniciarTV(){
       <button class="btn gris" id="m-reini">↺ Reiniciar marcador y preguntas</button>
       <button class="btn gris" id="m-sala">✦ Crear sala nueva (todos vuelven a escanear)</button>
       <button class="btn" id="m-cerrar">Cerrar</button>
-      <p class="ayuda">Teclado: <kbd>N</kbd> siguiente · <kbd>1</kbd>–<kbd>8</kbd> voltear · <kbd>X</kbd> tache · <kbd>A</kbd>/<kbd>B</kbd> control · <kbd>J</kbd> jugar · <kbd>P</kbd> pasar · <kbd>R</kbd> mostrar resto · <kbd>C</kbd> conteo de 5 s · <kbd>L</kbd> leer pregunta · haz clic en el nombre de una familia para cambiarlo</p></div>`;
+      <p class="ayuda">Teclado: <kbd>N</kbd> siguiente · <kbd>1</kbd>–<kbd>8</kbd> voltear · <kbd>X</kbd> no está (tache) · <kbd>A</kbd>/<kbd>B</kbd> quién presionó · <kbd>J</kbd> jugar · <kbd>P</kbd> pasar · <kbd>R</kbd> mostrar resto · <kbd>C</kbd> conteo de 5 s · <kbd>L</kbd> leer pregunta · haz clic en el nombre de una familia para cambiarlo</p></div>`;
     $('#m-cerrar').onclick = () => v.classList.add('oculto');
     $('#m-editor').onclick = () => { v.classList.add('oculto'); abrirEditor(); };
     $('#m-voz').onclick = () => { voz=!voz; store.set('cn-voz', voz?'1':'0'); $('#m-voz').textContent = voz ? '🗣️ Voz: encendida' : '🤐 Voz: apagada'; if (voz) hablar('¡Hola! Yo leeré las preguntas.'); else try{ speechSynthesis.cancel(); }catch(e){} };
@@ -1243,29 +1301,34 @@ function iniciarMovil(rol, codigoIni){
               : `<div class="sub">${lider ? `Su líder (${esc(lider)}) no está conectado.` : 'Tu familia todavía no tiene líder.'}</div><button class="btn oro" id="j-lider">👑 Quiero ser el líder</button>`}
           </div>
           <div class="sub">En tu familia: ${miembros || '—'}</div>
+          <details class="tarjeta" style="font-size:16px"><summary style="font-weight:900">📜 ¿Cómo se juega?</summary>${reglasHTML()}</details>
           <div class="sub">Espera a que el conductor empiece el juego.</div>`; break; }
       case 'enf':
         if (s.soyRep) cuerpo = `<div class="msg">¡Te toca el enfrentamiento!</div><div class="sub">Contra ${esc(enfRival||'la otra familia')}. Cuando el conductor termine de leer…</div><button id="buzzer">¡YA!</button>`;
         else cuerpo = `<div class="msg">Enfrentamiento</div><div class="sub">${esc(s.reps[0]||fam(0))} vs ${esc(s.reps[1]||fam(1))}</div><div class="sub">Mira la pantalla 👀</div>`;
         break;
-      case 'enf_resp':
-        if (s.gane) cuerpo = `<button id="buzzer" class="gane">🏆</button><div class="msg">¡Fuiste el primero! Di tu respuesta</div>` + txtBox('Escribe tu respuesta (opcional)');
-        else if (s.puedeTexto) cuerpo = `<div class="msg">${esc(s.buzz.nombre)} presionó primero</div><div class="sub">Si su respuesta no es la más alta, te toca a ti.</div>` + txtBox('Tu respuesta (opcional)');
-        else cuerpo = `<div class="msg">🛎️ ${esc(s.buzz.nombre)} presionó primero</div><div class="sub">${fam(s.buzz.eq)}</div>`;
-        break;
+      case 'enf_resp': {
+        const quien = s.quien ? esc(s.quien.nombre) : fam(s.enfContesta);
+        if (s.meToca) cuerpo = (s.gane ? `<button id="buzzer" class="gane">🏆</button>` : '') + `<div class="msg">🎤 ¡Te toca contestar!</div><div class="sub">${s.gane ? 'Presionaste primero. ' : 'Si tu respuesta es más alta que la de tu rival, tu familia gana el control. '}Dila en voz alta.</div>` + txtBox('Escribe tu respuesta (opcional)');
+        else if (s.puedeTexto) cuerpo = `<div class="msg">🎤 Le toca a tu familia</div>` + txtBox('Respuesta (opcional)');
+        else cuerpo = `<div class="msg">🎤 Contesta ${quien}</div><div class="sub">${fam(s.enfContesta)} · mira la pantalla 👀</div>`;
+        break; }
       case 'decide':
         if (yo.eq===s.control && s.mando) cuerpo = `<div class="msg">¡Ganaron el control!</div><div class="sub">${s.soyLider?'👑 Tú decides: ':''}¿Juegan esta pregunta o se la pasan a ${fam(1-s.control)}?</div>
           <div class="fila-btn"><button class="btn verde" id="d-jugar">▶ Jugar</button><button class="btn gris" id="d-pasar">↪ Pasar</button></div>`;
         else if (yo.eq===s.control) cuerpo = `<div class="msg">¡Ganaron el control!</div><div class="sub">👑 ${esc(s.lideres[yo.eq])}, su líder, decide si juegan o pasan.</div>`;
         else cuerpo = `<div class="msg">${fam(s.control)} está decidiendo…</div><div class="sub">¿Jugarán o se las pasarán?</div>`;
         break;
-      case 'juego':
-        if (yo.eq===s.turno) cuerpo = `<div class="msg">¡Su familia está jugando!</div><div class="tache-movil">${'✕'.repeat(s.taches)||'&nbsp;'}</div><div class="sub">Les quedan ${3-s.taches} oportunidad${3-s.taches===1?'':'es'}. Digan respuestas por turnos.</div>` + txtBox('Respuesta de tu familia');
-        else cuerpo = `<div class="msg">Juega ${fam(s.turno)}</div><div class="tache-movil">${'✕'.repeat(s.taches)||'&nbsp;'}</div><div class="sub">Pónganse de acuerdo en secreto: si hacen 3 taches, ustedes pueden robar 🤫</div>`;
-        break;
+      case 'juego': {
+        const quien = s.quien ? esc(s.quien.nombre) : fam(s.turno);
+        const tach = `<div class="tache-movil">${'✕'.repeat(s.taches)||'&nbsp;'}</div>`;
+        if (s.meToca) cuerpo = `<div class="msg">🎤 ¡Te toca contestar!</div>${tach}<div class="sub">Di tu respuesta en voz alta. Les quedan ${3-s.taches} oportunidad${3-s.taches===1?'':'es'}.</div>` + txtBox('Escribe tu respuesta (opcional)');
+        else if (yo.eq===s.turno) cuerpo = `<div class="msg">Su familia está jugando</div>${tach}<div class="sub">Ahora contesta <b>${quien}</b>. ¡No le soplen! 🤫</div>` + (s.puedeTexto ? txtBox('Respuesta de tu familia') : '');
+        else cuerpo = `<div class="msg">Juega ${fam(s.turno)}</div>${tach}<div class="sub">Contesta ${quien}. Si hacen 3 taches, ustedes pueden robar: vayan pensando una respuesta 🤫</div>`;
+        break; }
       case 'robo':
-        if (yo.eq===1-s.turno && s.puedeTexto) cuerpo = `<div class="msg">🦹 ¡Pueden robar ${s.banco} puntos!</div><div class="sub">${s.soyLider?'👑 Tú das la respuesta. ':''}Pónganse de acuerdo: solo tienen UNA respuesta.</div>` + txtBox('Respuesta para robar');
-        else if (yo.eq===1-s.turno) cuerpo = `<div class="msg">🦹 ¡Pueden robar ${s.banco} puntos!</div><div class="sub">Díganle su idea a 👑 ${esc(s.lideres[yo.eq])}: el líder da la única respuesta.</div>`;
+        if (s.meToca || (yo.eq===1-s.turno && s.puedeTexto)) cuerpo = `<div class="msg">🦹 ¡Pueden robar ${s.banco} puntos!</div><div class="sub">${s.soyLider?'👑 Tú das la respuesta. ':''}Pónganse de acuerdo: solo tienen UNA oportunidad. Dila en voz alta.</div>` + txtBox('Respuesta para robar (opcional)');
+        else if (yo.eq===1-s.turno) cuerpo = `<div class="msg">🦹 ¡Pueden robar ${s.banco} puntos!</div><div class="sub">Díganle su idea a <b>${s.quien?esc(s.quien.nombre):'su líder'}</b>: da la única respuesta.</div>`;
         else cuerpo = `<div class="msg">😬 ${fam(1-s.turno)} intenta robar</div><div class="sub">Crucen los dedos…</div>`;
         break;
       case 'fin':
@@ -1314,14 +1377,13 @@ function iniciarMovil(rol, codigoIni){
               <button data-lid="${esc(j.pid)}" title="Hacer líder">${j.lider?'👑 Líder':'👑'}</button><button data-cf="${esc(j.pid)}" title="Cambiar de familia">⇄</button></div>`).join('') : '<div class="sub">Nadie todavía</div>'}
           </div>`).join('') + `<div class="sub">👑 = hacer líder · ⇄ = pasar a la otra familia</div>
           <button class="btn verde" data-a="siguiente">▶ Empezar primera pregunta</button>`; break;
-      case 'enf': fase = `🔔 ENFRENTAMIENTO — lee la pregunta. Botón: ${esc(s.reps[0]||'(nadie)')} vs ${esc(s.reps[1]||'(nadie)')}`;
-        botones = `<div class="sub">¿Nadie tiene celular? Marca quién ganó el botón:</div><div class="fila-btn"><button class="btn" data-a="buzzManual" data-eq="0">${fam(0)}</button><button class="btn verde" data-a="buzzManual" data-eq="1">${fam(1)}</button></div>`; break;
-      case 'enf_resp': fase = `🛎️ ${esc(s.buzz.nombre)} (${fam(s.buzz.eq)}) presionó primero. Voltea su respuesta o pon tache. Si no es la #1, responde el otro. Luego da el control a quien dijo la más alta.`;
-        botones = `<div class="c-sec">¿Quién se queda con el control?</div><div class="fila-btn"><button class="btn" data-a="control" data-eq="0">${fam(0)}</button><button class="btn verde" data-a="control" data-eq="1">${fam(1)}</button></div>`; break;
-      case 'decide': fase = `🤔 ${fam(s.control)} decide desde su celular si juega o pasa (o elige tú):`;
+      case 'enf': fase = `1️⃣ CARA A CARA — lee la pregunta en voz alta. Pasan <b>${esc(s.reps[0]||fam(0))}</b> y <b>${esc(s.reps[1]||fam(1))}</b>. Espera a que alguien presione el botón.`;
+        botones = `<div class="sub">¿No tienen celular? Marca qué familia presionó primero:</div><div class="fila-btn"><button class="btn" data-a="buzzManual" data-eq="0">${fam(0)}</button><button class="btn verde" data-a="buzzManual" data-eq="1">${fam(1)}</button></div>`; break;
+      case 'enf_resp': fase = `🎤 ¿Qué contestó <b>${s.quien ? esc(s.quien.nombre) : fam(s.enfContesta)}</b> (${fam(s.enfContesta)})?<br><span style="font-weight:700;font-size:14px">Toca su respuesta o “No está”. El juego decide solo quién gana el control.</span>`; break;
+      case 'decide': fase = `🤔 ${fam(s.control)} ganó el control. Su líder decide en su celular si juegan o pasan (o elige tú):`;
         botones = `<div class="fila-btn"><button class="btn verde" data-a="decidir" data-jugar="1">▶ Juegan</button><button class="btn gris" data-a="decidir" data-jugar="0">↪ Pasan</button></div>`; break;
-      case 'juego': fase = `▶️ Juega ${fam(s.turno)} · Taches: ${'✕'.repeat(s.taches)||'ninguno'} (${s.taches}/3). Voltea si atinan, tache si no.`; break;
-      case 'robo': fase = `🦹 ROBO: ${fam(1-s.turno)} tiene UNA respuesta para robar ${s.banco} puntos. Si atinan, voltéala; si no, tache.`; break;
+      case 'juego': fase = `🎤 ¿Qué contestó <b>${s.quien ? esc(s.quien.nombre) : fam(s.turno)}</b> (${fam(s.turno)})?<br><span style="font-weight:700;font-size:14px">Taches: ${'✕'.repeat(s.taches)||'ninguno'} (${s.taches}/3). Al tercero, la otra familia roba.</span>`; break;
+      case 'robo': fase = `🦹 ROBO: ¿qué contestó <b>${s.quien ? esc(s.quien.nombre) : fam(1-s.turno)}</b> (${fam(1-s.turno)})?<br><span style="font-weight:700;font-size:14px">Si está en el tablero se llevan los ${s.banco} puntos; si no, se los queda ${fam(s.turno)}.</span>`; break;
       case 'fin': fase = s.campeon!==null ? `🏆 ${fam(s.campeon)} llegó a ${s.meta}. ¡Vamos al Dinero Rápido!` : `⭐ ${fam(s.ganoRonda)} se llevó ${s.banco} puntos. Puedes voltear las que faltaron.`;
         botones = `<button class="btn oro" data-a="mostrarResto">👀 Mostrar respuestas que faltaron</button>
           ${s.siguiente?`<button class="btn verde" data-a="siguiente">▶ Siguiente pregunta</button>`:'<div class="sub">Ya no hay más preguntas en la lista.</div>'}
@@ -1330,6 +1392,7 @@ function iniciarMovil(rol, codigoIni){
       case 'dr': return pintarCondDR();
     }
     const enJuego = ['enf','enf_resp','decide','juego','robo','fin'].includes(s.fase);
+    const califica = ['enf_resp','juego','robo'].includes(s.fase);
     const resp = enJuego ? s.respuestas.map((r,i)=>`<button class="${s.revel[i]?'rev':''} ${s.sug===i&&!s.revel[i]?'sug':''}" data-rev="${i}"><span class="n">${i+1}</span><span class="tx">${esc(r.txt)}</span><span class="pt">${r.pts}${s.mult>1?' ×'+s.mult:''}</span></button>`).join('') : '';
     mw.innerHTML = `
       <div><span class="chip" style="background:var(--oro);color:var(--noche)">🎤 Conductor · sala ${esc(codigo)}</span></div>
@@ -1337,11 +1400,14 @@ function iniciarMovil(rol, codigoIni){
       ${s.qi>=0 && s.fase!=='lobby' ? `<div class="tarjeta"><div class="sub">Pregunta ${s.qi+1} · ${nombreMult(s.mult)} · en juego: <b>${s.banco}</b></div><div style="font-weight:900;font-size:21px">${esc(s.pregunta)}</div></div>` : ''}
       <div class="c-fase">${fase}</div>
       ${s.dice && ['enf_resp','juego','robo'].includes(s.fase) ? `<div class="c-dice">💬 ${esc(s.dice.nombre)} escribió: “${esc(s.dice.texto)}”${s.sug>=0?' → ¿es la #'+(s.sug+1)+'?':''}</div>` : ''}
-      ${enJuego ? `<div class="c-sec">Toca para voltear en la pantalla</div><div class="c-resp">${resp}</div>
-        ${s.fase!=='fin' ? `<button class="btn" data-a="tache" style="font-size:24px">✕ TACHE</button>
-          <div class="fila-btn"><button class="btn gris" data-a="cuenta">⏱ ${s.cuenta?'Reiniciar':'Contar'} 5 s</button><button class="btn gris" data-a="leer">🗣️ Leer pregunta</button></div>` : ''}` : ''}
+      ${califica ? `<div class="c-resp">${resp}</div>
+        <button class="btn" data-a="tache" style="font-size:22px">✕ No está en el tablero</button>
+        <div class="fila-btn"><button class="btn gris" data-a="cuenta">⏱ ${s.cuenta?'Reiniciar':'Contar'} 5 s</button><button class="btn gris" data-a="leer">🗣️ Leer pregunta</button></div>`
+      : enJuego ? `<div class="c-sec">${s.fase==='fin'?'Toca para voltear las que faltaron':'Respuestas (solo tú las ves)'}</div><div class="c-resp">${resp}</div>
+        ${s.fase==='enf' ? `<button class="btn gris" data-a="leer">🗣️ Leer pregunta</button>` : ''}` : ''}
       ${botones}
       ${['juego','robo'].includes(s.fase) ? `<details class="tarjeta"><summary class="sub">Corregir: dar los puntos en juego a…</summary><div class="fila-btn"><button class="btn gris" data-a="darBanco" data-eq="0">${fam(0)}</button><button class="btn gris" data-a="darBanco" data-eq="1">${fam(1)}</button></div></details>` : ''}
+      ${['enf','enf_resp'].includes(s.fase) ? `<details class="tarjeta"><summary class="sub">Corregir: dar el control a…</summary><div class="fila-btn"><button class="btn gris" data-a="control" data-eq="0">${fam(0)}</button><button class="btn gris" data-a="control" data-eq="1">${fam(1)}</button></div></details>` : ''}
       <details class="tarjeta"><summary class="sub">Ajustar marcador / cambiar pregunta</summary>
         ${[0,1].map(e=>`<div class="ajuste"><span>${fam(e)}</span><button data-aj="${e}" data-n="-10">−10</button><button data-aj="${e}" data-n="-1">−1</button><button data-aj="${e}" data-n="10">+10</button></div>`).join('')}
         <button class="btn gris" id="saltar">⏭ Saltar a otra pregunta</button>
@@ -1349,7 +1415,7 @@ function iniciarMovil(rol, codigoIni){
       </details>
       <div class="estado-con" id="ec"></div>`;
     con(conTxt, conMal);
-    mw.querySelectorAll('[data-rev]').forEach(b => b.onclick = () => acc('revelar', {i:+b.dataset.rev}));
+    if (califica || s.fase==='fin') mw.querySelectorAll('[data-rev]').forEach(b => b.onclick = () => acc('revelar', {i:+b.dataset.rev}));
     mw.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { const x={}; if (b.dataset.eq) x.eq=+b.dataset.eq; if (b.dataset.jugar) x.jugar=b.dataset.jugar==='1'; acc(b.dataset.a, x); });
     mw.querySelectorAll('[data-aj]').forEach(b => b.onclick = () => acc('ajustar', {eq:+b.dataset.aj, n:+b.dataset.n}));
     mw.querySelectorAll('[data-lid]').forEach(b => b.onclick = () => acc('hacerLider', {pid:b.dataset.lid}));
