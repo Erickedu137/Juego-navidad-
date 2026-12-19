@@ -566,7 +566,8 @@ function iniciarTV(){
     rot: [0,0], control: null, turno: null,
     dice: null,       // {eq, nombre, texto}
     ganoRonda: null, campeon: null, usadas: [],
-    dr: null, cuenta: null, final: false
+    dr: null, cuenta: null, final: false,
+    lideres: [null,null] // pid del líder de cada familia
   };
   try {
     const g = JSON.parse(store.get('cn-juego')||'null');
@@ -617,6 +618,7 @@ function iniciarTV(){
         if (prev && prev.conn && prev.conn!==conn) { try{ prev.conn.close(); }catch(e){} }
         let eq = m.eq===1 ? 1 : 0;
         if (prev && G.fase!=='lobby') eq = prev.eq; // a mitad del juego no se cambia de familia
+        if (prev && prev.eq!==eq && G.lideres[prev.eq]===pid) G.lideres[prev.eq]=null;
         jugadores.set(pid, {nombre: limpio(m.nombre,18)||'Jugador', eq, conn, online:true, orden: prev?prev.orden:ordenSig++});
         guardar(); pintar(); difundir();
         return;
@@ -632,9 +634,15 @@ function iniciarTV(){
         const texto = limpio(m.texto,60); if (!texto) return;
         if (puedeTexto(pid)) { G.dice = {eq:j.eq, nombre:j.nombre, texto}; sfx.tic(); pintar(); difundir(); }
       } else if (m.t==='decidir') {
-        if (G.fase==='decide' && j.eq===G.control) accion({a:'decidir', jugar: !!m.jugar});
+        if (G.fase==='decide' && j.eq===G.control && mandaLider(pid)) accion({a:'decidir', jugar: !!m.jugar});
       } else if (m.t==='familia') {
-        if (G.fase==='lobby') { j.eq = m.eq===1?1:0; guardar(); pintar(); difundir(); }
+        if (G.fase==='lobby') { const nueva = m.eq===1?1:0; if (nueva!==j.eq && G.lideres[j.eq]===pid) G.lideres[j.eq]=null; j.eq = nueva; guardar(); pintar(); difundir(); }
+      } else if (m.t==='lider') {
+        // se queda con el liderazgo si nadie lo tiene o si el líder actual se desconectó
+        if (!liderActivo(j.eq) || G.lideres[j.eq]===pid) { G.lideres[j.eq]=pid; sfx.tic(); guardar(); pintar(); difundir(); }
+      } else if (m.t==='nombreFam') {
+        const n = limpio(m.nombre,24);
+        if (n && G.lideres[j.eq]===pid) { G.equipos[j.eq].nombre = n; guardar(); pintar(); difundir(); }
       }
     });
     conn.on('close', () => {
@@ -644,25 +652,29 @@ function iniciarTV(){
     conn.on('error', ()=>{});
   }
 
+  function liderActivo(eq){ const p=G.lideres[eq]; return !!(p && jugadores.has(p) && jugadores.get(p).online && jugadores.get(p).eq===eq); }
+  // ¿este jugador puede tomar decisiones de su familia? El líder, o cualquiera si el líder no está conectado
+  function mandaLider(pid){ const j=jugadores.get(pid); if (!j) return false; return G.lideres[j.eq]===pid || !liderActivo(j.eq); }
   function puedeTexto(pid){
     const j = jugadores.get(pid); if (!j) return false;
     if (G.fase==='enf_resp') return G.buzz && (G.buzz.pid===pid || G.reps[1-G.buzz.eq]===pid);
     if (G.fase==='juego') return j.eq===G.turno;
-    if (G.fase==='robo') return j.eq===1-G.turno;
+    if (G.fase==='robo') return j.eq===1-G.turno && mandaLider(pid);
     return false;
   }
 
   /* ----- estado que se manda ----- */
   function publico(){
     const q = PREGUNTAS[G.qi];
-    const lista = eq => [...jugadores.values()].filter(j=>j.eq===eq).sort((a,b)=>a.orden-b.orden).map(j=>({n:j.nombre,on:j.online}));
+    const lista = eq => [...jugadores].filter(([,j])=>j.eq===eq).sort((a,b)=>a[1].orden-b[1].orden).map(([pid,j])=>({n:j.nombre,on:j.online,lider:G.lideres[eq]===pid}));
     const rn = G.reps.map(p => p && jugadores.has(p) ? jugadores.get(p).nombre : null);
+    const ln = [0,1].map(eq => { const p=G.lideres[eq]; return p && jugadores.has(p) && jugadores.get(p).eq===eq ? jugadores.get(p).nombre : null; });
     return {
       t:'estado', equipos:G.equipos, fase:G.fase, qi:G.qi, totalQ:PREGUNTAS.length, pregunta:q?q.p:'',
       n: q ? q.r.length : 0, revel: q ? q.r.map((r,i)=>G.revel[i]?{txt:r[0],pts:r[1]}:null) : [],
       taches:G.taches, banco:G.banco, mult:G.mult, buzz:G.buzz?{eq:G.buzz.eq,nombre:G.buzz.nombre}:null,
       reps:rn, control:G.control, turno:G.turno, dice:G.dice, ganoRonda:G.ganoRonda, campeon:G.campeon,
-      fams:[lista(0),lista(1)], meta:META_PUNTOS,
+      fams:[lista(0),lista(1)], lideres:ln, liderOn:[liderActivo(0),liderActivo(1)], meta:META_PUNTOS,
       dr: G.dr ? drPublico() : null
     };
   }
@@ -689,6 +701,7 @@ function iniciarTV(){
     s.siguiente = sigPregunta()>=0;
     s.lista = PREGUNTAS.map(x=>x.p); s.usadas = G.usadas; s.final = G.final; s.cuenta = !!G.cuenta;
     s.sug = sugerencia();
+    s.famsC = [0,1].map(eq => [...jugadores].filter(([,j])=>j.eq===eq).sort((a,b)=>a[1].orden-b[1].orden).map(([pid,j])=>({pid, n:j.nombre, on:j.online, lider:G.lideres[eq]===pid})));
     s.drQ = DINERO_RAPIDO.map(x=>({p:x.p, r:x.r.map(r=>({txt:r[0],pts:r[1]}))}));
     if (G.dr) s.drFull = G.dr.r;
     try{ conn.send(s); }catch(e){}
@@ -698,6 +711,8 @@ function iniciarTV(){
     const s = publico(); s.rol='jugador';
     s.yo = {nombre:j.nombre, eq:j.eq};
     s.soyRep = G.reps.includes(pid);
+    s.soyLider = G.lideres[j.eq]===pid;
+    s.mando = mandaLider(pid);
     s.puedeBuzz = G.fase==='enf' && !G.buzz && G.reps.includes(pid);
     s.gane = !!(G.buzz && G.buzz.pid===pid);
     s.puedeTexto = puedeTexto(pid);
@@ -710,7 +725,8 @@ function iniciarTV(){
   function sigPregunta(){ for (let i=0;i<PREGUNTAS.length;i++) if (!G.usadas.includes(i)) return i; return -1; }
   function elegirReps(){
     [0,1].forEach(eq => {
-      const l = [...jugadores].filter(([,j])=>j.eq===eq && j.online).sort((a,b)=>a[1].orden-b[1].orden);
+      // el líder pasa primero al enfrentamiento y luego van rotando los demás
+      const l = [...jugadores].filter(([,j])=>j.eq===eq && j.online).sort((a,b)=>(b[0]===G.lideres[eq])-(a[0]===G.lideres[eq]) || a[1].orden-b[1].orden);
       G.reps[eq] = l.length ? l[G.rot[eq] % l.length][0] : null;
       G.rot[eq]++;
     });
@@ -786,6 +802,8 @@ function iniciarTV(){
       case 'mostrarResto': { if (G.fase==='fin' && q) { G.revel = q.r.map(()=>true); sfx.correcto(); } break; }
       case 'ajustar': { const eq=m.eq===1?1:0; G.equipos[eq].pts = Math.max(0, G.equipos[eq].pts + (m.n|0)); break; }
       case 'nombre': { const eq=m.eq===1?1:0; const n=limpio(m.nombre,24); if(n) G.equipos[eq].nombre=n; break; }
+      case 'hacerLider': { const p=String(m.pid||''); const j=jugadores.get(p); if (j) G.lideres[j.eq]=p; break; }
+      case 'cambiarFam': { const p=String(m.pid||''); const j=jugadores.get(p); if (j) { if (G.lideres[j.eq]===p) G.lideres[j.eq]=null; j.eq=1-j.eq; } break; }
       case 'reiniciar': {
         G.equipos.forEach(e=>e.pts=0); G.fase='lobby'; G.qi=-1; G.revel=[]; G.taches=0; G.banco=0; G.buzz=null; G.control=null; G.turno=null; G.dice=null; G.ganoRonda=null; G.campeon=null; G.usadas=[]; G.rot=[0,0]; G.dr=null; G.cuenta=null; G.final=false;
         break; }
@@ -925,11 +943,11 @@ function iniciarTV(){
     if (G.fase!=='lobby') { v.classList.add('oculto'); return; }
     v.classList.remove('oculto');
     const P = publico();
-    const lis = l => l.length ? l.map(j=>`<li class="${j.on?'':'off'}">${esc(j.n)}${j.on?'':' 💤'}</li>`).join('') : '<li class="off">Nadie todavía…</li>';
+    const lis = l => l.length ? l.map(j=>`<li class="${j.on?'':'off'}">${j.lider?'👑 ':''}${esc(j.n)}${j.lider?' <small style="opacity:.7">(líder)</small>':''}${j.on?'':' 💤'}</li>`).join('') : '<li class="off">Nadie todavía…</li>';
     if (!v.dataset.listo || v.dataset.cod !== codigo) {
       v.dataset.listo='1'; v.dataset.cod=codigo;
       v.innerHTML = `<div class="lobby">
-        <div class="lobby-tit"><h1 class="titulo">100 Navideños Dijeron</h1><p>Escanea el código, escribe tu nombre y elige tu familia</p>
+        <div class="lobby-tit"><h1 class="titulo">100 Navideños Dijeron</h1><p>Escanea el código, escribe tu nombre y elige tu familia. Cada familia escoge a su líder 👑, que le pone nombre.</p>
           ${activado ? '' : '<p id="activar" style="color:var(--oro);font-weight:900">🔊 Haz clic una vez en esta pantalla para activar el sonido y la voz</p>'}</div>
         <div class="qrbox"><div>Escanea para jugar</div><div class="qr" id="qr-l"></div><div>Código de sala</div><div class="cod">${esc(codigo)}</div>
           <div class="url">${location.protocol==='file:' ? 'Sube este archivo a internet (ej. Vercel) para que funcione el QR' : esc(linkJugador().replace(/^https?:\/\//,''))}</div>
@@ -995,7 +1013,7 @@ function iniciarTV(){
     $('#m-reini').onclick = () => { if (confirm('¿Poner el marcador en cero y empezar de nuevo?')) { v.classList.add('oculto'); accion({a:'reiniciar'}); } };
     $('#m-sala').onclick = () => { if (!confirm('¿Crear una sala nueva?')) return; v.classList.add('oculto');
       jugadores.forEach(j=>{ if(j.conn) try{ j.conn.close(); }catch(e){} }); jugadores.clear(); conductores.forEach(c=>{try{c.close();}catch(e){}}); conductores.clear();
-      codigo=codigoNuevo(); pin=pinNuevo(); store.set('cn-pin',pin); $('#velo-lobby').dataset.listo=''; accion({a:'reiniciar'}); conectar(); };
+      codigo=codigoNuevo(); pin=pinNuevo(); store.set('cn-pin',pin); G.lideres=[null,null]; $('#velo-lobby').dataset.listo=''; accion({a:'reiniciar'}); conectar(); };
   }
 
   // el navegador solo deja sonar audio y voz después de un clic en la pantalla
@@ -1209,10 +1227,23 @@ function iniciarMovil(rol, codigoIni){
     let cuerpo = '';
     const txtBox = (ph) => `<div class="tarjeta"><input id="j-txt" placeholder="${ph}" maxlength="60"><button class="btn verde" id="j-env">Enviar a la pantalla</button><div class="sub">También puedes decirla en voz alta 😉</div></div>`;
     switch (s.fase) {
-      case 'lobby':
-        cuerpo = `<div class="msg">¡Ya estás dentro! 🎄</div><div class="sub">Puedes cambiarte de familia antes de que empiece:</div>
+      case 'lobby': {
+        const lider = s.lideres ? s.lideres[yo.eq] : null, liderOn = s.liderOn ? s.liderOn[yo.eq] : false;
+        const miembros = (s.fams[yo.eq]||[]).map(j=>`${j.lider?'👑 ':''}${esc(j.n)}${j.on?'':' 💤'}`).join(' · ');
+        cuerpo = `<div class="msg">¡Ya estás dentro! 🎄</div>
+          <div class="sub">Tu familia (puedes cambiarte antes de que empiece):</div>
           <div class="elige"><button class="a ${yo.eq===0?'sel':''}" data-f="0">${fam(0)}</button><button class="b ${yo.eq===1?'sel':''}" data-f="1">${fam(1)}</button></div>
-          <div class="sub">Espera a que el conductor empiece el juego.</div>`; break;
+          <div class="tarjeta">
+            ${s.soyLider ? `<div class="msg">👑 ¡Eres el líder!</div>
+                <div class="sub">Ponle nombre a tu familia:</div>
+                <input id="j-fam" maxlength="24" placeholder="Ej. Los Martínez" value="${esc(s.equipos[yo.eq].nombre)}">
+                <button class="btn oro" id="j-fam-ok">Guardar nombre</button>
+                <div class="sub">En el juego tú decides si juegan o pasan, y das la respuesta para robar.</div>`
+              : lider && liderOn ? `<div class="sub">Líder de tu familia</div><div class="msg">👑 ${esc(lider)}</div><div class="sub">Pone el nombre de la familia y toma las decisiones en el juego.</div>`
+              : `<div class="sub">${lider ? `Su líder (${esc(lider)}) no está conectado.` : 'Tu familia todavía no tiene líder.'}</div><button class="btn oro" id="j-lider">👑 Quiero ser el líder</button>`}
+          </div>
+          <div class="sub">En tu familia: ${miembros || '—'}</div>
+          <div class="sub">Espera a que el conductor empiece el juego.</div>`; break; }
       case 'enf':
         if (s.soyRep) cuerpo = `<div class="msg">¡Te toca el enfrentamiento!</div><div class="sub">Contra ${esc(enfRival||'la otra familia')}. Cuando el conductor termine de leer…</div><button id="buzzer">¡YA!</button>`;
         else cuerpo = `<div class="msg">Enfrentamiento</div><div class="sub">${esc(s.reps[0]||fam(0))} vs ${esc(s.reps[1]||fam(1))}</div><div class="sub">Mira la pantalla 👀</div>`;
@@ -1223,8 +1254,9 @@ function iniciarMovil(rol, codigoIni){
         else cuerpo = `<div class="msg">🛎️ ${esc(s.buzz.nombre)} presionó primero</div><div class="sub">${fam(s.buzz.eq)}</div>`;
         break;
       case 'decide':
-        if (yo.eq===s.control) cuerpo = `<div class="msg">¡Ganaron el control!</div><div class="sub">¿Juegan esta pregunta o se la pasan a ${fam(1-s.control)}?</div>
+        if (yo.eq===s.control && s.mando) cuerpo = `<div class="msg">¡Ganaron el control!</div><div class="sub">${s.soyLider?'👑 Tú decides: ':''}¿Juegan esta pregunta o se la pasan a ${fam(1-s.control)}?</div>
           <div class="fila-btn"><button class="btn verde" id="d-jugar">▶ Jugar</button><button class="btn gris" id="d-pasar">↪ Pasar</button></div>`;
+        else if (yo.eq===s.control) cuerpo = `<div class="msg">¡Ganaron el control!</div><div class="sub">👑 ${esc(s.lideres[yo.eq])}, su líder, decide si juegan o pasan.</div>`;
         else cuerpo = `<div class="msg">${fam(s.control)} está decidiendo…</div><div class="sub">¿Jugarán o se las pasarán?</div>`;
         break;
       case 'juego':
@@ -1232,7 +1264,8 @@ function iniciarMovil(rol, codigoIni){
         else cuerpo = `<div class="msg">Juega ${fam(s.turno)}</div><div class="tache-movil">${'✕'.repeat(s.taches)||'&nbsp;'}</div><div class="sub">Pónganse de acuerdo en secreto: si hacen 3 taches, ustedes pueden robar 🤫</div>`;
         break;
       case 'robo':
-        if (yo.eq===1-s.turno) cuerpo = `<div class="msg">🦹 ¡Pueden robar ${s.banco} puntos!</div><div class="sub">Pónganse de acuerdo: solo tienen UNA respuesta.</div>` + txtBox('Respuesta para robar');
+        if (yo.eq===1-s.turno && s.puedeTexto) cuerpo = `<div class="msg">🦹 ¡Pueden robar ${s.banco} puntos!</div><div class="sub">${s.soyLider?'👑 Tú das la respuesta. ':''}Pónganse de acuerdo: solo tienen UNA respuesta.</div>` + txtBox('Respuesta para robar');
+        else if (yo.eq===1-s.turno) cuerpo = `<div class="msg">🦹 ¡Pueden robar ${s.banco} puntos!</div><div class="sub">Díganle su idea a 👑 ${esc(s.lideres[yo.eq])}: el líder da la única respuesta.</div>`;
         else cuerpo = `<div class="msg">😬 ${fam(1-s.turno)} intenta robar</div><div class="sub">Crucen los dedos…</div>`;
         break;
       case 'fin':
@@ -1242,9 +1275,10 @@ function iniciarMovil(rol, codigoIni){
         cuerpo = `<div class="msg">💰 ¡Dinero Rápido!</div><div class="sub">${s.dr?esc(s.dr.nombres[0])+' y '+esc(s.dr.nombres[1]):''} juegan por su familia. ¡Mira la pantalla!</div>`; break;
     }
     const prev = $('#j-txt') ? $('#j-txt').value : '';
-    const tenia = document.activeElement && document.activeElement.id==='j-txt';
+    const activo = document.activeElement ? document.activeElement.id : '';
+    const prevFam = activo==='j-fam' ? $('#j-fam').value : null;
     mw.innerHTML = `
-      <div><span class="chip" style="background:${yo.eq===0?'var(--rojo)':'var(--verde)'}">${esc(yo.nombre)} · ${fam(yo.eq)}</span></div>
+      <div><span class="chip" style="background:${yo.eq===0?'var(--rojo)':'var(--verde)'}">${s.soyLider?'👑 ':''}${esc(yo.nombre)} · ${fam(yo.eq)}</span></div>
       <div class="marcador"><div class="a ${yo.eq===0?'yo':''}">${fam(0)}<b>${s.equipos[0].pts}</b></div><div class="b ${yo.eq===1?'yo':''}">${fam(1)}<b>${s.equipos[1].pts}</b></div></div>
       ${s.qi>=0 && s.fase!=='dr' && s.fase!=='lobby' ? `<div class="tarjeta"><div class="sub">Pregunta · ${nombreMult(s.mult)}</div><div style="font-weight:900;font-size:20px">${esc(s.pregunta)}</div></div>` : ''}
       ${cuerpo}
@@ -1255,7 +1289,12 @@ function iniciarMovil(rol, codigoIni){
     else if (bz && !s.gane) bz.disabled = true;
     mw.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { eqSel=+b.dataset.f; store.set('cn-eq',String(eqSel)); enviar({t:'familia', eq:eqSel}); });
     const tx = $('#j-txt');
-    if (tx) { tx.value = prev; if (tenia) tx.focus();
+    const jl = $('#j-lider'); if (jl) jl.onclick = () => { sfx.click(); enviar({t:'lider'}); };
+    const jf = $('#j-fam');
+    if (jf) { if (prevFam!==null) { jf.value = prevFam; jf.focus(); }
+      const guardaFam = () => { const v=limpio(jf.value,24); if (!v) return; if (enviar({t:'nombreFam', nombre:v})) { jf.blur(); const b=$('#j-fam-ok'); if (b) b.textContent='✓ Guardado'; } };
+      $('#j-fam-ok').onclick = guardaFam; jf.onkeydown = e => { if (e.key==='Enter') guardaFam(); }; }
+    if (tx) { tx.value = prev; if (activo==='j-txt') tx.focus();
       const mandar = () => { const v=limpio(tx.value,60); if (!v) return; if (enviar({t:'texto', texto:v})) { tx.value=''; $('#j-env').textContent='✓ Enviada'; setTimeout(()=>{ const b=$('#j-env'); if(b) b.textContent='Enviar a la pantalla'; },1500); } };
       $('#j-env').onclick = mandar; tx.onkeydown = e => { if (e.key==='Enter') mandar(); }; }
     if ($('#d-jugar')) { $('#d-jugar').onclick = () => enviar({t:'decidir', jugar:true}); $('#d-pasar').onclick = () => enviar({t:'decidir', jugar:false}); }
@@ -1269,7 +1308,12 @@ function iniciarMovil(rol, codigoIni){
     let fase='', botones='';
     switch (s.fase) {
       case 'lobby': fase = `👥 ${s.fams[0].length+s.fams[1].length} jugadores conectados. Cuando estén todos, empieza.`;
-        botones = `<button class="btn verde" data-a="siguiente">▶ Empezar primera pregunta</button>`; break;
+        botones = (s.famsC||[[],[]]).map((l,e) => `<div class="tarjeta" style="text-align:left">
+            <div style="display:flex;align-items:center;gap:8px"><b style="flex:1;font-size:19px">${fam(e)}</b><button class="btn gris" style="padding:8px 12px;font-size:14px" data-ren="${e}">✏️ Nombre</button></div>
+            ${l.length ? l.map(j=>`<div class="ajuste" style="grid-template-columns:1fr auto auto"><span>${j.lider?'👑 ':''}${esc(j.n)}${j.on?'':' 💤'}</span>
+              <button data-lid="${esc(j.pid)}" title="Hacer líder">${j.lider?'👑 Líder':'👑'}</button><button data-cf="${esc(j.pid)}" title="Cambiar de familia">⇄</button></div>`).join('') : '<div class="sub">Nadie todavía</div>'}
+          </div>`).join('') + `<div class="sub">👑 = hacer líder · ⇄ = pasar a la otra familia</div>
+          <button class="btn verde" data-a="siguiente">▶ Empezar primera pregunta</button>`; break;
       case 'enf': fase = `🔔 ENFRENTAMIENTO — lee la pregunta. Botón: ${esc(s.reps[0]||'(nadie)')} vs ${esc(s.reps[1]||'(nadie)')}`;
         botones = `<div class="sub">¿Nadie tiene celular? Marca quién ganó el botón:</div><div class="fila-btn"><button class="btn" data-a="buzzManual" data-eq="0">${fam(0)}</button><button class="btn verde" data-a="buzzManual" data-eq="1">${fam(1)}</button></div>`; break;
       case 'enf_resp': fase = `🛎️ ${esc(s.buzz.nombre)} (${fam(s.buzz.eq)}) presionó primero. Voltea su respuesta o pon tache. Si no es la #1, responde el otro. Luego da el control a quien dijo la más alta.`;
@@ -1308,6 +1352,9 @@ function iniciarMovil(rol, codigoIni){
     mw.querySelectorAll('[data-rev]').forEach(b => b.onclick = () => acc('revelar', {i:+b.dataset.rev}));
     mw.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { const x={}; if (b.dataset.eq) x.eq=+b.dataset.eq; if (b.dataset.jugar) x.jugar=b.dataset.jugar==='1'; acc(b.dataset.a, x); });
     mw.querySelectorAll('[data-aj]').forEach(b => b.onclick = () => acc('ajustar', {eq:+b.dataset.aj, n:+b.dataset.n}));
+    mw.querySelectorAll('[data-lid]').forEach(b => b.onclick = () => acc('hacerLider', {pid:b.dataset.lid}));
+    mw.querySelectorAll('[data-cf]').forEach(b => b.onclick = () => acc('cambiarFam', {pid:b.dataset.cf}));
+    mw.querySelectorAll('[data-ren]').forEach(b => b.onclick = () => { const e=+b.dataset.ren; const n=prompt('Nombre de la familia', s.equipos[e].nombre); if (n) acc('nombre', {eq:e, nombre:n}); });
     const sal = $('#saltar'); if (sal) sal.onclick = () => { const L = s.lista||[]; const lista = L.map((p,i)=>(i+1)+'. '+p+((s.usadas||[]).includes(i)?' ✓':'')).join('\n'); const n = parseInt(prompt('¿Qué número de pregunta? (✓ = ya salió)\n\n'+lista),10); if (n>=1 && n<=L.length) acc('siguiente',{qi:n-1}); };
     const ir = $('#ir-dr'); if (ir) ir.onclick = () => {
       const n1 = prompt('Nombre del primer jugador del Dinero Rápido'); if (n1===null) return;
