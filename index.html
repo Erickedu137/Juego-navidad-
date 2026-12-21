@@ -727,6 +727,64 @@ button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset
 .visor #tiempo-remoto:not(:empty){display:inline-block;padding:4px 10px;border-radius:12px;background:#ffda78;color:#321b11;min-width:3.5em;font-size:1.1em;font-variant-numeric:tabular-nums}
 .visor .cab{flex-wrap:wrap;justify-content:center;gap:8px}
 @media(max-width:600px){.visor .cab:has(#tiempo-remoto:not(:empty)) #ec:not(.error){position:absolute;clip-path:inset(100%)}}
+/* Celulares del conductor y de las familias */
+#mw:not(.visor){gap:10px;padding:12px 14px calc(32px + env(safe-area-inset-bottom));overflow-wrap:anywhere;color:#fff9eb}
+#mw:not(.visor)>*{min-width:0}
+.entrada-m{padding:clamp(16px,7vh,75px) 0 12px}
+#mw .entrada-m h1{font:bold 34px/1.2 Nunito,system-ui,sans-serif;margin:9px 0}
+.entrada-m b{letter-spacing:3px;color:#ffe38c}
+#mw:not(.visor) .tarjeta,.preg-m{background:linear-gradient(130deg,#123b55ee,#081e39f5);border:1px solid #467189;border-radius:18px;box-shadow:inset 0 1px #fff1,0 5px 15px #00132833;padding:14px;gap:10px}
+#mw:not(.visor) .sub{font-size:15px;line-height:1.32;opacity:.93}
+#mw:not(.visor) .msg{font-size:21px;min-height:0;line-height:1.2}
+#mw:not(.visor) .btn{border-radius:13px;font-weight:900;min-height:44px;line-height:1.17}
+#mw:not(.visor) .btn.gris,.mando .volver{background:linear-gradient(#214963,#143653);border:1px solid #46718b;box-shadow:0 3px #071a2b}
+#mw:not(.visor) .btn.verde,#aceptar-sugerencia{background:linear-gradient(#008169,#005c53);border:1px solid #2ac1a2;box-shadow:0 3px #003c34;color:white}
+#mw:not(.visor) .btn:active,#aceptar-sugerencia:active{transform:translateY(2px)}
+#mw:not(.visor) input{color:#07223a;background:#fff9ea}
+#mw input:focus{outline:3px solid #ffcb61;outline-offset:2px}
+#mw .err:empty{display:none}
+#mw .elige button{min-width:0;padding:14px 6px;overflow-wrap:anywhere}
+#mw .elige .a,#mw:not(.visor) .marcador .a,#mw.mando .tarjeta.equipo-0{background:linear-gradient(135deg,#97203e,#490f28);border-color:#cc5267}
+#mw .elige .b,#mw:not(.visor) .marcador .b,#mw.mando .tarjeta.equipo-1{background:linear-gradient(135deg,#00725d,#00343c);border-color:#20b59c}
+#mw .elige button.sel{border-color:#ffd375;transform:none;box-shadow:0 0 12px #ffc34542}
+#mw .elige button.sel:before{content:'✓ '}
+#mw:not(.visor) .marcador{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#mw:not(.visor) .marcador div{position:relative;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:8px 9px 13px;text-align:left;font-size:14px;line-height:1.12;border:1px solid;border-radius:13px;outline:none}
+#mw:not(.visor) .marcador div:after{content:'';position:absolute;bottom:5px;left:6%;width:88%;height:3px;border-radius:4px;background:linear-gradient(90deg,#ffdc7d var(--puntos),#fff3 var(--puntos))}
+#mw:not(.visor) .marcador div.al-turno{border-color:#ffe19b;box-shadow:0 0 0 1px #ffe19b,0 0 14px #ffbb3c33}
+#mw:not(.visor) .marcador b{font-size:23px;color:#ffe491;white-space:nowrap}
+#mw[data-fase=lobby]:not(.visor) .marcador{display:none}
+.preg-m header{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:900;text-transform:uppercase;font-size:12px;text-align:left;letter-spacing:.05em;color:#ffe198}
+.preg-m header b{white-space:nowrap;background:#ffdc80;color:#302204;border-radius:20px;padding:4px 9px}
+.preg-m h2{font-size:20px;line-height:1.18;text-wrap:balance;margin-top:7px}
+.participante .chip{font-size:15px;padding:5px 13px;border:1px solid #ffffff40}
+#mw .fallos-m{font-size:25px;font-weight:900;color:#ff7586;line-height:1}
+#mw .recibida,#mw .c-dice{background:linear-gradient(150deg,#fff8dd,#ffdb84);border-color:#fff1bb;color:#262030;border-radius:17px}
+#mw .recibida .msg,#mw .c-dice strong{font-size:clamp(24px,7vw,32px);line-height:1.12;overflow-wrap:anywhere}
+#mw #reloj-jugador{box-shadow:0 3px 10px #06182c66;line-height:1.05}
+#mw #ayuda-voz{font-size:13px}
+#mw #buzzer{width:min(56vw,30svh,245px);height:min(56vw,30svh,245px);border:6px solid #ffda82;outline:4px solid #05233d;margin:8px auto 18px;font-size:clamp(22px,7.6vw,35px)}
+#mw #buzzer:disabled{border-color:#6996ae}
+#mw #buzzer:enabled{box-shadow:0 9px #7f1129,0 0 0 8px #071b30,0 0 32px #ffdb7799,inset 0 5px 10px #fff5}
+#mw #buzzer:active:enabled{transform:translateY(6px)}
+.mando .barra{font-size:14px;flex-wrap:wrap}
+.mando .c-fase{padding:9px 10px;background:#0a233e;border:1px solid #587d91;line-height:1.25;color:#ffdf8c}
+.mando[data-fase=robo] .c-fase{background:#951838;color:#fff;border-color:#ff9a99}
+#aceptar-sugerencia{display:block;width:100%;margin-top:8px;min-height:46px;font:inherit;font-size:17px;border-radius:12px;padding:9px}
+.mando .c-resp button{min-height:46px;background:linear-gradient(#194c72,#113355);border:1px solid #447498;padding:7px 9px}
+.mando .c-resp button .tx{text-align:left;overflow-wrap:anywhere;min-width:0}
+.mando .c-resp button .n,.mando .c-resp button .pt{flex:none}
+.mando .c-resp button.sug{border:2px solid #ffdc87;background:#105450}
+.mando .c-resp button.rev{background:#061f32;color:#a7c4d3;border-color:#294c66}
+.mando .pie-mando{border-radius:16px 16px 0 0;gap:8px;border-top:1px solid #537794;padding:8px 6px calc(9px + env(safe-area-inset-bottom));background:#061a30;box-shadow:0 -6px 18px #00132888}
+.mando .pie-mando .fila-btn{grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:5px}
+.mando .pie-mando .fila-btn .btn{font-size:14px;padding:7px 3px}
+.mando [data-a=tache]{font-size:18px;background:linear-gradient(#cc2347,#981434);padding:12px 6px}
+.mando #segundos{position:relative;overflow:hidden;font-variant-numeric:tabular-nums}
+.mando #segundos:after{content:'';position:absolute;bottom:0;left:0;width:var(--tiempo);height:4px;background:#51e5cd}
+#mw.mando #segundos.urgente{background:#ffc760;color:#2e1722}
+#mw .c-resp button{scroll-margin-bottom:155px}
+@media(max-width:365px){#mw:not(.visor){padding-inline:10px}.mando .barra{gap:4px}.mando .barra .estado-con{font-size:12px}.preg-m h2{font-size:18px}}
 </style>
 </head>
 <body>
@@ -2172,16 +2230,27 @@ function iniciarMovil(rol, codigoIni){
     window.addEventListener('pagehide',cancelarMicro);
   }
   mw.classList.toggle('mando',rol==='conductor');
+  mw.classList.toggle('participante',rol==='jugador');
+  function preguntaMovil(s){
+    return '<section class="preg-m"><header><span>'+esc(s.categoria)+' · '+esc(s.tituloRonda)+'</span><b>'+s.banco+' pts</b></header><h2>'+esc(s.pregunta)+'</h2></section>';
+  }
+  function marcarTurno(s){
+    mw.dataset.fase=s.fase;
+    const activo=s.fase==='robo'?1-s.turno:s.fase==='juego'?s.turno:s.fase==='enf_resp'?s.enfContesta:s.fase==='decide'?s.control:null;
+    mw.querySelectorAll('.marcador>div').forEach((el,i)=>{
+      el.classList.toggle('al-turno',activo===i);
+      el.style.setProperty('--puntos',Math.min(100,100*s.equipos[i].pts/(s.meta||300))+'%');
+    });
+  }
 
   function registro(){
     const esCond = rol==='conductor';
-    mw.innerHTML = `<h1 class="titulo">100 Navideños Dijeron</h1>
+    mw.innerHTML = `<div class="entrada-m"><div class="sello">✦ &nbsp; 100 NAVIDEÑOS DIJERON &nbsp; ✦</div><h1>${esCond?'Conduce el juego':'Únete al juego'}</h1>${codigo?'<div>Sala <b>'+esc(codigo)+'</b></div>':''}</div>
       <div class="tarjeta">
-        ${esCond ? `<div class="msg">Panel del conductor</div>
-          <div class="sub">Sala <b>${esc(codigo)}</b> · Busca el PIN en la TV</div>` : ''}
-        <input id="r-cod" placeholder="Código de sala" maxlength="6" autocapitalize="characters" value="${esc(codigo)}" ${codigo?'class="oculto"':''}>
+        ${esCond ? `<div class="sub">Ingresa el PIN que aparece en la TV</div>` : ''}
+        <input aria-label="Código de sala" id="r-cod" placeholder="Código de sala" maxlength="6" autocapitalize="characters" value="${esc(codigo)}" ${codigo?'class="oculto"':''}>
         ${esCond ? `<input id="r-pin" aria-label="PIN de cuatro dígitos" type="password" placeholder="PIN de 4 dígitos" inputmode="numeric" maxlength="4" value="${esc(pin)}">`
-                 : `<input id="r-nom" placeholder="Tu nombre" maxlength="18" value="${esc(nombre)}">
+                 : `<input aria-label="Tu nombre" id="r-nom" placeholder="Tu nombre" maxlength="18" value="${esc(nombre)}">
                     <div class="sub">Elige tu familia</div>
                     <div class="elige"><button class="a" data-eq="0">Familia 1</button><button class="b" data-eq="1">Familia 2</button></div>`}
         <button class="btn verde" id="r-ok">¡Entrar!</button>
@@ -2295,7 +2364,7 @@ function iniciarMovil(rol, codigoIni){
     if(rol==='visor'){verTablero(antes);return}
     rol==='conductor' ? pintarCond() : pintarJug();
     if(pendiente)reenviarTexto();
-    if(rol==='conductor' && S.dice && S.dice.texto!==antes?.dice?.texto && !document.querySelector('dialog[open]'))mw.querySelector('.c-dice')?.scrollIntoView({block:'nearest'});
+    if(rol==='conductor' && S.dice && (S.dice.texto!==antes?.dice?.texto || S.dice.nombre!==antes?.dice?.nombre) && !document.querySelector('dialog[open]'))mw.querySelector('.c-dice')?.scrollIntoView({block:'center'});
   }
 
   /* ---------- jugador ---------- */
@@ -2354,18 +2423,18 @@ function iniciarMovil(rol, codigoIni){
     const yo=s.yo||{eq:eqSel,nombre}; const fam = e => esc(s.equipos[e].nombre);
     const enfRival = s.reps ? s.reps[1-yo.eq] : null;
     let cuerpo = '';
-    const txtBox=()=>s.dice?`<div class="tarjeta"><b>✓ Respuesta recibida</b><div class="msg">${esc(s.dice.texto)}</div>Espera al conductor.</div>`:
+    const txtBox=()=>s.dice?`<div class="tarjeta recibida" role="status"><b>✓ Respuesta recibida</b><div class="msg">${esc(s.dice.texto)}</div>Espera al conductor.</div>`:
       `<div class="tarjeta contestar">
       ${Reconocimiento?'<button class="btn oro" id="dictar">🎙 Responder con voz</button>':''}
       <div id="ayuda-voz" class="sub" role="status">${Reconocimiento?'Al terminar de hablar se enviará el texto.':'Escribe o dicta con el micrófono del teclado.'}</div>
-      <input id="j-txt" placeholder="Escribe tu respuesta" maxlength="60" enterkeyhint="send" autocomplete="off">
+      <input aria-label="Tu respuesta" id="j-txt" placeholder="Escribe tu respuesta" maxlength="60" enterkeyhint="send" autocomplete="off">
       <button class="btn verde" id="j-env">Enviar respuesta</button></div>`;
     switch (s.fase) {
       case 'lobby': {
         const lider = s.lideres ? s.lideres[yo.eq] : null, liderOn = s.liderOn ? s.liderOn[yo.eq] : false;
         const miembros = (s.fams[yo.eq]||[]).map(j=>`${j.lider?'👑 ':''}${esc(j.n)}${j.on?'':' 💤'}`).join(' · ');
         cuerpo = `<div class="msg">¡Ya estás dentro! 🎄</div>
-          <div class="sub">Tu familia (puedes cambiarte antes de que empiece):</div>
+          <div class="sub">Elige tu familia antes de empezar</div>
           <div class="elige"><button class="a ${yo.eq===0?'sel':''}" data-f="0">${fam(0)}</button><button class="b ${yo.eq===1?'sel':''}" data-f="1">${fam(1)}</button></div>
           <div class="tarjeta">
             ${s.soyLider ? `<div class="msg">👑 ¡Eres el líder!</div>
@@ -2385,7 +2454,7 @@ function iniciarMovil(rol, codigoIni){
         break;
       case 'enf_resp': {
         const quien = s.quien ? esc(s.quien.nombre) : fam(s.enfContesta);
-        if (s.meToca) cuerpo = `<div class="msg">🎤 ¡Te toca contestar!</div><div class="sub">${s.gane ? 'Presionaste primero. ' : 'Si tu respuesta es más alta que la de tu rival, tu familia gana el control. '}Usa el micrófono o escribe.</div>` + txtBox('Escribe tu respuesta (opcional)');
+        if (s.meToca) cuerpo = `<div class="msg">Tu respuesta</div><div class="sub">${s.gane ? 'Presionaste primero. ' : 'Si tu respuesta es más alta que la de tu rival, tu familia gana el control. '}Usa el micrófono o escribe.</div>` + txtBox('Escribe tu respuesta (opcional)');
         else if (s.puedeTexto) cuerpo = `<div class="msg">🎤 Le toca a tu familia</div>` + txtBox('Respuesta (opcional)');
         else cuerpo = `<div class="msg">🎤 Contesta ${quien}</div><div class="sub">${fam(s.enfContesta)} · mira la pantalla 👀</div>`;
         break; }
@@ -2397,8 +2466,8 @@ function iniciarMovil(rol, codigoIni){
         break;
       case 'juego': {
         const quien = s.quien ? esc(s.quien.nombre) : fam(s.turno);
-        const tach = `<div class="tache-movil">${'✕'.repeat(s.taches)||'&nbsp;'}</div>`;
-        if (s.meToca) cuerpo = `<div class="msg">🎤 ¡Te toca contestar!</div>${tach}<div class="sub">Les quedan ${s.limite-s.taches} oportunidad${s.limite-s.taches===1?'':'es'}.</div>` + txtBox('Escribe tu respuesta (opcional)');
+        const tach = s.taches ? '<div class="fallos-m" aria-label="'+s.taches+' taches">'+'✕ '.repeat(s.taches)+'</div>' : '';
+        if (s.meToca) cuerpo = `${tach}<div class="sub">Les quedan ${s.limite-s.taches} oportunidad${s.limite-s.taches===1?'':'es'}.</div>` + txtBox('Escribe tu respuesta (opcional)');
         else if (yo.eq===s.turno) cuerpo = `<div class="msg">Su familia está jugando</div>${tach}<div class="sub">Ahora contesta <b>${quien}</b>. ¡No le soplen! 🤫</div>` + (s.puedeTexto ? txtBox('Respuesta de tu familia') : '');
         else cuerpo = `<div class="msg">Juega ${fam(s.turno)}</div>${tach}<div class="sub">Contesta ${quien}. ${s.subita?'Un fallo y pueden robar. ¡Prepárense!':'Con tres taches pueden robar. Vayan pensando una respuesta.'}</div>`;
         break; }
@@ -2426,7 +2495,7 @@ function iniciarMovil(rol, codigoIni){
     mw.innerHTML = `
       <div><span class="chip" style="background:${yo.eq===0?'var(--rojo)':'var(--verde)'}">${s.soyLider?'👑 ':''}${esc(yo.nombre)} · ${fam(yo.eq)}</span></div>
       <div class="marcador"><div class="a ${yo.eq===0?'yo':''}">${fam(0)}<b>${s.equipos[0].pts}</b></div><div class="b ${yo.eq===1?'yo':''}">${fam(1)}<b>${s.equipos[1].pts}</b></div></div>
-      ${s.qi>=0 && s.fase!=='dr' && s.fase!=='lobby' ? `<div class="tarjeta"><div class="sub">${esc(s.categoria)} · ${esc(s.tituloRonda)}</div><div style="font-weight:900;font-size:20px">${esc(s.pregunta)}</div></div>` : ''}
+      ${s.qi>=0 && s.fase!=='dr' && s.fase!=='lobby' ? preguntaMovil(s) : ''}
       ${s.msCuenta>0?`<div id="reloj-jugador" role="timer"><span>${s.puedeTexto?'¡Tu turno!':'Tiempo para responder'}</span><b></b></div>`:''}
       ${s.fase==='juego'&&s.taches===2?`${momento(s)}`:''}
       ${cuerpo}
@@ -2434,6 +2503,7 @@ function iniciarMovil(rol, codigoIni){
       ${s.ideas&&!s.dice?'<div id="ideas" aria-live="polite"></div>':''}
       <div class="estado-con"  id="ec"></div>`;
     con(conTxt, conMal);
+    marcarTurno(s);
     relojJugador();
     if(cambio&&s.puedeTexto)window.scrollTo(0,0);
     const listo=$('#j-listo');
@@ -2552,7 +2622,8 @@ function iniciarMovil(rol, codigoIni){
     if(!el)return;
     const seg=Math.max(0,Math.ceil(((S.msCuenta||0)-(Date.now()-recibido))/1000));
     el.textContent=seg ? seg+' s · Reiniciar' : 'Contar '+(S.opciones?.seg||15)+' s';
-    el.classList.toggle('urgente',seg>0 && seg<=2);
+    el.classList.toggle('urgente',seg>0 && seg<=3);
+    el.style.setProperty('--tiempo',Math.min(100,100*seg/(S.opciones?.seg||15))+'%');
   }
   if(rol==='conductor')setInterval(pintarCuenta,150);
   function pintarCond(){
@@ -2561,8 +2632,8 @@ function iniciarMovil(rol, codigoIni){
     const fam = e => esc(s.equipos[e].nombre);
     let fase='', botones='';
     switch (s.fase) {
-      case 'lobby': fase = `👥 ${s.fams[0].length+s.fams[1].length} jugadores conectados. Cuando estén todos, empieza.`;
-        botones = (s.famsC||[[],[]]).map((l,e) => `<div class="tarjeta" style="text-align:left">
+      case 'lobby': fase = `${s.fams.flat().filter(j=>j.on).length===1?'1 jugador conectado':s.fams.flat().filter(j=>j.on).length+' jugadores conectados'} · Empieza cuando estén todos listos.`;
+        botones = (s.famsC||[[],[]]).map((l,e) => `<div class="tarjeta grupo-m equipo-${e}" style="text-align:left">
             <div style="display:flex;align-items:center;gap:8px"><b style="flex:1;font-size:19px">${fam(e)}</b><button class="btn gris" style="padding:8px 12px;font-size:14px" data-ren="${e}">✏️ Nombre</button></div>
             ${l.length ? l.map(j=>`<div class="ajuste" style="grid-template-columns:1fr auto auto"><span>${j.lider?'👑 ':''}${esc(j.n)}${j.on?'':' 💤'}</span>
               <button data-lid="${esc(j.pid)}" title="Hacer líder">${j.lider?'👑 Líder':'👑'}</button><button data-cf="${esc(j.pid)}" title="Cambiar de familia">⇄</button></div>`).join('') : '<div class="sub">Nadie todavía</div>'}
@@ -2594,15 +2665,15 @@ function iniciarMovil(rol, codigoIni){
     mw.innerHTML = `
       <div class="barra">${botonAjustes}<span>Sala ${esc(codigo)}</span><span class="estado-con" id="ec"></span></div>
       <div class="marcador"><div class="a">${fam(0)}<b>${s.equipos[0].pts}</b></div><div class="b">${fam(1)}<b>${s.equipos[1].pts}</b></div></div>
-      ${s.qi>=0 && s.fase!=='lobby' ? `<div class="tarjeta"><div class="sub">${esc(s.categoria)} · ${esc(s.tituloRonda)} · en juego: <b>${s.banco}</b></div><div style="font-weight:900;font-size:21px">${esc(s.pregunta)}</div></div>` : ''}
-      <div class="c-fase">${fase}</div>
-      ${s.dice && califica ? `<div class="c-dice" role="status"><small>${esc(s.dice.nombre)} · ${fam(s.dice.eq)}</small><strong>${esc(s.dice.texto)}</strong>${s.sug>=0?`<span>${esc(s.motivo)} · #${s.sug+1} ${esc(s.respuestas[s.sug].txt)}</span>`:''}</div>` : ''}
+      ${s.qi>=0 && s.fase!=='lobby' ? preguntaMovil(s) : ''}
+      <div class="c-fase">${califica&&s.dice?(s.fase==='robo'?'Robo · Una oportunidad':'Revisa la respuesta') : fase}</div>
+      ${s.dice && califica ? `<div class="c-dice" role="status"><small>${esc(s.dice.nombre)} · ${fam(s.dice.eq)}</small><strong>${esc(s.dice.texto)}</strong>${s.sug>=0?`<span>${esc(s.motivo)}</span>${!s.revel[s.sug]?'<button type="button" id="aceptar-sugerencia">Revelar #'+(s.sug+1)+' · '+esc(s.respuestas[s.sug].txt)+'</button>':''}`:''}</div>` : ''}
       ${s.deshacer?`<button class="volver" data-a="deshacer">↶ Deshacer ${esc(s.deshacer)}</button>`:''}
       ${['lobby','fin'].includes(s.fase)?`<button id="c-temas" class="btn oro">Categorías · ${esc(resumenTemas(s.temas))}</button>`:''}
       ${accionArriba?botones:''}
       ${califica ? `<div class="c-resp">${resp}</div>
         <div class="pie-mando">
-        <button class="btn" data-a="tache" style="font-size:22px">✕ No está en el tablero</button>
+        <button class="btn" data-a="tache">✕ No está en el tablero</button>
         <div class="fila-btn"><button class="btn gris" id="segundos" data-a="cuenta">Contar</button>${s.cuenta?'<button class="btn gris" data-a="detener">Detener</button>':''}<button class="btn gris" data-a="leer">Leer pregunta</button></div></div>`
       : enJuego ? `<div class="c-sec">${s.fase==='fin'?'Toca para voltear las que faltaron':'Respuestas (solo tú las ves)'}</div><div class="c-resp">${resp}</div>
         ${s.fase==='enf' ? `<button class="btn gris" data-a="leer">🗣️ Leer pregunta</button>` : ''}` : ''}
@@ -2616,6 +2687,9 @@ function iniciarMovil(rol, codigoIni){
       </details>
       `;
     con(conTxt, conMal);
+    marcarTurno(s);
+    const aceptar=$('#aceptar-sugerencia');
+    if(aceptar)aceptar.onclick=()=>{if(S===s)acc('revelar',{i:s.sug})};
     pintarCuenta();
     if(s.fase==='enf'&&s.salida){
       mw.querySelectorAll('[data-a="buzzManual"]').forEach(b=>b.disabled=true);
