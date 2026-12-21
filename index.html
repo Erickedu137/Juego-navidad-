@@ -756,8 +756,16 @@ function iniciarTV(){
 
   let versionBanco=azar();
   const valido=a=>Array.isArray(a)&&a.length===5&&a.every(t=>Number.isInteger(t)&&t>=1&&t<=180);
-  let tiempos=[5,5,5,...TIEMPO_DR];
-  try{const a=JSON.parse(store.get('cn-tiempos'));if(valido(a))tiempos=a}catch{}
+  const claveTiempos='cn-tiempos-v2';
+  let tiempos=[15,15,15,...TIEMPO_DR];
+  try{
+    const actuales=JSON.parse(store.get(claveTiempos));
+    if(valido(actuales))tiempos=actuales;
+    else{
+      const previos=JSON.parse(store.get('cn-tiempos'));
+      if(valido(previos))tiempos=[15,15,15,...previos.slice(3)];
+    }
+  }catch{}
   const duracion=()=>tiempos[G.fase==='enf_resp'?0:G.fase==='robo'?2:1];
   let idTurno=azar();
   const enRespuesta=()=>['enf_resp','juego','robo'].includes(G.fase)&&!G.final;
@@ -837,7 +845,7 @@ function iniciarTV(){
         if(m.t==='opciones' && valido(m.tiempos)){
           tiempos=m.tiempos;preferida=String(m.nombre||'');voz=!!m.voz;sonido=!!m.sonido;
           elegirVoz();if(!voz){versionVoz++;window.speechSynthesis?.cancel()}
-          store.set('cn-tiempos',JSON.stringify(tiempos));store.set('cn-locutora',preferida);
+          store.set(claveTiempos,JSON.stringify(tiempos));store.set('cn-locutora',preferida);
           store.set('cn-voz',voz?'1':'0');store.set('cn-son',sonido?'1':'0');
           pintaSon();pintar();difundir();conn.send({t:'ajustado'});
         }
@@ -1720,7 +1728,7 @@ function iniciarMovil(rol, codigoIni){
     const el=$('#segundos');
     if(!el)return;
     const seg=Math.max(0,Math.ceil(((S.msCuenta||0)-(Date.now()-recibido))/1000));
-    el.textContent=seg ? seg+' s · Reiniciar' : 'Contar '+(S.opciones?.seg||5)+' s';
+    el.textContent=seg ? seg+' s · Reiniciar' : 'Contar '+(S.opciones?.seg||15)+' s';
     el.classList.toggle('urgente',seg>0 && seg<=2);
   }
   if(rol==='conductor')setInterval(pintarCuenta,150);
