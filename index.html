@@ -422,6 +422,29 @@ const NOMBRES_FAMILIAS = ["Familia Nochebuena", "Familia Rodolfo"];
   @keyframes premio{from{opacity:0;transform:translateY(5vh) scale(.8)}70%{transform:scale(1.04)}to{opacity:1;transform:none}}
   @media(min-width:761px){#tablero{padding:2vh 1.3vw;gap:1.3vh 1vw}#tv .fam .fn{font-size:min(3.2vh,2vw)}.fam .ft:empty{display:none}.casilla .atras{font-size:min(3.6vh,2.25vw)}}
   @media(prefers-reduced-motion:reduce){#tablero:before,#tablero:after,.casilla.nueva .in,.podio .p1,.fiesta .t2{animation:none}}
+  #respuesta-tv,.mando .c-dice{background:linear-gradient(120deg,#fff9df,#ffdf90);color:#101e38;text-align:center;border-radius:1.8vh;overflow-wrap:anywhere;padding:1vh 2vw;line-height:1.12;box-shadow:0 0 2vh #ffc14030}
+  #respuesta-tv small,.c-dice small{display:block;font-size:2.5vh;font-weight:900;color:#873327}
+  #respuesta-tv strong{font-size:min(7vh,6vw);font-weight:900}
+  #respuesta-tv strong.larga{font-size:min(5vh,4.3vw)}
+  .con-texto #preg{font-size:3vh}
+  .con-texto #preg small{display:none}
+  .mando .c-dice{padding:14px}
+  .c-dice strong{display:block;font-size:28px;margin:7px 0}
+  .c-dice small,.c-dice span{font-size:15px}
+  .mando .c-resp .sug{outline:3px solid var(--oro)}
+  .configurar,#panel-ajustes button{background:#244a70;color:white;border-radius:12px;padding:12px;font:inherit;font-weight:800}
+  #panel-ajustes{margin:auto;width:min(94vw,440px);max-height:92dvh;background:#0c213a;color:white;border:1px solid #456489;border-radius:22px;padding:18px;overscroll-behavior:contain}
+  #panel-ajustes::backdrop{background:#031123cf}
+  #preferencias{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  #preferencias label,.cab{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:bold}
+  #preferencias h3{color:#ffda80;margin-top:8px}
+  #preferencias input,#preferencias select{padding:9px;font-size:17px;border:none;border-radius:10px;min-width:0}
+  #preferencias input{width:80px;text-align:center}
+  #preferencias input[type=checkbox]{width:25px;height:25px;accent-color:#15ac83}
+  #preferencias small{color:#cfdfef;font-size:14px}
+  #panel-ajustes .aplicar{background:#ffdb7e;color:#10243b;position:sticky;bottom:0}
+  #panel-ajustes [data-op=reiniciar]{color:#ffbac1;background:#542439}
+  @media(max-width:760px){#respuesta-tv strong,#respuesta-tv strong.larga{font-size:27px}#respuesta-tv small{font-size:16px}.ed-lista button{flex-shrink:0}.ed-tabs button{padding:10px 8px}.ed-form{min-width:0}.ed-lista{max-height:160px}.mando .barra{font-size:14px}}
 </style>
 </head>
 <body>
@@ -443,6 +466,7 @@ const NOMBRES_FAMILIAS = ["Familia Nochebuena", "Familia Rodolfo"];
     <div class="fam b" id="fam1"><div><div class="fn" data-ren="1"></div><div class="ft"></div></div><div class="fp">0</div></div>
   </div>
   <div class="preg" id="preg"></div>
+  <div id="respuesta-tv" class="oculto" aria-live="polite"></div>
   <div class="tablero" id="tablero"></div>
   <div class="dr oculto" id="dr-tv"></div>
   <div class="tv-bottom">
@@ -581,12 +605,21 @@ sfx.redoble = () => { if(!sonido) return; for(let i=0;i<10;i++) tono(180+Math.ra
 
 /* ---------- voz (lee en voz alta en la pantalla) ---------- */
 let voz = store.get('cn-voz') !== '0', vozES = null;
-function elegirVoz(){ try{ const vs = speechSynthesis.getVoices(); vozES = vs.find(v=>/es[-_]MX/i.test(v.lang)) || vs.find(v=>/es[-_]US/i.test(v.lang)) || vs.find(v=>/^es/i.test(v.lang)) || null; }catch(e){} }
-try{ elegirVoz(); speechSynthesis.onvoiceschanged = elegirVoz; }catch(e){}
+let preferida=store.get('cn-locutora')||'';
+function voces(){
+ const peso=v=>(/^es[-_]MX/i.test(v.lang)?60:/^es[-_]US/i.test(v.lang)?20:0)+(/natural|premium|enhanced|neural/i.test(v.name)?35:0)+(/Dalia|Paulina|Sabina|Mónica|Elena/i.test(v.name)?12:0);
+ return (window.speechSynthesis?.getVoices()||[]).filter(v=>/^es/i.test(v.lang)).sort((a,b)=>peso(b)-peso(a));
+}
+function elegirVoz(nombre=preferida){
+ const vs=voces();
+ vozES=vs.find(v=>v.name===nombre)||vs[0]||null;
+}
+try{ elegirVoz(); speechSynthesis.onvoiceschanged = ()=>elegirVoz(); }catch(e){}
 let versionVoz=0;
-function hablar(texto, {cortar=true, demora=0}={}){
-  if (!voz || !('speechSynthesis' in window) || !texto) return;
-  const version=versionVoz; setTimeout(() => { if(version!==versionVoz)return; try{ if (cortar) speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(texto); u.lang = vozES ? vozES.lang : 'es-MX'; if (vozES) u.voice=vozES; u.rate=1.02; u.pitch=1.05; speechSynthesis.speak(u); }catch(e){} }, demora);
+function hablar(texto, {cortar=true, demora=0, prueba=null}={}){
+  if ((!voz && prueba===null) || !('speechSynthesis' in window) || !texto) return;
+  const version=versionVoz; setTimeout(() => { if(version!==versionVoz)return; try{ if (cortar) speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(texto); const v=prueba===null?vozES:(voces().find(x=>x.name===prueba)||voces()[0]); u.lang=v?.lang||'es-MX'; if(v)u.voice=v;
+    const fiesta=texto.includes('¡');u.rate=fiesta?1.06:.97;u.pitch=fiesta?1.14:1.04; speechSynthesis.speak(u); }catch(e){} }, demora);
 }
 
 /* ---------- confeti ---------- */
@@ -602,6 +635,85 @@ function pasoCf(){ cfx.clearRect(0,0,cf.width,cf.height);
   piezas = piezas.filter(p=>p.y<cf.height+30);
   for(const p of piezas){ p.x+=p.vx; p.y+=p.vy; p.vy+=.03; p.r+=p.vr; cfx.save(); cfx.translate(p.x,p.y); cfx.rotate(p.r); cfx.fillStyle=p.c; cfx.fillRect(-p.w/2,-p.h/2,p.w,p.h); cfx.restore(); }
   if(piezas.length) requestAnimationFrame(pasoCf); else { cfVivo=false; cfx.clearRect(0,0,cf.width,cf.height); } }
+
+  const clon = x => JSON.parse(JSON.stringify(x));
+  const ORIG_Q = clon(PREGUNTAS), ORIG_D = clon(DINERO_RAPIDO);
+  function editorCompartido(Q,D,guardarCambios){
+    const v = $('#velo-editor'); v.classList.remove('oculto');
+    const ed = { tab:'q', sel:0, Q:clon(Q), D:clon(D) };
+    const lista = () => ed.tab==='q' ? ed.Q : ed.D;
+    function leerForm(){
+      const q = lista()[ed.sel], p = v.querySelector('#e-p'); if (!q || !p) return;
+      q.p = p.value.trim();
+      q.r = [...v.querySelectorAll('.ed-fila')].map(f => [f.querySelector('.e-t').value.trim(), Math.max(0, Math.min(100, parseInt(f.querySelector('.e-n').value,10)||0))]).filter(r => r[0]);
+      if (ed.tab==='q') { const x = +v.querySelector('#e-x').value; if (x) q.x = x; else delete q.x; }
+    }
+    function suma(){ let s=0; v.querySelectorAll('.ed-fila').forEach(f => { if (f.querySelector('.e-t').value.trim()) s += parseInt(f.querySelector('.e-n').value,10)||0; });
+      const e=$('#e-suma'); if (e) { e.textContent = `Total: ${s} de 100 personas`; e.classList.toggle('mal', s>100); } }
+    function pinta(){
+      const L = lista(); if (ed.sel >= L.length) ed.sel = L.length-1; if (ed.sel<0) ed.sel=0;
+      const q = L[ed.sel];
+      const filas = q ? [...q.r, ...Array(Math.max(0, 8-q.r.length)).fill(['',''])].slice(0,8) : [];
+      v.innerHTML = `<div class="editor">
+        <div class="ed-top"><h2>📝 Editar preguntas</h2><div class="ed-tabs">
+          <button data-tab="q" class="${ed.tab==='q'?'sel':''}">Juego (${ed.Q.length})</button>
+          <button data-tab="d" class="${ed.tab==='d'?'sel':''}">Dinero Rápido (5)</button></div></div>
+        <div class="ed-body">
+          <div class="ed-lista">${L.map((x,i)=>`<button data-sel="${i}" class="${i===ed.sel?'sel':''}"><span class="nn">${i+1}</span><span>${esc(x.p||'(sin texto)')}</span></button>`).join('')}
+            ${ed.tab==='q' ? '<button class="nueva" id="e-nueva">＋ Nueva pregunta</button>' : ''}</div>
+          <div class="ed-form">${q ? `
+            <label>Pregunta ${ed.sel+1}</label><input id="e-p" class="pq" maxlength="120" value="${esc(q.p)}" placeholder="Ej. Algo que se pone en el árbol">
+            ${ed.tab==='q' ? `<label>Valor</label><select id="e-x">
+              <option value="0">Automático (1-3 simple, 4 doble, 5 en adelante triple)</option>
+              <option value="1" ${q.x===1?'selected':''}>Simple</option><option value="2" ${q.x===2?'selected':''}>Doble</option><option value="3" ${q.x===3?'selected':''}>Triple</option></select>` : ''}
+            <label>Respuestas y cuántas personas de 100 las dijeron</label>
+            <div class="ed-filas">${filas.map((r,i)=>`<div class="ed-fila"><span>${i+1}</span><input class="e-t" maxlength="40" placeholder="Respuesta ${i+1}" value="${esc(r[0])}"><input class="e-n" type="number" min="0" max="100" placeholder="pts" value="${esc(r[1])}"></div>`).join('')}</div>
+            <div class="ed-suma" id="e-suma"></div>
+            <div class="ed-nota">Al guardar se ordenan solas de mayor a menor. Deja vacíos los renglones que no uses (mínimo 2 respuestas).</div>
+            ${ed.tab==='q' && L.length>1 ? '<button class="btn" id="e-borrar" style="align-self:flex-start">🗑 Borrar esta pregunta</button>' : ''}` : ''}
+          </div>
+        </div>
+        <div class="ed-pie">
+          <button class="s" id="e-exp">⬇ Descargar copia</button>
+          <button class="s" id="e-imp">⬆ Cargar copia</button>
+          <button class="s" id="e-rest">↺ Restaurar originales</button>
+          <span class="esp"></span>
+          <button class="s" id="e-cancel">Cancelar</button>
+          <button class="g" id="e-guardar">💾 Guardar</button>
+        </div>
+        <input type="file" id="e-file" accept=".json,application/json" class="oculto"></div>`;
+      suma();
+      v.querySelectorAll('.e-n,.e-t').forEach(i => i.addEventListener('input', suma));
+      v.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { leerForm(); ed.tab=b.dataset.tab; ed.sel=0; pinta(); });
+      v.querySelectorAll('[data-sel]').forEach(b => b.onclick = () => { leerForm(); ed.sel=+b.dataset.sel; pinta(); });
+      const nueva=$('#e-nueva'); if (nueva) nueva.onclick = () => { leerForm(); ed.Q.push({p:'', r:[]}); ed.sel=ed.Q.length-1; pinta(); const p=$('#e-p'); if (p) p.focus(); };
+      const borrar=$('#e-borrar'); if (borrar) borrar.onclick = () => { if (!confirm('¿Borrar esta pregunta?')) return; ed.Q.splice(ed.sel,1); pinta(); };
+      $('#e-cancel').onclick = () => v.classList.add('oculto');
+      $('#e-rest').onclick = () => { if (!confirm('¿Regresar a las preguntas originales? (se aplica al guardar)')) return; ed.Q=clon(ORIG_Q); ed.D=clon(ORIG_D); ed.sel=0; pinta(); };
+      $('#e-exp').onclick = () => { leerForm();
+        const blob = new Blob([JSON.stringify({q:ed.Q, d:ed.D}, null, 2)], {type:'application/json'});
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'preguntas-100-navidenos.json'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500); };
+      $('#e-imp').onclick = () => $('#e-file').click();
+      $('#e-file').onchange = ev => { const f = ev.target.files[0]; if (!f) return; const rd = new FileReader();
+        rd.onload = () => { try { const c = JSON.parse(rd.result); const ok = x => Array.isArray(x) && x.every(q => q && typeof q.p==='string' && Array.isArray(q.r));
+            if (!ok(c.q) || !ok(c.d) || !c.q.length || c.d.length!==5) throw 0;
+            ed.Q = c.q.map(q=>({p:limpio(q.p,120), r:q.r.slice(0,8).map(r=>[limpio(r[0],40), Math.max(0,Math.min(100,parseInt(r[1],10)||0))]), ...( [1,2,3].includes(q.x)?{x:q.x}:{} )}));
+            ed.D = c.d.map(q=>({p:limpio(q.p,120), r:q.r.slice(0,8).map(r=>[limpio(r[0],40), Math.max(0,Math.min(100,parseInt(r[1],10)||0))])}));
+            ed.sel=0; pinta(); } catch(e){ alert('Ese archivo no es una copia válida de preguntas.'); } };
+        rd.readAsText(f); };
+      $('#e-guardar').onclick = guardarEditor;
+    }
+    function guardarEditor(){
+      leerForm();
+      for (const [tab, L] of [['q',ed.Q],['d',ed.D]]) for (let i=0;i<L.length;i++) {
+        const q = L[i];
+        if (!q.p || q.r.length < 2) { ed.tab=tab; ed.sel=i; pinta(); alert(`La pregunta ${i+1}${tab==='d'?' del Dinero Rápido':''} necesita texto y al menos 2 respuestas.`); return; }
+        q.r.sort((a,b)=>b[1]-a[1]);
+      }
+      guardarCambios(ed.Q,ed.D);
+    }
+    pinta();
+  }
 
 /* ---------- arranque ---------- */
 const params = new URLSearchParams(location.search);
@@ -622,8 +734,6 @@ function iniciarTV(){
   $('#tv').classList.remove('oculto');
   let codigo = store.get('cn-codigo') || codigoNuevo();
   let pin = store.get('cn-pin') || pinNuevo(); store.set('cn-pin', pin);
-  const clon = x => JSON.parse(JSON.stringify(x));
-  const ORIG_Q = clon(PREGUNTAS), ORIG_D = clon(DINERO_RAPIDO);
   try { const c = JSON.parse(store.get('cn-preguntas')||'null');
     if (c && Array.isArray(c.q) && c.q.length && Array.isArray(c.d) && c.d.length===5) { PREGUNTAS = c.q; DINERO_RAPIDO = c.d; } } catch(e){}
   let peer=null, intentos=0;
@@ -631,6 +741,12 @@ function iniciarTV(){
   const conductores = new Set(); // conexiones de conductor
   let ordenSig = 0;
 
+  let versionBanco=azar();
+  const valido=a=>Array.isArray(a)&&a.length===5&&a.every(t=>Number.isInteger(t)&&t>=1&&t<=180);
+  let tiempos=[5,5,5,...TIEMPO_DR];
+  try{const a=JSON.parse(store.get('cn-tiempos'));if(valido(a))tiempos=a}catch{}
+  const duracion=()=>tiempos[G.fase==='enf_resp'?0:G.fase==='robo'?2:1];
+  function contar(){G.totalMs=duracion()*1000;G.cuenta=Date.now()+G.totalMs}
   const historial=[];
   let revision=0;
   const G = {
@@ -688,7 +804,20 @@ function iniciarTV(){
         else try{ conn.send({t:'pinmal'}); }catch(e){}
         return;
       }
-      if (esCond) { if (m.t==='acc') accion(m); return; }
+      if (esCond) {
+        if(m.t==='banco')conn.send({t:'banco',q:PREGUNTAS,d:DINERO_RAPIDO,id:versionBanco});
+        if(m.t==='guardarBanco')conn.send({t:'resultado',error:guardarBanco(m.q,m.d,m.id)});
+        if(m.t==='probar')hablar('¡Bienvenidas, familias! ¿Están listas? ¡Que empiece el juego!',{prueba:String(m.nombre||'')});
+        if(m.t==='opciones' && valido(m.tiempos)){
+          tiempos=m.tiempos;preferida=String(m.nombre||'');voz=!!m.voz;sonido=!!m.sonido;
+          elegirVoz();if(!voz){versionVoz++;window.speechSynthesis?.cancel()}
+          store.set('cn-tiempos',JSON.stringify(tiempos));store.set('cn-locutora',preferida);
+          store.set('cn-voz',voz?'1':'0');store.set('cn-son',sonido?'1':'0');
+          pintaSon();pintar();difundir();conn.send({t:'ajustado'});
+        }
+        if(m.t==='acc')accion(m);
+        return;
+      }
       if (m.t==='unir') {
         pid = limpio(m.pid,40); if (!pid) return;
         const prev = jugadores.get(pid);
@@ -709,7 +838,7 @@ function iniciarTV(){
         }
       } else if (m.t==='texto') {
         const texto = limpio(m.texto,60); if (!texto) return;
-        if (puedeTexto(pid)) { G.dice = {eq:j.eq, nombre:j.nombre, texto}; sfx.tic(); pintar(); difundir(); }
+        if (puedeTexto(pid)) { G.cuenta=null; G.dice = {eq:j.eq, nombre:j.nombre, texto}; sfx.tic(); pintar(); difundir(); }
       } else if (m.t==='decidir') {
         if (G.fase==='decide' && j.eq===G.control && mandaLider(pid)) accion({a:'decidir', jugar: !!m.jugar});
       } else if (m.t==='familia') {
@@ -761,7 +890,7 @@ function iniciarTV(){
   function drPublico(){
     const d=G.dr, ahora=Date.now();
     return { j:d.j, nombres:d.nombres, tapar1:d.tapar1, total:drTotal(), meta:META_DINERO_RAPIDO,
-      restante: d.timer ? Math.max(0, d.timer - ahora) : null, durac: TIEMPO_DR[d.j-1],
+      restante: d.timer ? Math.max(0, d.timer - ahora) : null, durac: tiempos[d.j+2],
       filas: d.r.map((col,c)=>col.map(x => x && x.vis ? {txt:x.txt, pts:x.pts} : (x ? {lleno:true} : null))) };
   }
   function drTotal(){ if(!G.dr) return 0; let t=0; G.dr.r.forEach(col=>col.forEach(x=>{ if(x&&x.vis) t+=x.pts; })); return t; }
@@ -782,6 +911,7 @@ function iniciarTV(){
     s.siguiente = sigPregunta()>=0;
     s.lista = PREGUNTAS.map(x=>x.p); s.usadas = G.usadas; s.final = G.final; s.cuenta = !!G.cuenta;
     s.sug = sugerencia();
+    s.opciones={tiempos,voz,sonido,preferida,voces:voces().map(v=>v.name),actual:vozES?.name||'Voz del sistema',seg:duracion(),sintesis:!!window.speechSynthesis};
     s.revision=revision;
     s.deshacer=historial.at(-1)?.nombre || '';
     s.msCuenta=Math.max(0,(G.cuenta||0)-Date.now());
@@ -828,7 +958,7 @@ function iniciarTV(){
     hablar(nuevoCampeon ? `¡${G.equipos[eq].nombre} llegó a ${META_PUNTOS} puntos y gana el juego! ¡Vamos al Dinero Rápido!` : `${G.equipos[eq].nombre} se lleva ${G.banco} puntos`, {cortar:false, demora:300});
   }
   function alBuzz(){
-    G.cuenta = Date.now() + 5000; sfx.campana();
+    contar(); sfx.campana();
     G.enf = { primero: G.buzz.eq, contesta: G.buzz.eq, resp: [null,null] };
     G.quien = G.buzz.pid || null;
     hablar(`¡${G.buzz.nombre} presionó primero!`);
@@ -857,7 +987,7 @@ function iniciarTV(){
     if (G.fase === 'fin') { if (i >= 0) { G.revel[i] = true; sfx.correcto(); } return; }
     if (!['enf_resp','juego','robo'].includes(G.fase)) return;
     G.cuenta = null; G.dice = null;
-    if (i >= 0) { G.revel[i] = true; G.banco += q.r[i][1] * G.mult; sfx.correcto(); hablar(q.r[i][0]); }
+    if (i >= 0) { G.revel[i] = true; G.banco += q.r[i][1] * G.mult; sfx.correcto(); hablar(`${['¡Muy bien!','¡Ahí está!','¡Excelente!'][i%3]} ${q.r[i][0]}.`); }
     else { sfx.tache(); }
     if (G.fase === 'enf_resp') {
       const e = G.enf || (G.enf = {primero: G.buzz ? G.buzz.eq : 0, contesta: G.buzz ? G.buzz.eq : 0, resp:[null,null]});
@@ -866,7 +996,7 @@ function iniciarTV(){
       if (eq === e.primero) {
         const maxPts = Math.max(...q.r.map(r=>r[1]));
         if (i >= 0 && q.r[i][1] === maxPts) darControl(eq);            // dijo la #1: control directo
-        else { e.contesta = 1-eq; G.quien = G.reps[1-eq]; G.cuenta = Date.now()+5000;  // contesta el otro
+        else { e.contesta = 1-eq; G.quien = G.reps[1-eq]; contar();  // contesta el otro
                hablar(`Ahora contesta ${nombreDe(G.reps[1-eq]) || G.equipos[1-eq].nombre}`, {cortar:false, demora:700}); }
       } else {
         const a = e.resp[e.primero], b = i;
@@ -878,7 +1008,7 @@ function iniciarTV(){
       else {
         G.taches = Math.min(3, G.taches+1); mostrarTaches(G.taches);
         if (G.taches >= 3) { G.fase = 'robo'; G.quien = liderOAlguien(1-G.turno);
-          hablar(`¡Tres taches! ${G.equipos[1-G.turno].nombre} puede robar los puntos`, {cortar:false, demora:900}); }
+          hablar(`¡Atención! ¡Llegó el momento del robo! ${G.equipos[1-G.turno].nombre} puede robar los puntos`, {cortar:false, demora:900}); }
         else G.quien = siguienteQuien(G.turno, G.quien);
       }
     } else if (G.fase === 'robo') {
@@ -889,7 +1019,7 @@ function iniciarTV(){
   function leerPregunta(){
     const q = PREGUNTAS[G.qi]; if (!q) return;
     const tipo = G.mult===3 ? 'Pregunta triple. ' : G.mult===2 ? 'Pregunta doble. ' : '';
-    hablar(`${tipo}Cien personas dijeron: ${q.p}`, {demora: 600});
+    hablar(`${tipo}¡Cien navideños dijeron! ${q.p}`, {demora: 600});
   }
 
   const corregibles = new Map(Object.entries({
@@ -924,7 +1054,8 @@ function iniciarTV(){
         leerPregunta();
         break; }
       case 'leer': { if (G.fase==='dr') hablar('¡Dinero Rápido!'); else leerPregunta(); break; }
-      case 'cuenta': { G.cuenta = Date.now() + 5000; sfx.tic(); break; }
+      case 'detener': G.cuenta=null;break;
+      case 'cuenta': { contar(); sfx.tic(); break; }
       case 'final': { G.final = !G.final; if (G.final) { sfx.jingle(); confeti(500); const gan = G.equipos[0].pts>=G.equipos[1].pts ? 0 : 1; hablar(`¡Felices fiestas! Los campeones son ${G.equipos[gan].nombre}`, {demora:2500}); } break; }
       case 'buzzManual': {
         if (G.fase!=='enf' && G.fase!=='enf_resp') break;
@@ -957,7 +1088,7 @@ function iniciarTV(){
         G.fase='dr'; G.cuenta=null; G.final=false; G.dr={ j:1, nombres:[limpio(m.n1,18)||'Jugador 1', limpio(m.n2,18)||'Jugador 2'], tapar1:false, timer:null, r:[[null,null,null,null,null],[null,null,null,null,null]] };
         sfx.jingle(); hablar(`¡Dinero Rápido! Juegan ${G.dr.nombres[0]} y ${G.dr.nombres[1]}. Necesitan ${META_DINERO_RAPIDO} puntos.`, {demora:1800}); break; }
       case 'dr_jugador': { if(!G.dr) break; G.dr.j = m.j===2?2:1; G.dr.timer=null; G.dr.tapar1 = G.dr.j===2; break; }
-      case 'dr_tiempo': { if(!G.dr) break; G.dr.timer = Date.now() + TIEMPO_DR[G.dr.j-1]*1000; sfx.campana(); break; }
+      case 'dr_tiempo': { if(!G.dr) break; G.dr.timer = Date.now() + tiempos[G.dr.j+2]*1000; sfx.campana(); break; }
       case 'dr_parar': { if(!G.dr) break; G.dr.timer=null; break; }
       case 'dr_asignar': {
         if(!G.dr) break; const c=(m.j===2?2:1)-1, k=m.q|0; if(k<0||k>4) break;
@@ -998,14 +1129,14 @@ function iniciarTV(){
     pintarDR();
   }, 200);
 
-  // conteo de 5 segundos para responder
+  // conteo para responder
   let ultCuenta = null;
   setInterval(() => {
     const el = $('#cuenta');
     if (!G.cuenta) { el.classList.add('oculto'); ultCuenta=null; return; }
     const r = G.cuenta - Date.now(), s = Math.max(0, Math.ceil(r/1000));
     el.classList.remove('oculto'); el.querySelector('span').textContent = s;
-    el.style.setProperty('--p', Math.max(0, r/5000)); el.classList.toggle('poco', s<=2);
+    el.style.setProperty('--p', Math.max(0, r/G.totalMs)); el.classList.toggle('poco', s<=2);
     if (s !== ultCuenta) { ultCuenta = s; if (s>0) sfx.tic(); }
     if (r <= 0) { G.cuenta = null; sfx.fin(); setTimeout(()=>el.classList.add('oculto'), 600); difundirCond(); }
   }, 100);
@@ -1066,7 +1197,11 @@ function iniciarTV(){
       case 'fin': t = G.campeon!==null ? `🏆 ¡${eqN(G.campeon)} llegó a ${META_PUNTOS} puntos!` : `⭐ ${eqN(G.ganoRonda)} se lleva ${G.banco} puntos`; break;
       case 'dr': t = G.dr ? `💰 Turno de <b>${esc(G.dr.nombres[G.dr.j-1])}</b> · meta ${META_DINERO_RAPIDO} puntos` : ''; break;
     }
-    if (G.dice && ['enf_resp','juego','robo'].includes(G.fase)) t += ` <span class="burbuja">💬 ${esc(G.dice.nombre)}: “${esc(G.dice.texto)}”</span>`;
+    const cartel=$('#respuesta-tv');
+    const hay=G.dice && ['enf_resp','juego','robo'].includes(G.fase);
+    cartel.classList.toggle('oculto',!hay);
+    $('#tv').classList.toggle('con-texto',!!hay);
+    cartel.innerHTML=hay?`<small>${esc(G.dice.nombre)} · ${eqN(G.dice.eq)}</small><strong class="${G.dice.texto.length>32?'larga':''}">${esc(G.dice.texto)}</strong>`:'';
     $('#ticker').innerHTML = t;
 
     pintarLobby();
@@ -1099,7 +1234,7 @@ function iniciarTV(){
     const seg = P.restante!=null ? Math.ceil(P.restante/1000) : null;
     const gano = P.total >= META_DINERO_RAPIDO;
     $('#dr-tv').innerHTML = col(0) + col(1) + `<div class="dr-pie" style="grid-column:1/-1">
-      <div class="dr-reloj ${seg!=null&&seg<=5?'poco':''}">${seg!=null ? seg : (d.timer===null ? TIEMPO_DR[d.j-1] : 0)}</div>
+      <div class="dr-reloj ${seg!=null&&seg<=5?'poco':''}">${seg!=null ? seg : (d.timer===null ? tiempos[d.j+2] : 0)}</div>
       <div class="dr-total">TOTAL <b>${P.total}</b></div>
       ${gano?'<div class="gran-msg"><div class="t3" style="color:var(--oro)">🎉 ¡GANARON EL DINERO RÁPIDO! 🎉</div></div>':''}</div>`;
     $('#bv').textContent = P.total;
@@ -1178,10 +1313,10 @@ function iniciarTV(){
       <button class="btn gris" id="m-reini">↺ Reiniciar marcador y preguntas</button>
       <button class="btn gris" id="m-sala">✦ Crear sala nueva (todos vuelven a escanear)</button>
       <button class="btn" id="m-cerrar">Cerrar</button>
-      <p class="ayuda">Teclado: <kbd>N</kbd> siguiente · <kbd>1</kbd>–<kbd>8</kbd> voltear · <kbd>X</kbd> no está (tache) · <kbd>A</kbd>/<kbd>B</kbd> quién presionó · <kbd>J</kbd> jugar · <kbd>P</kbd> pasar · <kbd>R</kbd> mostrar resto · <kbd>C</kbd> conteo de 5 s · <kbd>L</kbd> leer pregunta · haz clic en el nombre de una familia para cambiarlo</p></div>`;
+      <p class="ayuda">Teclado: <kbd>N</kbd> siguiente · <kbd>1</kbd>–<kbd>8</kbd> voltear · <kbd>X</kbd> no está (tache) · <kbd>A</kbd>/<kbd>B</kbd> quién presionó · <kbd>J</kbd> jugar · <kbd>P</kbd> pasar · <kbd>R</kbd> mostrar resto · <kbd>C</kbd> conteo · <kbd>L</kbd> leer pregunta · haz clic en el nombre de una familia para cambiarlo</p></div>`;
     $('#m-cerrar').onclick = () => v.classList.add('oculto');
     $('#m-editor').onclick = () => { v.classList.add('oculto'); abrirEditor(); };
-    $('#m-voz').onclick = () => { voz=!voz; store.set('cn-voz', voz?'1':'0'); $('#m-voz').textContent = voz ? '🗣️ Voz: encendida' : '🤐 Voz: apagada'; if (voz) hablar('¡Hola! Yo leeré las preguntas.'); else try{ speechSynthesis.cancel(); }catch(e){} };
+    $('#m-voz').onclick = () => { voz=!voz; difundirCond(); store.set('cn-voz', voz?'1':'0'); $('#m-voz').textContent = voz ? '🗣️ Voz: encendida' : '🤐 Voz: apagada'; if (voz) hablar('¡Hola! Yo leeré las preguntas.'); else try{ speechSynthesis.cancel(); }catch(e){} };
     $('#m-final').onclick = () => { v.classList.add('oculto'); accion({a:'final'}); };
     $('#m-lobby').onclick = () => { v.classList.add('oculto'); accion({a:'lobby'}); };
     $('#m-reini').onclick = () => { if (confirm('¿Poner el marcador en cero y empezar de nuevo?')) { v.classList.add('oculto'); accion({a:'reiniciar'}); } };
@@ -1196,96 +1331,30 @@ function iniciarTV(){
     try{ const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); }catch(e){}
     const a = $('#activar'); if (a) a.remove(); });
 
-  /* ----- editor de preguntas ----- */
   function abrirEditor(){
-    const v = $('#velo-editor'); v.classList.remove('oculto');
-    const ed = { tab:'q', sel:0, Q:clon(PREGUNTAS), D:clon(DINERO_RAPIDO) };
-    const lista = () => ed.tab==='q' ? ed.Q : ed.D;
-    function leerForm(){
-      const q = lista()[ed.sel], p = v.querySelector('#e-p'); if (!q || !p) return;
-      q.p = p.value.trim();
-      q.r = [...v.querySelectorAll('.ed-fila')].map(f => [f.querySelector('.e-t').value.trim(), Math.max(0, Math.min(100, parseInt(f.querySelector('.e-n').value,10)||0))]).filter(r => r[0]);
-      if (ed.tab==='q') { const x = +v.querySelector('#e-x').value; if (x) q.x = x; else delete q.x; }
-    }
-    function suma(){ let s=0; v.querySelectorAll('.ed-fila').forEach(f => { if (f.querySelector('.e-t').value.trim()) s += parseInt(f.querySelector('.e-n').value,10)||0; });
-      const e=$('#e-suma'); if (e) { e.textContent = `Total: ${s} de 100 personas`; e.classList.toggle('mal', s>100); } }
-    function pinta(){
-      const L = lista(); if (ed.sel >= L.length) ed.sel = L.length-1; if (ed.sel<0) ed.sel=0;
-      const q = L[ed.sel];
-      const filas = q ? [...q.r, ...Array(Math.max(0, 8-q.r.length)).fill(['',''])].slice(0,8) : [];
-      v.innerHTML = `<div class="editor">
-        <div class="ed-top"><h2>📝 Editar preguntas</h2><div class="ed-tabs">
-          <button data-tab="q" class="${ed.tab==='q'?'sel':''}">Juego (${ed.Q.length})</button>
-          <button data-tab="d" class="${ed.tab==='d'?'sel':''}">Dinero Rápido (5)</button></div></div>
-        <div class="ed-body">
-          <div class="ed-lista">${L.map((x,i)=>`<button data-sel="${i}" class="${i===ed.sel?'sel':''}"><span class="nn">${i+1}</span><span>${esc(x.p||'(sin texto)')}</span></button>`).join('')}
-            ${ed.tab==='q' ? '<button class="nueva" id="e-nueva">＋ Nueva pregunta</button>' : ''}</div>
-          <div class="ed-form">${q ? `
-            <label>Pregunta ${ed.sel+1}</label><input id="e-p" class="pq" maxlength="120" value="${esc(q.p)}" placeholder="Ej. Algo que se pone en el árbol">
-            ${ed.tab==='q' ? `<label>Valor</label><select id="e-x">
-              <option value="0">Automático (1-3 simple, 4 doble, 5 en adelante triple)</option>
-              <option value="1" ${q.x===1?'selected':''}>Simple</option><option value="2" ${q.x===2?'selected':''}>Doble</option><option value="3" ${q.x===3?'selected':''}>Triple</option></select>` : ''}
-            <label>Respuestas y cuántas personas de 100 las dijeron</label>
-            <div class="ed-filas">${filas.map((r,i)=>`<div class="ed-fila"><span>${i+1}</span><input class="e-t" maxlength="40" placeholder="Respuesta ${i+1}" value="${esc(r[0])}"><input class="e-n" type="number" min="0" max="100" placeholder="pts" value="${esc(r[1])}"></div>`).join('')}</div>
-            <div class="ed-suma" id="e-suma"></div>
-            <div class="ed-nota">Al guardar se ordenan solas de mayor a menor. Deja vacíos los renglones que no uses (mínimo 2 respuestas).</div>
-            ${ed.tab==='q' && L.length>1 ? '<button class="btn" id="e-borrar" style="align-self:flex-start">🗑 Borrar esta pregunta</button>' : ''}` : ''}
-          </div>
-        </div>
-        <div class="ed-pie">
-          <button class="s" id="e-exp">⬇ Descargar copia</button>
-          <button class="s" id="e-imp">⬆ Cargar copia</button>
-          <button class="s" id="e-rest">↺ Restaurar originales</button>
-          <span class="esp"></span>
-          <button class="s" id="e-cancel">Cancelar</button>
-          <button class="g" id="e-guardar">💾 Guardar</button>
-        </div>
-        <input type="file" id="e-file" accept=".json,application/json" class="oculto"></div>`;
-      suma();
-      v.querySelectorAll('.e-n,.e-t').forEach(i => i.addEventListener('input', suma));
-      v.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { leerForm(); ed.tab=b.dataset.tab; ed.sel=0; pinta(); });
-      v.querySelectorAll('[data-sel]').forEach(b => b.onclick = () => { leerForm(); ed.sel=+b.dataset.sel; pinta(); });
-      const nueva=$('#e-nueva'); if (nueva) nueva.onclick = () => { leerForm(); ed.Q.push({p:'', r:[]}); ed.sel=ed.Q.length-1; pinta(); const p=$('#e-p'); if (p) p.focus(); };
-      const borrar=$('#e-borrar'); if (borrar) borrar.onclick = () => { if (!confirm('¿Borrar esta pregunta?')) return; ed.Q.splice(ed.sel,1); pinta(); };
-      $('#e-cancel').onclick = () => v.classList.add('oculto');
-      $('#e-rest').onclick = () => { if (!confirm('¿Regresar a las preguntas originales? (se aplica al guardar)')) return; ed.Q=clon(ORIG_Q); ed.D=clon(ORIG_D); ed.sel=0; pinta(); };
-      $('#e-exp').onclick = () => { leerForm();
-        const blob = new Blob([JSON.stringify({q:ed.Q, d:ed.D}, null, 2)], {type:'application/json'});
-        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'preguntas-100-navidenos.json'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500); };
-      $('#e-imp').onclick = () => $('#e-file').click();
-      $('#e-file').onchange = ev => { const f = ev.target.files[0]; if (!f) return; const rd = new FileReader();
-        rd.onload = () => { try { const c = JSON.parse(rd.result); const ok = x => Array.isArray(x) && x.every(q => q && typeof q.p==='string' && Array.isArray(q.r));
-            if (!ok(c.q) || !ok(c.d) || !c.q.length || c.d.length!==5) throw 0;
-            ed.Q = c.q.map(q=>({p:limpio(q.p,120), r:q.r.slice(0,8).map(r=>[limpio(r[0],40), Math.max(0,Math.min(100,parseInt(r[1],10)||0))]), ...( [1,2,3].includes(q.x)?{x:q.x}:{} )}));
-            ed.D = c.d.map(q=>({p:limpio(q.p,120), r:q.r.slice(0,8).map(r=>[limpio(r[0],40), Math.max(0,Math.min(100,parseInt(r[1],10)||0))])}));
-            ed.sel=0; pinta(); } catch(e){ alert('Ese archivo no es una copia válida de preguntas.'); } };
-        rd.readAsText(f); };
-      $('#e-guardar').onclick = guardarEditor;
-    }
-    function guardarEditor(){
-      leerForm();
-      for (const [tab, L] of [['q',ed.Q],['d',ed.D]]) for (let i=0;i<L.length;i++) {
-        const q = L[i];
-        if (!q.p || q.r.length < 2) { ed.tab=tab; ed.sel=i; pinta(); alert(`La pregunta ${i+1}${tab==='d'?' del Dinero Rápido':''} necesita texto y al menos 2 respuestas.`); return; }
-        q.r.sort((a,b)=>b[1]-a[1]);
-      }
-      PREGUNTAS = ed.Q; DINERO_RAPIDO = ed.D;
-      store.set('cn-preguntas', JSON.stringify({q:PREGUNTAS, d:DINERO_RAPIDO}));
-      G.usadas = G.usadas.filter(i => i < PREGUNTAS.length);
-      if (G.qi >= PREGUNTAS.length) { G.qi=-1; if (G.fase!=='dr') G.fase='lobby'; }
-      else if (G.qi >= 0) G.revel = PREGUNTAS[G.qi].r.map((_,i)=>!!G.revel[i]);
-      v.classList.add('oculto');
-      guardar(); pintar(); difundir();
-    }
-    pinta();
+    const inicial=versionBanco;
+    editorCompartido(PREGUNTAS,DINERO_RAPIDO,(q,d)=>{
+      const error=guardarBanco(q,d,inicial);
+      if(error)alert(error);else $('#velo-editor').classList.add('oculto');
+    });
   }
-
+  function guardarBanco(q,d,id){
+    if(id!==versionBanco)return 'Las preguntas cambiaron en otra pantalla. Vuelve a abrir el editor.';
+    const valida=x=>x && typeof x.p==='string' && x.p.trim() && x.p.length<=120 && (!x.x||[1,2,3].includes(x.x)) && Array.isArray(x.r)&&x.r.length>=2&&x.r.length<=8&&x.r.every(r=>Array.isArray(r)&&typeof r[0]==='string'&&r[0].trim()&&r[0].length<=40&&Number.isInteger(r[1])&&r[1]>=0&&r[1]<=100);
+    if(!Array.isArray(q)||!q.length||!Array.isArray(d)||d.length!==5||![...q,...d].every(valida))return 'Revisa el texto y los puntos de las preguntas.';
+    const igual=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    if(G.usadas.some(i=>!igual(q[i],PREGUNTAS[i])))return 'Evita cambiar o mover preguntas ya jugadas. Puedes editar las que faltan o reiniciar la partida desde Ajustes.';
+    if(G.dr&&!igual(d,DINERO_RAPIDO))return 'Termina Dinero Rápido antes de editar sus preguntas.';
+    try{localStorage.setItem('cn-preguntas',JSON.stringify({q,d}))}catch{return 'No se pudo guardar en la TV. Revisa el almacenamiento.'}
+    PREGUNTAS=q; DINERO_RAPIDO=d; versionBanco=azar();guardar();pintar();difundir();
+    return '';
+  }
   document.querySelectorAll('[data-ren]').forEach(el => el.onclick = () => { const eq=+el.dataset.ren; const n=prompt('Nombre de la familia', G.equipos[eq].nombre); if (n) accion({a:'nombre', eq, nombre:n}); });
   $('#h-cond').onclick = abrirConductor;
   $('#h-menu').onclick = menu;
   $('#unete').onclick = () => accion({a:'lobby'});
   const pintaSon = () => $('#h-son').textContent = sonido?'🔊':'🔇';
-  $('#h-son').onclick = () => { sonido=!sonido; store.set('cn-son',sonido?'1':'0'); pintaSon(); }; pintaSon();
+  $('#h-son').onclick = () => { sonido=!sonido; difundirCond(); store.set('cn-son',sonido?'1':'0'); pintaSon(); }; pintaSon();
   $('#h-full').onclick = () => { try{ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }catch(e){} };
   addEventListener('keydown', ev => {
     if (/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return;
@@ -1394,6 +1463,11 @@ function iniciarMovil(rol, codigoIni){
   function recibir(m){
     if (!m||typeof m!=='object') return;
     if (m.t==='pinmal') { clearTimeout(reintento); try{conn.close();}catch(e){} conn=null; pin=''; store.set('cn-pin-c',''); registro(); $('#r-err').textContent='PIN incorrecto'; return; }
+    if(rol==='conductor'){
+      if(m.t==='ajustado'){ajustes.close();con('✓ Ajustes guardados');return}
+      if(m.t==='banco' && ajustes.open){ajustes.close();editorCompartido(m.q,m.d,(q,d)=>pedir({t:'guardarBanco',id:m.id,q,d}));return}
+      if(m.t==='resultado'){if(m.error)alert(m.error);else{$('#velo-editor').classList.add('oculto');con('✓ Preguntas guardadas')}return}
+    }
     if (m.t!=='estado') return;
     const antes = S; S = m; recibido = Date.now();
     if (rol==='jugador') {
@@ -1403,6 +1477,7 @@ function iniciarMovil(rol, codigoIni){
     }
     ultTaches = S.taches; ultFase = S.fase;
     rol==='conductor' ? pintarCond() : pintarJug();
+    if(rol==='conductor' && S.dice && S.dice.texto!==antes?.dice?.texto && !document.querySelector('dialog[open]'))mw.querySelector('.c-dice')?.scrollIntoView({block:'nearest'});
   }
 
   /* ---------- jugador ---------- */
@@ -1492,11 +1567,48 @@ function iniciarMovil(rol, codigoIni){
   }
 
   /* ---------- conductor ---------- */
+  const ajustes=document.createElement('dialog');
+  ajustes.id='panel-ajustes'; document.body.append(ajustes);
+  const botonAjustes='<button class="configurar" type="button">⚙ Ajustes</button>';
+  function pedir(m){if(!enviar(m))alert('No hay conexión con la TV. Intenta de nuevo.')}
+  mw.addEventListener('click',e=>{if(e.target.closest('.configurar'))abrirAjustes()});
+  function abrirAjustes(){
+    const o=S.opciones;
+    if(!o)return alert('Actualiza la pantalla de la TV para usar los ajustes.');
+    ajustes.innerHTML=`<form id="preferencias">
+      <div class="cab"><h2>Ajustes del juego</h2><button type="button" id="salir">Cerrar</button></div>
+      <button type="button" id="preguntas">Editar preguntas y respuestas</button>
+      <h3>Tiempo en segundos</h3>
+      ${['Cara a cara','Turno normal','Robo','Dinero Rápido · 1','Dinero Rápido · 2'].map((n,i)=>`<label>${n}<input type="number" inputmode="numeric" required min="1" max="180" value="${o.tiempos[i]}"></label>`).join('')}
+      <small>De 1 a 180 segundos. Se aplica al próximo conteo. En turno y robo, tú inicias el reloj.</small>
+      <h3>Audio de la TV</h3>
+      <label>Voz del concurso<input id="locucion" type="checkbox" ${o.voz?'checked':''}></label>
+      <select id="voces" aria-label="Voz de la TV"><option value="">Automática</option>${o.voces.map(n=>`<option ${n===o.preferida?'selected':''}>${esc(n)}</option>`).join('')}</select>
+      <small>${o.sintesis?'Voz actual · '+esc(o.actual)+'. Toca la TV una vez para activar el audio.':'Esta TV no admite lectura en voz alta.'}</small>
+      <button type="button" id="oir" ${o.sintesis?'':'disabled'}>Probar voz en la TV</button>
+      <label>Música y efectos<input id="efectos" type="checkbox" ${o.sonido?'checked':''}></label>
+      <button type="submit" class="aplicar">Guardar ajustes</button>
+      <button type="button" data-op="lobby">Mostrar QR y jugadores</button>
+      <button type="button" data-op="final">${S.final?'Ocultar':'Mostrar'} campeones</button>
+      <button type="button" data-op="reiniciar">Reiniciar partida</button>
+    </form>`;
+    ajustes.showModal();ajustes.scrollTop=0;
+    $('#salir').onclick=()=>ajustes.close();
+    $('#oir').onclick=()=>pedir({t:'probar',nombre:$('#voces').value});
+    $('#preguntas').onclick=()=>pedir({t:'banco'});
+    ajustes.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{
+      const a=b.dataset.op;
+      if(a==='reiniciar'&&!confirm('¿Borrar marcador y progreso de la partida?'))return;
+      if(a==='lobby'&&S.fase!=='lobby'&&!confirm('¿Salir de la ronda y volver a la sala?'))return;
+      ajustes.close();acc(a);
+    });
+    $('#preferencias').onsubmit=e=>{e.preventDefault();pedir({t:'opciones',tiempos:[...ajustes.querySelectorAll('input[type=number]')].map(x=>+x.value),voz:$('#locucion').checked,sonido:$('#efectos').checked,nombre:$('#voces').value})};
+  }
   function pintarCuenta(){
     const el=$('#segundos');
     if(!el)return;
     const seg=Math.max(0,Math.ceil(((S.msCuenta||0)-(Date.now()-recibido))/1000));
-    el.textContent=seg ? seg+' s · Reiniciar' : '⏱ Contar 5 s';
+    el.textContent=seg ? seg+' s · Reiniciar' : 'Contar '+(S.opciones?.seg||5)+' s';
     el.classList.toggle('urgente',seg>0 && seg<=2);
   }
   if(rol==='conductor')setInterval(pintarCuenta,150);
@@ -1533,17 +1645,17 @@ function iniciarMovil(rol, codigoIni){
     const accionArriba=['enf','decide','fin'].includes(s.fase);
     const resp = enJuego ? s.respuestas.map((r,i)=>`<button class="${s.revel[i]?'rev':''} ${s.sug===i&&!s.revel[i]?'sug':''}" data-rev="${i}" ${s.revel[i]||(!califica&&s.fase!=='fin')?'disabled':''}><span class="n">${i+1}</span><span class="tx">${esc(r.txt)}</span><span class="pt">${r.pts}${s.mult>1?' ×'+s.mult:''}</span></button>`).join('') : '';
     mw.innerHTML = `
-      <div class="barra"><span>Sala ${esc(codigo)}</span><span class="estado-con" id="ec"></span></div>
+      <div class="barra">${botonAjustes}<span>Sala ${esc(codigo)}</span><span class="estado-con" id="ec"></span></div>
       <div class="marcador"><div class="a">${fam(0)}<b>${s.equipos[0].pts}</b></div><div class="b">${fam(1)}<b>${s.equipos[1].pts}</b></div></div>
       ${s.qi>=0 && s.fase!=='lobby' ? `<div class="tarjeta"><div class="sub">Pregunta ${s.ronda||s.qi+1} · ${nombreMult(s.mult)} · en juego: <b>${s.banco}</b></div><div style="font-weight:900;font-size:21px">${esc(s.pregunta)}</div></div>` : ''}
       <div class="c-fase">${fase}</div>
-      ${s.dice && ['enf_resp','juego','robo'].includes(s.fase) ? `<div class="c-dice">💬 ${esc(s.dice.nombre)} escribió: “${esc(s.dice.texto)}”${s.sug>=0?' → ¿es la #'+(s.sug+1)+'?':''}</div>` : ''}
+      ${s.dice && califica ? `<div class="c-dice" role="status"><small>${esc(s.dice.nombre)} · ${fam(s.dice.eq)}</small><strong>${esc(s.dice.texto)}</strong>${s.sug>=0&&!s.revel[s.sug]?`<span>Posible coincidencia · #${s.sug+1} ${esc(s.respuestas[s.sug].txt)}</span>`:''}</div>` : ''}
       ${s.deshacer?`<button class="volver" data-a="deshacer">↶ Deshacer ${esc(s.deshacer)}</button>`:''}
       ${accionArriba?botones:''}
       ${califica ? `<div class="c-resp">${resp}</div>
         <div class="pie-mando">
         <button class="btn" data-a="tache" style="font-size:22px">✕ No está en el tablero</button>
-        <div class="fila-btn"><button class="btn gris" id="segundos" data-a="cuenta">⏱ Contar 5 s</button><button class="btn gris" data-a="leer">Leer pregunta</button></div></div>`
+        <div class="fila-btn"><button class="btn gris" id="segundos" data-a="cuenta">Contar</button>${s.cuenta?'<button class="btn gris" data-a="detener">Detener</button>':''}<button class="btn gris" data-a="leer">Leer pregunta</button></div></div>`
       : enJuego ? `<div class="c-sec">${s.fase==='fin'?'Toca para voltear las que faltaron':'Respuestas (solo tú las ves)'}</div><div class="c-resp">${resp}</div>
         ${s.fase==='enf' ? `<button class="btn gris" data-a="leer">🗣️ Leer pregunta</button>` : ''}` : ''}
       ${accionArriba?'':botones}
@@ -1588,11 +1700,11 @@ function iniciarMovil(rol, codigoIni){
         <div class="acc">${c===1?`<button data-rep="${k}">🔁 Repetida</button>`:''}<button data-dv="${k}" ${mio&&!mio.vis?'':'disabled style="opacity:.4"'}>${mio&&mio.vis?'✓ En pantalla':'📺 Revelar'}</button></div></div>`;
     }).join('');
     mw.innerHTML = `
-      <div><span class="chip" style="background:var(--oro);color:var(--noche)">🎤 Dinero Rápido · total ${d.total}/${d.meta}</span></div>
+      ${botonAjustes}<div><span class="chip" style="background:var(--oro);color:var(--noche)">🎤 Dinero Rápido · total ${d.total}/${d.meta}</span></div>
       <div class="tabs"><button class="${j===1?'sel':''}" data-dj="1">${esc(d.nombres[0])}</button><button class="${j===2?'sel':''}" data-dj="2">${esc(d.nombres[1])}</button></div>
       <div class="c-fase">${j===1 ? `1) Saca a ${esc(d.nombres[1])} del cuarto. 2) Inicia el tiempo (${s.dr.durac}s) y lee las 5 preguntas rápido. 3) Toca la respuesta que más se parezca a lo que dijo. 4) Revela una por una.`
         : `Las respuestas de ${esc(d.nombres[0])} están tapadas en la pantalla. Inicia el tiempo (${s.dr.durac}s). Si repite una respuesta, toca “Repetida” para que diga otra.`}</div>
-      <div class="fila-btn"><button class="btn verde" id="dr-t">▶ Iniciar tiempo</button><div class="btn oro" id="c-reloj" style="pointer-events:none">${textoReloj()}</div></div>
+      <div class="fila-btn"><button class="btn verde" id="dr-t">▶ Iniciar tiempo</button>${s.dr.restante!=null?'<button class="btn gris" data-a2="dr_parar">Detener</button>':''}<div class="btn oro" id="c-reloj" style="pointer-events:none">${textoReloj()}</div></div>
       ${preguntas}
       <button class="btn gris" data-a2="dr_tapar">${d.tapar1?'👀 Destapar':'🙈 Tapar'} respuestas de ${esc(d.nombres[0])}</button>
       <button class="btn gris" data-a2="dr_revtodo">📺 Revelar todas las de ${esc(d.nombres[j-1])}</button>
@@ -1622,5 +1734,6 @@ function iniciarMovil(rol, codigoIni){
 </script>
 </body>
 </html>
+
 
 
