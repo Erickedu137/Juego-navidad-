@@ -1434,7 +1434,7 @@ function iniciarMovil(rol, codigoIni){
   let pid = store.get('cn-pid'); if (!pid) { pid='p'+Math.random().toString(36).slice(2,12); store.set('cn-pid',pid); }
   let nombre = store.get('cn-nombre') || '', eqSel = store.get('cn-eq')==='1' ? 1 : 0;
   let codigo = codigoIni, pin = store.get('cn-pin-c') || '';
-  let peer=null, conn=null, S=null, reintento=null, ultFase=null, ultTaches=0, recibido=0;
+  let peer=null, conn=null, S=null, reintento=null, recibido=0;
   let conTxt='Conectando…', conMal=false;
   // conductor: pantalla local
   let drVista = {j:1};
@@ -1444,6 +1444,23 @@ function iniciarMovil(rol, codigoIni){
     const anterior=micro;micro=null;
     try{anterior?.abort()}catch{}
   }
+  let turnoAvisado=null, ultimoPulso=4, enviadoEn=null;
+  function vibrar(patron){
+    try{if(navigator.vibrate && (!document.hidden || patron===0))navigator.vibrate(patron)}catch{}
+  }
+  function avisarJugador(antes){
+    if(antes?.turnoId!==S.turnoId || S.dice || !S.puedeTexto || !S.msCuenta){
+      if(antes?.puedeTexto && antes.msCuenta)vibrar(0);
+      ultimoPulso=4;
+      enviadoEn=null;
+    }
+    if(S.puedeBuzz && !antes?.puedeBuzz)vibrar(120);
+    if(S.puedeTexto && !S.dice && S.turnoId!==turnoAvisado){
+      turnoAvisado=S.turnoId;
+      vibrar([180,90,180]);
+      if(S.msCuenta>0 && S.msCuenta<=3000)ultimoPulso=Math.ceil(S.msCuenta/1000);
+    }
+  }
   function relojJugador(){
     const el=$('#reloj-jugador');if(!el||!S)return;
     const ms=Math.max(0,S.msCuenta-(Date.now()-recibido));
@@ -1451,6 +1468,13 @@ function iniciarMovil(rol, codigoIni){
     el.querySelector('b').textContent=seg+' s';
     el.style.setProperty('--resto',(100*ms/S.totalMs)+'%');
     el.classList.toggle('prisa',seg<=3);
+    if(S.puedeTexto && !S.dice && conn?.open && enviadoEn!==S.turnoId){
+      if(seg>3)ultimoPulso=4;
+      else if(seg>0 && seg<ultimoPulso){
+        ultimoPulso=seg;
+        vibrar(seg===1?260:100);
+      }
+    }
     if(!ms)cancelarMicro();
   }
   if(rol==='jugador'){
@@ -1540,10 +1564,9 @@ function iniciarMovil(rol, codigoIni){
     S = m; recibido = Date.now();
     if (rol==='jugador') {
       if (S.yo) { eqSel = S.yo.eq; store.set('cn-eq', String(eqSel)); }
-      if (antes && S.fase==='juego' && S.taches>ultTaches && navigator.vibrate) navigator.vibrate([200,80,200]);
-      if (S.puedeBuzz && (!antes || !antes.puedeBuzz) && navigator.vibrate) navigator.vibrate(120);
+      avisarJugador(antes);
     }
-    ultTaches = S.taches; ultFase = S.fase;
+
     rol==='conductor' ? pintarCond() : pintarJug();
     if(rol==='conductor' && S.dice && S.dice.texto!==antes?.dice?.texto && !document.querySelector('dialog[open]'))mw.querySelector('.c-dice')?.scrollIntoView({block:'nearest'});
   }
@@ -1631,7 +1654,7 @@ function iniciarMovil(rol, codigoIni){
     relojJugador();
     if(cambio&&s.puedeTexto)window.scrollTo(0,0);
     const bz = $('#buzzer');
-    if (bz && s.puedeBuzz) bz.addEventListener('pointerdown', ev => { ev.preventDefault(); sfx.click(); if (navigator.vibrate) navigator.vibrate(40); if (enviar({t:'boton'})) { bz.disabled=true; bz.textContent='…'; } });
+    if (bz && s.puedeBuzz) bz.addEventListener('pointerdown', ev => { ev.preventDefault(); sfx.click(); vibrar(40); if (enviar({t:'boton'})) { bz.disabled=true; bz.textContent='…'; } });
     else if (bz && !s.gane) bz.disabled = true;
     mw.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { eqSel=+b.dataset.f; store.set('cn-eq',String(eqSel)); enviar({t:'familia', eq:eqSel}); });
     const tx = $('#j-txt');
@@ -1646,7 +1669,7 @@ function iniciarMovil(rol, codigoIni){
         const v=limpio(tx.value,60);if(!v||s.turnoId!==S.turnoId||S.dice)return;
         cancelarMicro();
         if(S.msCuenta && Date.now()-recibido>=S.msCuenta){aviso('Se acabó el tiempo.');return}
-        if(enviar({t:'texto',texto:v,turnoId:s.turnoId}))aviso('Enviando…');
+        if(enviar({t:'texto',texto:v,turnoId:s.turnoId})){enviadoEn=s.turnoId;vibrar(0);aviso('Enviando…');}
         else aviso('Sin conexión. Intenta de nuevo.');
       };
       $('#j-env').onclick=mandar;tx.onkeydown=e=>{if(e.key==='Enter')mandar()};
