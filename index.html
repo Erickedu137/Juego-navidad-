@@ -458,6 +458,11 @@ const NOMBRES_FAMILIAS = ["Familia Nochebuena", "Familia Rodolfo"];
   #mw:has(.contestar) .tarjeta{padding:12px;gap:9px}
   .contestar .sub{font-size:14px}
   @media(max-width:760px){#tv.alerta-robo #ticker{padding-right:12px}}
+  #listos-tv,.preparados{background:linear-gradient(100deg,#fff0ac,#ffc863);color:#15203c;font-weight:900;font-size:clamp(17px,3.6vh,44px);text-align:center;border-radius:14px;padding:.9vh 1vw}
+  #listos-tv.completo,.preparados.completo{background:#84f0c4;color:#053d35}
+  .preparados{font-size:18px;padding:12px;line-height:1.3}
+  .preparados small{display:block;margin-top:6px;font-size:15px;font-weight:700}
+  .preparados .btn{margin:10px 0 5px;width:100%;font-size:16px}
 </style>
 </head>
 <body>
@@ -479,6 +484,7 @@ const NOMBRES_FAMILIAS = ["Familia Nochebuena", "Familia Rodolfo"];
     <div class="fam b" id="fam1"><div><div class="fn" data-ren="1"></div><div class="ft"></div></div><div class="fp">0</div></div>
   </div>
   <div class="preg" id="preg"></div>
+  <div id="listos-tv" class="oculto" role="status"></div>
   <div id="respuesta-tv" class="oculto" aria-live="polite"></div>
   <div class="tablero" id="tablero"></div>
   <div class="dr oculto" id="dr-tv"></div>
@@ -865,6 +871,13 @@ function iniciarTV(){
       }
       if (!pid || !jugadores.has(pid)) return;
       const j = jugadores.get(pid);
+      if(m.t==='listo'){
+        const e=espera();
+        if(!e||m.id!==e.id||!j.online||j.conn!==conn||G.preparar.ids.includes(pid))return;
+        G.preparar.ids.push(pid);
+        if(espera().todos && G.preparar.preguntado)preguntarListos();
+        guardar();pintar();difundir();return;
+      }
       if (m.t==='boton') {
         if (G.fase==='enf' && !G.buzz && G.reps.includes(pid)) {
           revision++; G.buzz = {eq:j.eq, pid, nombre:j.nombre}; G.fase='enf_resp'; G.dice=null;
@@ -888,7 +901,7 @@ function iniciarTV(){
     });
     conn.on('close', () => {
       conductores.delete(conn);
-      if (pid && jugadores.has(pid) && jugadores.get(pid).conn===conn) { const j=jugadores.get(pid); j.online=false; j.conn=null; pintar(); difundirCond(); }
+      if (pid && jugadores.has(pid) && jugadores.get(pid).conn===conn) { const j=jugadores.get(pid); j.online=false; j.conn=null; pintar(); if(espera())difundir();else difundirCond(); }
     });
     conn.on('error', ()=>{});
   }
@@ -906,13 +919,23 @@ function iniciarTV(){
   }
 
   /* ----- estado que se manda ----- */
+  function espera(){
+    if(G.fase!=='fin'||G.final||G.campeon!==null||!G.preparar||sigPregunta()<0)return null;
+    const activos=[...jugadores].filter(([,j])=>j.online);
+    const listos=activos.filter(([p])=>G.preparar.ids.includes(p)).length;
+    return {id:G.preparar.id,total:activos.length,listos,todos:activos.length>0&&activos.length===listos};
+  }
+  function preguntarListos(){
+    const e=espera();if(!e)return;
+    hablar(e.todos?'¡Todos listos para la siguiente ronda!':'¡Familias! ¿Están listas para la siguiente ronda?',{cortar:false});
+  }
   function publico(){
     const q = PREGUNTAS[G.qi];
     const lista = eq => [...jugadores].filter(([,j])=>j.eq===eq).sort((a,b)=>a[1].orden-b[1].orden).map(([pid,j])=>({n:j.nombre,on:j.online,lider:G.lideres[eq]===pid}));
     const rn = G.reps.map(p => p && jugadores.has(p) ? jugadores.get(p).nombre : null);
     const ln = [0,1].map(eq => { const p=G.lideres[eq]; return p && jugadores.has(p) && jugadores.get(p).eq===eq ? jugadores.get(p).nombre : null; });
     return {
-      t:'estado', equipos:G.equipos, fase:G.fase, qi:G.qi, totalQ:PREGUNTAS.length, pregunta:q?q.p:'',
+      t:'estado', espera:espera(), equipos:G.equipos, fase:G.fase, qi:G.qi, totalQ:PREGUNTAS.length, pregunta:q?q.p:'',
       n: q ? q.r.length : 0, revel: q ? q.r.map((r,i)=>G.revel[i]?{txt:r[0],pts:r[1]}:null) : [],
       taches:G.taches, banco:G.banco, mult:G.mult, buzz:G.buzz?{eq:G.buzz.eq,nombre:G.buzz.nombre}:null,
       reps:rn, control:G.control, turno:G.turno, dice:G.dice, ganoRonda:G.ganoRonda, campeon:G.campeon,
@@ -950,6 +973,7 @@ function iniciarTV(){
     s.revision=revision;
     s.deshacer=historial.at(-1)?.nombre || '';
     s.msCuenta=Math.max(0,(G.cuenta||0)-Date.now());
+    if(s.espera)s.confirmaciones=[...jugadores].filter(([,j])=>j.online).map(([p,j])=>({nombre:j.nombre,eq:j.eq,ok:G.preparar.ids.includes(p)}));
     s.famsC = [0,1].map(eq => [...jugadores].filter(([,j])=>j.eq===eq).sort((a,b)=>a[1].orden-b[1].orden).map(([pid,j])=>({pid, n:j.nombre, on:j.online, lider:G.lideres[eq]===pid})));
     s.drQ = DINERO_RAPIDO.map(x=>({p:x.p, r:x.r.map(r=>({txt:r[0],pts:r[1]}))}));
     if (G.dr) s.drFull = G.dr.r;
@@ -958,6 +982,7 @@ function iniciarTV(){
   function enviarJug(pid){
     const j=jugadores.get(pid); if (!j||!j.conn||!j.conn.open) return;
     const s = publico(); s.rol='jugador';
+    s.listo=!!s.espera&&G.preparar.ids.includes(pid);
     s.yo = {nombre:j.nombre, eq:j.eq};
     s.soyRep = G.reps.includes(pid);
     s.soyLider = G.lideres[j.eq]===pid;
@@ -993,6 +1018,15 @@ function iniciarTV(){
     G.equipos[eq].pts += G.banco; G.ganoRonda = eq; G.fase='fin'; G.dice=null; G.cuenta=null; G.quien=null;
     const nuevoCampeon = G.campeon===null && G.equipos[eq].pts >= META_PUNTOS;
     if (nuevoCampeon) G.campeon = eq;
+    G.preparar=null;
+    if(G.campeon===null && sigPregunta()>=0){
+      const id=azar();
+      G.preparar={id,ids:[],preguntado:false};
+      setTimeout(()=>{
+        if(espera()?.id!==id||G.preparar.preguntado)return;
+        G.preparar.preguntado=true;preguntarListos();guardar();
+      },3200);
+    }
     sfx.fanfarria(); confeti(nuevoCampeon ? 400 : 160);
     hablar(nuevoCampeon ? `¡${G.equipos[eq].nombre} llegó a ${META_PUNTOS} puntos y gana el juego! ¡Vamos al Dinero Rápido!` : `${G.equipos[eq].nombre} se lleva ${G.banco} puntos`, {cortar:false, demora:300});
   }
@@ -1084,10 +1118,12 @@ function iniciarTV(){
     }
     const q = PREGUNTAS[G.qi];
     switch (m.a) {
+      case 'preguntarListos': if(espera()){G.preparar.preguntado=true;preguntarListos()}break;
       case 'mezclar': if(G.fase==='lobby') G.mezcla=!G.mezcla; break;
       case 'siguiente': {
         const libres=PREGUNTAS.map((_,i)=>i).filter(i=>!G.usadas.includes(i));
         const i = m.qi!=null && PREGUNTAS[m.qi] ? m.qi : G.mezcla && libres.length ? libres[Math.floor(Math.random()*libres.length)] : sigPregunta(); if (i<0) break;
+        if(G.preparar){versionVoz++;window.speechSynthesis?.cancel();G.preparar=null}
         G.qi=i; if(!G.usadas.includes(i)) G.usadas.push(i);
         G.revel=PREGUNTAS[i].r.map(()=>false); G.taches=0; G.banco=0; G.mult=multDe(i, G.usadas.length-1);
         G.buzz=null; G.control=null; G.turno=null; G.dice=null; G.ganoRonda=null; G.fase='enf'; G.dr=null; G.cuenta=null; G.final=false; G.enf=null; G.quien=null;
@@ -1195,6 +1231,10 @@ function iniciarTV(){
   function pintar(){
     $('#tv').classList.toggle('robo',G.fase==='robo');
     const P = publico();
+    const banda=$('#listos-tv'), e=P.espera;
+    banda.classList.toggle('oculto',!e);
+    banda.classList.toggle('completo',!!e?.todos);
+    banda.textContent=e?(e.todos?'¡Todos listos para la siguiente ronda!':'¿Listos para la siguiente ronda?')+(e.total?' · '+e.listos+' de '+e.total:''):'';
     [0,1].forEach(eq => {
       const f = $('#fam'+eq);
       f.querySelector('.fn').textContent = G.equipos[eq].nombre;
@@ -1419,7 +1459,7 @@ function iniciarTV(){
     else if (k==='r') accion({a:'mostrarResto'});
     else if (k==='f') $('#h-full').click();
   });
-  setInterval(() => { let c=false; jugadores.forEach(j=>{ if (j.online && (!j.conn||!j.conn.open)) { j.online=false; c=true; } }); if (c) { pintar(); difundirCond(); } }, 3000);
+  setInterval(() => { let c=false; jugadores.forEach(j=>{ if (j.online && (!j.conn||!j.conn.open)) { j.online=false; c=true; } }); if (c) { pintar(); if(espera())difundir();else difundirCond(); } }, 3000);
 
   pintar(); conectar();
 }
@@ -1632,7 +1672,10 @@ function iniciarMovil(rol, codigoIni){
         break;
       case 'fin':
         cuerpo = s.campeon!==null ? `<div class="msg">🏆 ¡${fam(s.campeon)} ganó el juego!</div>` : `<div class="msg">⭐ ${fam(s.ganoRonda)} se llevó los puntos</div>`;
-        cuerpo += `<div class="sub">Espera la siguiente pregunta…</div>`; break;
+        cuerpo += s.espera?`<div class="preparados ${s.listo?'completo':''}">
+          ${s.listo?'✓ ¡Estás listo!':'¿Listo para la siguiente ronda?'}
+          ${s.listo?'':'<button class="btn verde" id="j-listo">¡Estoy listo!</button>'}
+          <small>${s.espera.listos} de ${s.espera.total} listos · El conductor inicia la ronda</small></div>`:'<div class="sub">Espera al conductor.</div>'; break;
       case 'dr':
         cuerpo = `<div class="msg">💰 ¡Dinero Rápido!</div><div class="sub">${s.dr?esc(s.dr.nombres[0])+' y '+esc(s.dr.nombres[1]):''} juegan por su familia. ¡Mira la pantalla!</div>`; break;
     }
@@ -1653,6 +1696,10 @@ function iniciarMovil(rol, codigoIni){
     con(conTxt, conMal);
     relojJugador();
     if(cambio&&s.puedeTexto)window.scrollTo(0,0);
+    const listo=$('#j-listo');
+    if(listo)listo.onclick=()=>{
+      if(enviar({t:'listo',id:s.espera.id})){vibrar(60);listo.textContent='Confirmando…';setTimeout(()=>{if(listo.isConnected)listo.textContent='Reintentar'},2000)}
+    };
     const bz = $('#buzzer');
     if (bz && s.puedeBuzz) bz.addEventListener('pointerdown', ev => { ev.preventDefault(); sfx.click(); vibrar(40); if (enviar({t:'boton'})) { bz.disabled=true; bz.textContent='…'; } });
     else if (bz && !s.gane) bz.disabled = true;
@@ -1778,6 +1825,10 @@ function iniciarMovil(rol, codigoIni){
       case 'robo': fase = `🦹 ROBO: ¿qué contestó <b>${s.quien ? esc(s.quien.nombre) : fam(1-s.turno)}</b> (${fam(1-s.turno)})?<br><span style="font-weight:700;font-size:14px">Si está en el tablero se llevan los ${s.banco} puntos; si no, se los queda ${fam(s.turno)}.</span>`; break;
       case 'fin': fase = s.campeon!==null ? `🏆 ${fam(s.campeon)} llegó a ${s.meta}. ¡Vamos al Dinero Rápido!` : `⭐ ${fam(s.ganoRonda)} se llevó ${s.banco} puntos. Puedes voltear las que faltaron.`;
         botones = `<button class="btn oro" data-a="mostrarResto">👀 Mostrar respuestas que faltaron</button>
+          ${s.espera?`<div class="preparados ${s.espera.todos?'completo':''}">
+          ${s.espera.total?s.espera.listos+' de '+s.espera.total+' listos':'Sin celulares conectados'}
+          ${[0,1].map(eq=>{const grupo=s.confirmaciones.filter(j=>j.eq===eq);return grupo.length?`<small><b>${fam(eq)}</b> · ${grupo.map(j=>(j.ok?'✓ ':'… ')+esc(j.nombre)).join(' · ')}</small>`:''}).join('')}
+          <button class="btn gris" data-a="preguntarListos">Repetir anuncio</button></div>`:''}
           ${s.siguiente?`<button class="btn verde" data-a="siguiente">▶ Siguiente pregunta</button>`:'<div class="sub">Ya no hay más preguntas en la lista.</div>'}
           <button class="btn ${s.campeon!==null?'':'gris'}" id="ir-dr">💰 Ir al Dinero Rápido</button>
           <button class="btn gris" data-a="final">🏆 ${s.final?'Quitar':'Mostrar'} pantalla de campeones</button>`; break;
