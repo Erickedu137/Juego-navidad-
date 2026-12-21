@@ -362,6 +362,23 @@ const NOMBRES_FAMILIAS = ["Familia Nochebuena", "Familia Rodolfo"];
   /* textos del celular un poco más grandes */
   .movil-wrap .sub{font-size:17px}
   .movil-wrap .estado-con{font-size:14px}
+  .mando{gap:10px;padding:12px 14px 32px;overflow-wrap:anywhere}
+  .mando .barra{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--oro);font-weight:900}
+  .mando .barra .estado-con{margin:0;font-size:13px}
+  .mando .tarjeta{padding:13px;gap:7px;border:1px solid #ffffff21}
+  .mando .marcador div{padding:7px}
+  .mando .marcador b{font-size:25px}
+  .mando .c-resp{gap:6px}
+  .mando .c-resp button{font-size:16px;padding:8px 10px;min-height:48px}
+  .mando .c-resp button.rev .n{background:#9edbc2}
+  .mando .c-resp button.rev .tx:after{content:' ✓';color:#9edbc2}
+  .mando .volver{background:#ffffff0d;border:1px solid #ffffff38;color:#ffe18d;border-radius:13px;font-size:16px;min-height:44px;font-weight:800}
+  .mando .pie-mando{position:sticky;bottom:0;z-index:3;display:grid;gap:11px;padding:10px 0 calc(12px + env(safe-area-inset-bottom));background:var(--noche);box-shadow:0 -5px 14px #00122a66}
+  .mando .fila-btn button{padding:10px 6px;font-size:16px;min-height:44px;min-width:0}
+  .mando .pie-mando .urgente{background:#ffca52;color:#241c10}
+  .mando #r-pin{letter-spacing:.23em;font-size:24px}
+  .mando #r-pin::placeholder{letter-spacing:normal;font-size:18px}
+  @media(max-height:520px){.mando .pie-mando{position:static}}
 </style>
 </head>
 <body>
@@ -523,9 +540,10 @@ sfx.redoble = () => { if(!sonido) return; for(let i=0;i<10;i++) tono(180+Math.ra
 let voz = store.get('cn-voz') !== '0', vozES = null;
 function elegirVoz(){ try{ const vs = speechSynthesis.getVoices(); vozES = vs.find(v=>/es[-_]MX/i.test(v.lang)) || vs.find(v=>/es[-_]US/i.test(v.lang)) || vs.find(v=>/^es/i.test(v.lang)) || null; }catch(e){} }
 try{ elegirVoz(); speechSynthesis.onvoiceschanged = elegirVoz; }catch(e){}
+let versionVoz=0;
 function hablar(texto, {cortar=true, demora=0}={}){
   if (!voz || !('speechSynthesis' in window) || !texto) return;
-  setTimeout(() => { try{ if (cortar) speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(texto); u.lang = vozES ? vozES.lang : 'es-MX'; if (vozES) u.voice=vozES; u.rate=1.02; u.pitch=1.05; speechSynthesis.speak(u); }catch(e){} }, demora);
+  const version=versionVoz; setTimeout(() => { if(version!==versionVoz)return; try{ if (cortar) speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(texto); u.lang = vozES ? vozES.lang : 'es-MX'; if (vozES) u.voice=vozES; u.rate=1.02; u.pitch=1.05; speechSynthesis.speak(u); }catch(e){} }, demora);
 }
 
 /* ---------- confeti ---------- */
@@ -569,6 +587,8 @@ function iniciarTV(){
   const conductores = new Set(); // conexiones de conductor
   let ordenSig = 0;
 
+  const historial=[];
+  let revision=0;
   const G = {
     equipos: NOMBRES_FAMILIAS.map(n => ({nombre:n, pts:0})),
     fase: 'lobby',    // lobby | enf | enf_resp | decide | juego | robo | fin | dr
@@ -640,7 +660,7 @@ function iniciarTV(){
       const j = jugadores.get(pid);
       if (m.t==='boton') {
         if (G.fase==='enf' && !G.buzz && G.reps.includes(pid)) {
-          G.buzz = {eq:j.eq, pid, nombre:j.nombre}; G.fase='enf_resp'; G.dice=null;
+          revision++; G.buzz = {eq:j.eq, pid, nombre:j.nombre}; G.fase='enf_resp'; G.dice=null;
           alBuzz(); guardar(); pintar(); difundir();
         }
       } else if (m.t==='texto') {
@@ -717,6 +737,9 @@ function iniciarTV(){
     s.siguiente = sigPregunta()>=0;
     s.lista = PREGUNTAS.map(x=>x.p); s.usadas = G.usadas; s.final = G.final; s.cuenta = !!G.cuenta;
     s.sug = sugerencia();
+    s.revision=revision;
+    s.deshacer=historial.at(-1)?.nombre || '';
+    s.msCuenta=Math.max(0,(G.cuenta||0)-Date.now());
     s.famsC = [0,1].map(eq => [...jugadores].filter(([,j])=>j.eq===eq).sort((a,b)=>a[1].orden-b[1].orden).map(([pid,j])=>({pid, n:j.nombre, on:j.online, lider:G.lideres[eq]===pid})));
     s.drQ = DINERO_RAPIDO.map(x=>({p:x.p, r:x.r.map(r=>({txt:r[0],pts:r[1]}))}));
     if (G.dr) s.drFull = G.dr.r;
@@ -824,7 +847,24 @@ function iniciarTV(){
     hablar(`${tipo}Cien personas dijeron: ${q.p}`, {demora: 600});
   }
 
+  const corregibles = new Map(Object.entries({
+    buzzManual:'botón manual', revelar:'respuesta', tache:'tache',
+    control:'control', decidir:'decisión', darBanco:'reparto de puntos',
+    mostrarResto:'revelación', ajustar:'ajuste'
+  }));
   function accion(m){
+    if(m.revision!=null && m.revision!==revision){ difundirCond(); return; }
+    const nombre=corregibles.get(m.a);
+    const antes=nombre && G.fase!=='dr' ? JSON.stringify(G) : null;
+    if(m.a==='deshacer'){
+      const paso=historial.pop();
+      if(!paso)return;
+      Object.assign(G,JSON.parse(paso.estado),{cuenta:null});
+      revision++;
+      versionVoz++;
+      window.speechSynthesis?.cancel();
+      mostrarTaches(0);
+    }
     const q = PREGUNTAS[G.qi];
     switch (m.a) {
       case 'siguiente': {
@@ -889,6 +929,14 @@ function iniciarTV(){
       case 'dr_tapar': { if(!G.dr) break; G.dr.tapar1 = !G.dr.tapar1; break; }
       case 'dr_repetida': { sfx.tache(); mostrarTaches(1); break; }
       case 'dr_salir': { G.dr=null; G.fase = G.qi>=0 ? 'fin' : 'lobby'; break; }
+    }
+    if(antes && antes!==JSON.stringify(G)){
+      historial.push({nombre,estado:antes});
+      if(historial.length>24)historial.shift();
+      revision++;
+    }else if(['siguiente','reiniciar','lobby','dr_iniciar','nombre','hacerLider','cambiarFam','final'].includes(m.a)){
+      historial.length=0;
+      revision++;
     }
     guardar(); pintar(); difundir();
   }
@@ -1175,6 +1223,8 @@ function iniciarTV(){
     if (/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return;
     if (!$('#velo-editor').classList.contains('oculto')) return;
     const k = ev.key.toLowerCase();
+    if(ev.repeat || ev.metaKey || ev.ctrlKey || ev.altKey)return;
+    if(k==='z')return accion({a:'deshacer'});
     if (k==='c') return accion({a:'cuenta'});
     if (k==='l') return accion({a:'leer'});
     if (k>='1' && k<='8') accion({a:'revelar', i:+k-1});
@@ -1205,20 +1255,23 @@ function iniciarMovil(rol, codigoIni){
   let conTxt='Conectando…', conMal=false;
   // conductor: pantalla local
   let drVista = {j:1};
+  mw.classList.toggle('mando',rol==='conductor');
 
   function registro(){
     const esCond = rol==='conductor';
     mw.innerHTML = `<h1 class="titulo">100 Navideños Dijeron</h1>
       <div class="tarjeta">
-        ${esCond ? '<div class="msg">🎤 Conductor</div>' : ''}
+        ${esCond ? `<div class="msg">Panel del conductor</div>
+          <div class="sub">Sala <b>${esc(codigo)}</b> · Busca el PIN en la TV</div>` : ''}
         <input id="r-cod" placeholder="Código de sala" maxlength="6" autocapitalize="characters" value="${esc(codigo)}" ${codigo?'class="oculto"':''}>
-        ${esCond ? `<input id="r-pin" placeholder="PIN que sale en la pantalla" inputmode="numeric" maxlength="4" value="${esc(pin)}">`
+        ${esCond ? `<input id="r-pin" aria-label="PIN de cuatro dígitos" type="password" placeholder="PIN de 4 dígitos" inputmode="numeric" maxlength="4" value="${esc(pin)}">`
                  : `<input id="r-nom" placeholder="Tu nombre" maxlength="18" value="${esc(nombre)}">
                     <div class="sub">Elige tu familia</div>
                     <div class="elige"><button class="a" data-eq="0">Familia 1</button><button class="b" data-eq="1">Familia 2</button></div>`}
         <button class="btn verde" id="r-ok">¡Entrar!</button>
         <div class="err" id="r-err"></div>
       </div>`;
+    if(esCond) $('#r-pin').onkeydown=e=>{if(e.key==='Enter')$('#r-ok').click()};
     const marcar = () => mw.querySelectorAll('.elige button').forEach(b=>b.classList.toggle('sel', +b.dataset.eq===eqSel));
     mw.querySelectorAll('.elige button').forEach(b => b.onclick = () => { eqSel=+b.dataset.eq; marcar(); }); marcar();
     $('#r-ok').onclick = () => {
@@ -1260,7 +1313,14 @@ function iniciarMovil(rol, codigoIni){
     conn.on('error', () => programar());
   }
   const enviar = m => { if (conn && conn.open) { try{ conn.send(m); return true; }catch(e){} } return false; };
-  const acc = (a, extra) => { sfx.click(); enviar(Object.assign({t:'acc', a}, extra||{})); };
+  let ultimoToque=-Infinity;
+  const acc = (a, extra) => {
+    const protegido=['tache','revelar','siguiente','decidir','buzzManual','deshacer','darBanco','control'].includes(a);
+    if(protegido && performance.now()-ultimoToque<350)return;
+    if(protegido)ultimoToque=performance.now();
+    sfx.click();
+    if(!enviar(Object.assign({t:'acc', a,revision:S?.revision}, extra||{})))con('Sin conexión. Vuelve a intentar cuando se conecte.',true);
+  };
   document.addEventListener('visibilitychange', () => { if (!document.hidden && (!conn||!conn.open) && codigo) conectar(); });
 
   function recibir(m){
@@ -1364,6 +1424,14 @@ function iniciarMovil(rol, codigoIni){
   }
 
   /* ---------- conductor ---------- */
+  function pintarCuenta(){
+    const el=$('#segundos');
+    if(!el)return;
+    const seg=Math.max(0,Math.ceil(((S.msCuenta||0)-(Date.now()-recibido))/1000));
+    el.textContent=seg ? seg+' s · Reiniciar' : '⏱ Contar 5 s';
+    el.classList.toggle('urgente',seg>0 && seg<=2);
+  }
+  if(rol==='conductor')setInterval(pintarCuenta,150);
   function pintarCond(){
     const s=S; if(!s) return;
     if (document.activeElement && document.activeElement.tagName==='INPUT' && s.fase==='dr') { pintarCondReloj(); return; }
@@ -1393,19 +1461,23 @@ function iniciarMovil(rol, codigoIni){
     }
     const enJuego = ['enf','enf_resp','decide','juego','robo','fin'].includes(s.fase);
     const califica = ['enf_resp','juego','robo'].includes(s.fase);
-    const resp = enJuego ? s.respuestas.map((r,i)=>`<button class="${s.revel[i]?'rev':''} ${s.sug===i&&!s.revel[i]?'sug':''}" data-rev="${i}"><span class="n">${i+1}</span><span class="tx">${esc(r.txt)}</span><span class="pt">${r.pts}${s.mult>1?' ×'+s.mult:''}</span></button>`).join('') : '';
+    const accionArriba=['enf','decide','fin'].includes(s.fase);
+    const resp = enJuego ? s.respuestas.map((r,i)=>`<button class="${s.revel[i]?'rev':''} ${s.sug===i&&!s.revel[i]?'sug':''}" data-rev="${i}" ${s.revel[i]||(!califica&&s.fase!=='fin')?'disabled':''}><span class="n">${i+1}</span><span class="tx">${esc(r.txt)}</span><span class="pt">${r.pts}${s.mult>1?' ×'+s.mult:''}</span></button>`).join('') : '';
     mw.innerHTML = `
-      <div><span class="chip" style="background:var(--oro);color:var(--noche)">🎤 Conductor · sala ${esc(codigo)}</span></div>
+      <div class="barra"><span>Sala ${esc(codigo)}</span><span class="estado-con" id="ec"></span></div>
       <div class="marcador"><div class="a">${fam(0)}<b>${s.equipos[0].pts}</b></div><div class="b">${fam(1)}<b>${s.equipos[1].pts}</b></div></div>
       ${s.qi>=0 && s.fase!=='lobby' ? `<div class="tarjeta"><div class="sub">Pregunta ${s.qi+1} · ${nombreMult(s.mult)} · en juego: <b>${s.banco}</b></div><div style="font-weight:900;font-size:21px">${esc(s.pregunta)}</div></div>` : ''}
       <div class="c-fase">${fase}</div>
       ${s.dice && ['enf_resp','juego','robo'].includes(s.fase) ? `<div class="c-dice">💬 ${esc(s.dice.nombre)} escribió: “${esc(s.dice.texto)}”${s.sug>=0?' → ¿es la #'+(s.sug+1)+'?':''}</div>` : ''}
+      ${s.deshacer?`<button class="volver" data-a="deshacer">↶ Deshacer ${esc(s.deshacer)}</button>`:''}
+      ${accionArriba?botones:''}
       ${califica ? `<div class="c-resp">${resp}</div>
+        <div class="pie-mando">
         <button class="btn" data-a="tache" style="font-size:22px">✕ No está en el tablero</button>
-        <div class="fila-btn"><button class="btn gris" data-a="cuenta">⏱ ${s.cuenta?'Reiniciar':'Contar'} 5 s</button><button class="btn gris" data-a="leer">🗣️ Leer pregunta</button></div>`
+        <div class="fila-btn"><button class="btn gris" id="segundos" data-a="cuenta">⏱ Contar 5 s</button><button class="btn gris" data-a="leer">Leer pregunta</button></div></div>`
       : enJuego ? `<div class="c-sec">${s.fase==='fin'?'Toca para voltear las que faltaron':'Respuestas (solo tú las ves)'}</div><div class="c-resp">${resp}</div>
         ${s.fase==='enf' ? `<button class="btn gris" data-a="leer">🗣️ Leer pregunta</button>` : ''}` : ''}
-      ${botones}
+      ${accionArriba?'':botones}
       ${['juego','robo'].includes(s.fase) ? `<details class="tarjeta"><summary class="sub">Corregir: dar los puntos en juego a…</summary><div class="fila-btn"><button class="btn gris" data-a="darBanco" data-eq="0">${fam(0)}</button><button class="btn gris" data-a="darBanco" data-eq="1">${fam(1)}</button></div></details>` : ''}
       ${['enf','enf_resp'].includes(s.fase) ? `<details class="tarjeta"><summary class="sub">Corregir: dar el control a…</summary><div class="fila-btn"><button class="btn gris" data-a="control" data-eq="0">${fam(0)}</button><button class="btn gris" data-a="control" data-eq="1">${fam(1)}</button></div></details>` : ''}
       <details class="tarjeta"><summary class="sub">Ajustar marcador / cambiar pregunta</summary>
@@ -1413,8 +1485,9 @@ function iniciarMovil(rol, codigoIni){
         <button class="btn gris" id="saltar">⏭ Saltar a otra pregunta</button>
         <button class="btn gris" data-a="lobby">👥 Mostrar QR / jugadores en la pantalla</button>
       </details>
-      <div class="estado-con" id="ec"></div>`;
+      `;
     con(conTxt, conMal);
+    pintarCuenta();
     if (califica || s.fase==='fin') mw.querySelectorAll('[data-rev]').forEach(b => b.onclick = () => acc('revelar', {i:+b.dataset.rev}));
     mw.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { const x={}; if (b.dataset.eq) x.eq=+b.dataset.eq; if (b.dataset.jugar) x.jugar=b.dataset.jugar==='1'; acc(b.dataset.a, x); });
     mw.querySelectorAll('[data-aj]').forEach(b => b.onclick = () => acc('ajustar', {eq:+b.dataset.aj, n:+b.dataset.n}));
@@ -1480,3 +1553,4 @@ function iniciarMovil(rol, codigoIni){
 </script>
 </body>
 </html>
+
