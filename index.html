@@ -682,6 +682,51 @@ button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset
  .herr{flex-basis:100%}
 }
 @media(min-width:761px){.lobby .qrbox .qr :is(img,canvas){width:min(28vh,390px)!important;height:min(28vh,390px)!important}.lobby .qrbox .cod{font-size:min(6vh,70px);letter-spacing:min(.6vh,7px)}}
+/* Enfrentamiento y premiación */
+#encuentro{display:grid;flex:1;min-height:0}
+.duelo{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;isolation:isolate;width:100%;min-height:32vh}
+.lado{min-width:0;height:88%;display:grid;align-content:center;gap:1vh;padding:2vh 5vw;overflow-wrap:anywhere;border-radius:3vh;border:2px solid #ff8e8b;background:radial-gradient(ellipse at top,#c7274a,#480922);box-shadow:inset 0 0 0 6px #0002,0 10px 22px #0004;transform:skew(-5deg)}
+.lado:last-child{background:radial-gradient(ellipse at top,#049179,#01343c);border-color:#65efd3}
+.lado small,.lado strong{transform:skew(5deg)}
+.lado small{font-size:clamp(15px,2vw,4vh);color:#ffedbc;font-weight:800}
+.lado strong{font-size:clamp(21px,4vw,8vh);font-weight:1000;text-shadow:0 .07em #0004;line-height:1.1}
+.pulso{display:grid;place-items:center;border-radius:100%;width:16vmin;aspect-ratio:1;margin:0 -5vmin;z-index:1;background:linear-gradient(#fff4b2,#ffb522);color:#351e08;box-shadow:0 0 0 6px #0a1d33,0 0 0 9px #ffdc78,0 0 5vh #ffc86199;font-size:6vmin;font-weight:1000;animation:entrada .3s ease-out}
+.pulso.ya{background:#86ffe0;font-size:5vmin}
+@keyframes entrada{from{transform:scale(.75);opacity:.4}}
+.aviso{border-radius:14px;padding:10px;background:#ffda78;color:#381d15;text-align:center;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+.aviso.robar{background:#a20c37;color:#fff}
+.aviso b{display:block;text-transform:uppercase;letter-spacing:.08em;font-size:1.14em}
+#tv #ticker:has(.aviso){font-size:clamp(15px,2.35vh,30px);text-align:center}
+#ticker .aviso{padding:0;background:transparent;color:inherit}
+#ticker .aviso b{display:inline;margin-right:.6em}
+.victoria{text-align:center;display:grid;justify-items:center;gap:1.2vh;max-width:90vw;margin:auto;color:#fff5cd;padding:2vh 2vw;overflow-wrap:anywhere;background:radial-gradient(ellipse,#164d69aa,transparent 72%)}
+.victoria svg{height:clamp(85px,19vh,230px);filter:drop-shadow(0 0 20px #ffb73366)}
+.victoria small{font-size:clamp(13px,2.6vh,32px);font-weight:900;text-transform:uppercase;letter-spacing:.15em}
+.victoria h2{font:1000 clamp(32px,6vw,11vh)/1.08 Nunito,system-ui,sans-serif;color:#ffe083;text-shadow:0 .06em #9d4e14;min-width:0;max-width:100%}
+.victoria strong{border-radius:100px;padding:.3em 1em;background:#ffdb73;color:#39210b;font-size:clamp(18px,3.7vh,42px)}
+.fiesta .victoria{animation:entrada .45s ease-out}
+.sigue-dr{text-align:center;font-size:clamp(19px,3vh,35px);font-weight:800}
+#velo-final .titulo{font:1000 clamp(36px,8vh,110px)/1.12 Nunito,system-ui,sans-serif;color:#ffe083;text-shadow:0 4px #984314}
+.final,.podio{max-width:100%}
+.podio div{overflow-wrap:anywhere;min-width:0}
+.acciones-final{flex-wrap:wrap;justify-content:center}
+@media(max-width:760px){
+ .duelo{grid-template-columns:1fr;min-height:0}
+ .lado{padding:26px 12px;height:auto;transform:none;border-radius:19px;gap:4px}
+ .lado small,.lado strong{transform:none}
+ .pulso{width:54px;font-size:23px;margin:-12px auto;box-shadow:0 0 0 4px #071930}
+ .pulso.ya{font-size:16px}
+ .victoria{max-width:100%}
+ .victoria svg{height:95px}
+ .victoria small{font-size:12px;letter-spacing:.07em}
+ .podio .p1,.podio .p2{font-size:19px;padding:18px 12px}
+ .podio .p1:before{font-size:11px;letter-spacing:.07em}
+}
+@media(prefers-reduced-motion:reduce){.pulso,.fiesta .victoria{animation:none}}
+#velo-modal.fiesta,#velo-final{z-index:53}
+.visor #tiempo-remoto:not(:empty){display:inline-block;padding:4px 10px;border-radius:12px;background:#ffda78;color:#321b11;min-width:3.5em;font-size:1.1em;font-variant-numeric:tabular-nums}
+.visor .cab{flex-wrap:wrap;justify-content:center;gap:8px}
+@media(max-width:600px){.visor .cab:has(#tiempo-remoto:not(:empty)) #ec:not(.error){position:absolute;clip-path:inset(100%)}}
 </style>
 </head>
 <body>
@@ -739,7 +784,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset
   <div class="preg" id="preg"></div>
   <div id="listos-tv" class="oculto" role="status"></div>
   <div id="respuesta-tv" class="oculto" aria-live="polite"></div>
-  <div class="tablero" id="tablero"></div>
+  <div id="encuentro" class="oculto"></div><div class="tablero" id="tablero"></div>
   <div class="dr oculto" id="dr-tv"></div>
   <div class="tv-bottom"><div id="cuenta" class="oculto"><span></span></div>
     <div class="ticker" id="ticker"></div>
@@ -776,6 +821,18 @@ const store = {
 };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const limpio = (s,n) => String(s ?? '').replace(/\s+/g,' ').trim().slice(0,n);
+function caraACara(s){
+ const lado=i=>'<div class="lado"><small>'+esc(s.equipos[i].nombre)+'</small><strong>'+esc(s.reps[i]||('Equipo '+(i?'B':'A')))+'</strong></div>';
+ return '<div class="duelo">'+lado(0)+'<div class="pulso '+(!s.salida?'ya':'')+'">'+(s.salida===4?'VS':s.salida||'¡YA!')+'</div>'+lado(1)+'</div>';
+}
+function momento(s){
+ const robo=s.fase==='robo', equipo=esc(s.equipos[1-s.turno].nombre);
+ return '<div class="aviso '+(robo?'robar':'')+'"><b>'+(robo?'¡Turno de robo!':'✕ ✕ &nbsp; Dos taches')+'</b><span>'+equipo+(robo?' tiene una oportunidad para robar ':' puede robar si hay otro fallo · ')+s.banco+' puntos</span></div>';
+}
+function victoria(s){
+ const e=s.equipos[s.campeon];
+ return '<section class="victoria"><svg aria-hidden="true" viewBox="0 0 160 126"><defs><linearGradient id="metal"><stop stop-color="#bb6615"/><stop offset=".28" stop-color="#fff8aa"/><stop offset=".58" stop-color="#ffbd28"/><stop offset=".85" stop-color="#d97d09"/><stop offset="1" stop-color="#ffdf6f"/></linearGradient></defs><g fill="none" stroke="#ffd569" stroke-width="7"><path d="M43 23H16Q16 64 54 65M117 23H144Q144 64 106 65"/></g><path fill="url(#metal)" d="M38 10H122Q120 71 87 81V96L104 105H56L73 96V81Q40 71 38 10M47 109H113V119H47Z"/><path fill="#994413" d="M80 23L86 36 101 38 90 48 93 63 80 56 67 63 70 48 59 38 74 36Z"/></svg><small>✦ &nbsp; Familia campeona &nbsp; ✦</small><h2>'+esc(e.nombre)+'</h2><strong>'+e.pts+' puntos'+(s.subita?' · Victoria en muerte súbita':'')+'</strong></section>';
+}
 const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 const codigoNuevo = () => { const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let c=''; for(let i=0;i<6;i++) c+=a[Math.floor(Math.random()*a.length)]; return c; };
 const pinNuevo = () => String(Math.floor(1000+Math.random()*9000));
@@ -1795,7 +1852,14 @@ function iniciarTV(solicitada){
     bm.textContent = G.fase==='dr' ? 'DINERO RÁPIDO' : (G.qi>=0 ? 'PUNTOS · ' + nombreMult(G.mult) : 'PUNTOS EN JUEGO');
 
     const enDR = G.fase==='dr';
-    $('#tablero').classList.toggle('oculto', enDR); $('#dr-tv').classList.toggle('oculto', !enDR);
+    const dueloVisible=G.fase==='enf';
+    const vista=$('#encuentro');
+    vista.classList.toggle('oculto',!dueloVisible);
+    if(dueloVisible){
+      const marca=JSON.stringify([P.duelo,P.reps,P.equipos,P.salida]);
+      if(vista.dataset.marca!==marca){vista.innerHTML=caraACara(P);vista.dataset.marca=marca}
+    }
+    $('#tablero').classList.toggle('oculto', enDR||dueloVisible); $('#dr-tv').classList.toggle('oculto', !enDR);
     if (enDR) { $('#preg').innerHTML = '<small>Ronda final</small>💰 Dinero Rápido'; pintarDR(); }
     else {
       $('#preg').innerHTML = G.qi>=0 ? `<small>${esc(P.categoria)} · ${tituloRonda()}</small>${esc(P.pregunta)}` : '<small>100 personas dijeron…</small>¡Bienvenidos!';
@@ -1839,7 +1903,7 @@ function iniciarTV(solicitada){
     }
     const alerta=G.fase==='juego'&&G.taches===2;
     $('#tv').classList.toggle('alerta-robo',alerta);
-    if(alerta)t=`¡DOS TACHES! · Contesta ${esc(nombreDe(G.quien)||G.equipos[G.turno].nombre)} · Si falla, ${eqN(1-G.turno)} puede robar ${G.banco} puntos`;
+    if(alerta||G.fase==='robo') t=momento(P)+'<div>Contesta '+participante(alerta?G.turno:1-G.turno)+'</div>';
     $('#ticker').innerHTML = t;
 
     pintarLobby();
@@ -1923,12 +1987,12 @@ function iniciarTV(solicitada){
       pintarCampeon.hecho = true;
       $('#velo-modal').classList.add('fiesta');
       const v=$('#velo-modal'); v.classList.remove('oculto');
-      v.innerHTML = `<div class="gran-msg"><div class="t1">${G.subita?'¡Ganaron la muerte súbita!':'¡Ganaron con '+G.equipos[G.campeon].pts+' puntos!'}</div><div class="t2">🏆 ${esc(G.equipos[G.campeon].nombre)}</div><div class="t3">Siguen al Dinero Rápido 💰</div></div>`;
+      v.innerHTML = '<div>'+victoria(G)+'<div class="sigue-dr">Sigue el Dinero Rápido</div></div>';
       clearTimeout(pintarCampeon.timer);
       pintarCampeon.timer=setTimeout(()=>{if(v.classList.contains('fiesta')){v.classList.add('oculto');v.classList.remove('fiesta')}},5000);
     }
-    if (G.campeon===null) {
-      pintarCampeon.hecho=false;
+    if (G.campeon===null || G.final || G.fase==='dr') {
+      if(G.campeon===null)pintarCampeon.hecho=false;
       const v=$('#velo-modal');
       if(v.classList.contains('fiesta')){v.classList.remove('fiesta');v.classList.add('oculto')}
     }
@@ -2265,14 +2329,21 @@ function iniciarMovil(rol, codigoIni){
     else if(s.fase==='decide')pie=fam(s.control)+' · ¿Juegan o pasan?';
     else if(s.fase==='fin')pie='🏆 '+fam(s.ganoRonda)+' gana '+s.banco+' puntos'+(s.espera?' · ¿Listos? '+s.espera.listos+'/'+s.espera.total:'');
     else pie=(s.fase==='robo'?'¡Robo! ':'Contesta ')+esc(juega)+' '+('✕'.repeat(s.taches||0));
-    mw.innerHTML='<div class="cab"><b>Sala '+esc(codigo)+'</b><span id="ec"></span><button class="configurar" id="audio-local">'+(vozLocal?'Silenciar':'Activar voz')+'</button></div>'+
+    if(s.final&&s.campeon!=null){contenido=victoria(s);pie='Gracias por jugar'}
+    else if(s.fase==='enf')contenido=caraACara(s);
+    else if(s.fase==='fin'&&s.campeon!=null){titulo='¡Tenemos campeones!';contenido=victoria(s);pie='Sigue el Dinero Rápido'}
+    else if(s.fase==='robo'||(s.fase==='juego'&&s.taches===2))contenido=momento(s)+contenido;
+    mw.innerHTML='<div class="cab"><b>Sala '+esc(codigo)+'</b><span id="ec"></span><b id="tiempo-remoto"></b><button class="configurar" id="audio-local">'+(vozLocal?'Silenciar':'Activar voz')+'</button></div>'+
     '<div class="marcador">'+s.equipos.map((e,i)=>'<div class="'+(i?'b':'a')+'">'+fam(i)+'<b>'+e.pts+'</b></div>').join('')+'</div>'+
     '<h2>'+titulo+'</h2>'+(s.dice&&['juego','robo','enf_resp'].includes(s.fase)?'<div class="riesgo">'+esc(s.dice.nombre)+' · '+esc(s.dice.texto)+'</div>':'')+
-    contenido+'<div class="preparados">'+pie+' <b id="tiempo-remoto"></b></div>'+
+    contenido+'<div class="preparados">'+pie+'</div>'+
     (!s.final&&s.fase!=='lobby'&&s.fase!=='dr'?'<b>'+s.banco+' puntos · '+esc(s.tituloRonda)+'</b>':'');
     con(conTxt,conMal);
     $('#audio-local').onclick=()=>{vozLocal=!vozLocal;window.speechSynthesis?.cancel();if(vozLocal)hablar('¡Bienvenidos a la sala!',{prueba:''});verTablero(s)};
     if(vozLocal&&antes){
+      if(s.campeon!=null&&antes.campeon==null){hablar('¡Felicidades, '+s.equipos[s.campeon].nombre+'! ¡Ganaron el juego!',{prueba:''});return}
+      if(s.fase==='juego'&&s.taches===2&&antes.taches!==2)hablar('¡Dos taches! '+s.equipos[1-s.turno].nombre+', prepárense para el robo.',{prueba:''});
+      if(s.fase==='robo'&&antes.fase!=='robo')hablar('¡Turno de robo para '+s.equipos[1-s.turno].nombre+'! Hay '+s.banco+' puntos en juego.',{prueba:''});
       if(s.fase==='enf'&&antes.duelo!==s.duelo)hablar(s.pregunta,{prueba:''});
       const i=s.revel.findIndex((r,k)=>r&&!antes.revel[k]);
       if(i>=0&&antes.qi===s.qi){const r=s.revel[i];hablar('Respuesta número '+(i+1)+'. '+r.txt+'. '+(r.top?'¡La más popular! ':'')+r.pts*s.mult+' puntos.',{prueba:''})}
@@ -2338,7 +2409,7 @@ function iniciarMovil(rol, codigoIni){
         else cuerpo = `<div class="msg">😬 ${fam(1-s.turno)} intenta robar</div><div class="sub">Crucen los dedos…</div>`;
         break;
       case 'fin':
-        cuerpo = s.campeon!==null ? `<div class="msg">🏆 ¡${fam(s.campeon)} ganó el juego!</div>` : `<div class="msg">⭐ ${fam(s.ganoRonda)} se llevó los puntos</div>`;
+        cuerpo = s.campeon!==null ? `${victoria(s)}` : `<div class="msg">⭐ ${fam(s.ganoRonda)} se llevó los puntos</div>`;
         cuerpo += s.espera?`<div class="preparados ${s.listo?'completo':''}">
           ${s.listo?'✓ ¡Estás listo!':'¿Listo para la siguiente ronda?'}
           ${s.listo?'':'<button class="btn verde" id="j-listo">¡Estoy listo!</button>'}
@@ -2357,7 +2428,7 @@ function iniciarMovil(rol, codigoIni){
       <div class="marcador"><div class="a ${yo.eq===0?'yo':''}">${fam(0)}<b>${s.equipos[0].pts}</b></div><div class="b ${yo.eq===1?'yo':''}">${fam(1)}<b>${s.equipos[1].pts}</b></div></div>
       ${s.qi>=0 && s.fase!=='dr' && s.fase!=='lobby' ? `<div class="tarjeta"><div class="sub">${esc(s.categoria)} · ${esc(s.tituloRonda)}</div><div style="font-weight:900;font-size:20px">${esc(s.pregunta)}</div></div>` : ''}
       ${s.msCuenta>0?`<div id="reloj-jugador" role="timer"><span>${s.puedeTexto?'¡Tu turno!':'Tiempo para responder'}</span><b></b></div>`:''}
-      ${s.fase==='juego'&&s.taches===2?`<div class="riesgo">¡Dos taches! Si fallan, ${fam(1-s.turno)} puede robar ${s.banco} puntos.</div>`:''}
+      ${s.fase==='juego'&&s.taches===2?`${momento(s)}`:''}
       ${cuerpo}
       ${s.n&&s.fase!=='lobby'&&s.fase!=='dr'?`<details class="tarjeta" ${$('#ver-publicas')?.open?'open':''} id="ver-publicas"><summary>Tablero · ${s.banco} puntos</summary>${filasPublicas(s)}</details>`:''}
       ${s.ideas&&!s.dice?'<div id="ideas" aria-live="polite"></div>':''}
