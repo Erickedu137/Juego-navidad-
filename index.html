@@ -563,6 +563,7 @@ const NOMBRES_FAMILIAS = ["Familia Nochebuena", "Familia Rodolfo"];
   .tema-lista{max-height:40dvh;overflow:auto}
   #l-temas{max-width:100%;overflow-wrap:anywhere}
   .lobby .btn{font-size:clamp(14px,1.9vh,19px);padding:12px 14px}
+  [hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -683,14 +684,17 @@ class RedPeer extends Emisor {
   reconnect(){}
   destroy(){ this.destroyed=true; clearTimeout(this._tAbrir); clearInterval(this._lat); Object.values(this.conns).forEach(c=>c.close()); setTimeout(()=>this.clientes.forEach(c=>{ try{ c.end(true); }catch(e){} }), 300); }
 }
-const multDe = (qi, orden) => { const q = PREGUNTAS[qi]; if (q && [1,2,3].includes(q.x)) return q.x; return orden < 3 ? 1 : orden === 3 ? 2 : 3; };
+const multDe = orden => orden===3?2:orden===4?3:1;
 const nombreMult = m => m===3 ? 'TRIPLE' : m===2 ? 'DOBLE' : 'SIMPLE';
 const REGLAS = [
   '<b>Cara a cara:</b> pasa uno de cada familia. El primero que presiona el botón contesta. Si no dice la respuesta #1, contesta el otro, y gana el control quien diga la respuesta más alta.',
   '<b>Jugar o pasar:</b> el líder 👑 de la familia con el control decide si juegan la pregunta o se la pasan a la otra familia.',
   '<b>Por turnos:</b> la familia que juega contesta uno por uno hasta descubrir todo el tablero y se lleva los puntos.',
   '<b>3 taches = robo:</b> si fallan tres veces, la otra familia tiene UNA oportunidad (la da su líder). Si atina, se roba todos los puntos.',
-  '<b>Rondas:</b> las primeras 3 preguntas valen sencillo, la 4.ª doble y de ahí triple. Gana la primera familia en llegar a 300 y juega el Dinero Rápido.'
+  '<b>Victoria</b> · Las tres primeras rondas valen sencillo, la cuarta doble y la quinta triple. La primera familia que suma 300 gana.',
+  '<b>Muerte súbita</b> · Si nadie llega tras cinco rondas, se enfrentan los capitanes. Un tache abre el robo. Quien gane esa ronda gana el juego.',
+  '<b>Dinero Rápido</b> · Dos finalistas, cinco preguntas y 200 puntos entre ambos. Las respuestas repetidas se cambian.'
+
 ];
 const reglasHTML = () => `<ol style="text-align:left;padding-left:1.3em;display:flex;flex-direction:column;gap:.5em">${REGLAS.map(r=>`<li>${r}</li>`).join('')}</ol>`;
 
@@ -795,7 +799,7 @@ function pasoCf(){ cfx.clearRect(0,0,cf.width,cf.height);
       const q = lista()[ed.sel], p = v.querySelector('#e-p'); if (!q || !p) return;
       q.p = p.value.trim();
       q.r = [...v.querySelectorAll('.ed-fila')].map(f => [f.querySelector('.e-t').value.trim(), Math.max(0, Math.min(100, parseInt(f.querySelector('.e-n').value,10)||0))]).filter(r => r[0]);
-      if (ed.tab==='q') { q.cat=limpio($('#e-cat').value,32)||'Personalizadas';const x = +v.querySelector('#e-x').value; if (x) q.x = x; else delete q.x; }
+      if (ed.tab==='q') { q.cat=limpio($('#e-cat').value,32)||'Personalizadas'; }
     }
     function suma(){ let s=0; v.querySelectorAll('.ed-fila').forEach(f => { if (f.querySelector('.e-t').value.trim()) s += parseInt(f.querySelector('.e-n').value,10)||0; });
       const e=$('#e-suma'); if (e) { e.textContent = `Total: ${s} de 100 personas`; e.classList.toggle('mal', s>100); } }
@@ -812,9 +816,7 @@ function pasoCf(){ cfx.clearRect(0,0,cf.width,cf.height);
             ${ed.tab==='q' ? '<button class="nueva" id="e-nueva">＋ Nueva pregunta</button>' : ''}</div>
           <div class="ed-form">${q ? `
             <label>Pregunta ${ed.sel+1}</label><input id="e-p" class="pq" maxlength="120" value="${esc(q.p)}" placeholder="Ej. Algo que se pone en el árbol">
-            ${ed.tab==='q' ? `<label for="e-cat">Categoría · elige o escribe una nueva</label><input id="e-cat" list="e-temas" maxlength="32" value="${esc(tema(q))}"><datalist id="e-temas">${nombresTemas(ed.Q).map(c=>`<option value="${esc(c)}"></option>`).join('')}</datalist><label>Valor</label><select id="e-x">
-              <option value="0">Automático (1-3 simple, 4 doble, 5 en adelante triple)</option>
-              <option value="1" ${q.x===1?'selected':''}>Simple</option><option value="2" ${q.x===2?'selected':''}>Doble</option><option value="3" ${q.x===3?'selected':''}>Triple</option></select>` : ''}
+            ${ed.tab==='q' ? `<label for="e-cat">Categoría · elige o escribe una nueva</label><input id="e-cat" list="e-temas" maxlength="32" value="${esc(tema(q))}"><datalist id="e-temas">${nombresTemas(ed.Q).map(c=>`<option value="${esc(c)}"></option>`).join('')}</datalist><small>El valor depende de la ronda.</small>` : ''}
             <label>Respuestas y cuántas personas de 100 las dijeron</label>
             <div class="ed-filas">${filas.map((r,i)=>`<div class="ed-fila"><span>${i+1}</span><input class="e-t" maxlength="40" placeholder="Respuesta ${i+1}" value="${esc(r[0])}"><input class="e-n" type="number" min="0" max="100" placeholder="pts" value="${esc(r[1])}"></div>`).join('')}</div>
             <div class="ed-suma" id="e-suma"></div>
@@ -1015,6 +1017,14 @@ function iniciarTV(solicitada){
       if (G.qi >= PREGUNTAS.length) { G.qi=-1; G.fase='lobby'; } G.usadas = (G.usadas||[]).filter(i=>i<PREGUNTAS.length); }
     JSON.parse(store.get(llave('jug'))||'[]').forEach(j => { jugadores.set(j.pid,{nombre:j.nombre,eq:j.eq,conn:null,online:false,orden:j.orden}); ordenSig=Math.max(ordenSig,j.orden+1); });
   } catch(e){}
+  // Las preguntas saltadas no consumen rondas.
+  if(!Number.isInteger(G.terminadas)){
+    G.terminadas=Math.max(0,G.usadas.length-(['fin','dr'].includes(G.fase)?0:1));
+    G.subita=G.terminadas>=5&&!['fin','dr'].includes(G.fase);
+  }
+  const limite=()=>G.subita?1:3;
+  const rondaActual=()=>G.terminadas+(['fin','dr'].includes(G.fase)?0:1);
+  const tituloRonda=()=>G.subita?'Muerte súbita':'Ronda '+rondaActual()+' · '+nombreMult(G.mult);
   function validarTemas(){
     const cats=nombresTemas(PREGUNTAS);
     G.temas=cats.filter(c=>G.temas?.includes(c));
@@ -1158,7 +1168,7 @@ function iniciarTV(solicitada){
   }
   function preguntarListos(){
     const e=espera();if(!e)return;
-    hablar(e.todos?'¡Todos listos para la siguiente ronda!':'¡Familias! ¿Están listas para la siguiente ronda?',{cortar:false});
+    hablar(G.terminadas===5?'¡Muerte súbita! Capitanes, prepárense. Quien gane la siguiente ronda gana la partida.':e.todos?'¡Todos listos para la siguiente ronda!':'¡Familias! ¿Están listas para la siguiente ronda?',{cortar:false});
   }
   function publico(){
     const q = PREGUNTAS[G.qi];
@@ -1166,7 +1176,7 @@ function iniciarTV(solicitada){
     const rn = G.reps.map(p => p && jugadores.has(p) ? jugadores.get(p).nombre : null);
     const ln = [0,1].map(eq => { const p=G.lideres[eq]; return p && jugadores.has(p) && jugadores.get(p).eq===eq ? jugadores.get(p).nombre : null; });
     return {
-      t:'estado', categoria:q?tema(q):'', duelo, salida:G.fase==='enf'?salida:0, espera:espera(), equipos:G.equipos, fase:G.fase, qi:G.qi, totalQ:PREGUNTAS.length, pregunta:q?q.p:'',
+      t:'estado', subita:!!G.subita,limite:limite(),tituloRonda:tituloRonda(),definicion:G.terminadas>=5&&G.campeon===null, categoria:q?tema(q):'', duelo, salida:G.fase==='enf'?salida:0, espera:espera(), equipos:G.equipos, fase:G.fase, qi:G.qi, totalQ:PREGUNTAS.length, pregunta:q?q.p:'',
       n: q ? q.r.length : 0, revel: q ? q.r.map((r,i)=>G.revel[i]?{txt:r[0],pts:r[1],top:r[1]===Math.max(...q.r.map(x=>x[1]))}:null) : [],
       taches:G.taches, banco:G.banco, mult:G.mult, buzz:G.buzz?{eq:G.buzz.eq,nombre:G.buzz.nombre}:null,
       reps:rn, control:G.control, turno:G.turno, dice:G.dice, ganoRonda:G.ganoRonda, campeon:G.campeon,
@@ -1196,8 +1206,8 @@ function iniciarTV(solicitada){
     const s = publico(); s.rol='conductor';
     const q = PREGUNTAS[G.qi];
     s.respuestas = q ? q.r.map(r=>({txt:r[0],pts:r[1]})) : [];
-    s.temas=datosTemas().temas;s.mezcla=!!G.mezcla; s.ronda=G.usadas.length;
-    s.siguiente = sigPregunta()>=0;
+    s.temas=datosTemas().temas;s.mezcla=!!G.mezcla; s.ronda=rondaActual();
+    s.siguiente = G.campeon===null && sigPregunta()>=0;
     s.lista = disponibles().map(i=>({i,p:PREGUNTAS[i].p,c:tema(PREGUNTAS[i])})); s.usadas = G.usadas; s.final = G.final; s.cuenta = !!G.cuenta;
     s.sug = sugerencia();
     s.opciones={tiempos,voz,sonido,preferida,voces:voces().map(v=>v.name),actual:vozES?.name||'Voz del sistema',seg:duracion(),sintesis:!!window.speechSynthesis};
@@ -1249,6 +1259,7 @@ function iniciarTV(solicitada){
     return libres[0];
   }
   function elegirReps(){
+    if(G.subita){G.reps=[0,1].map(liderOAlguien);return}
     [0,1].forEach(eq => {
       // el líder pasa primero al enfrentamiento y luego van rotando los demás
       const l = [...jugadores].filter(([,j])=>j.eq===eq && j.online).sort((a,b)=>(b[0]===G.lideres[eq])-(a[0]===G.lideres[eq]) || a[1].orden-b[1].orden);
@@ -1262,7 +1273,8 @@ function iniciarTV(solicitada){
   }
   function premiar(eq){
     G.equipos[eq].pts += G.banco; G.ganoRonda = eq; G.fase='fin'; G.dice=null; G.cuenta=null; G.quien=null;
-    const nuevoCampeon = G.campeon===null && G.equipos[eq].pts >= META_PUNTOS;
+    G.terminadas++;
+    const nuevoCampeon = G.campeon===null && (G.subita||G.equipos[eq].pts >= META_PUNTOS);
     if (nuevoCampeon) G.campeon = eq;
     G.preparar=null;
     if(G.campeon===null && sigPregunta()>=0){
@@ -1274,7 +1286,7 @@ function iniciarTV(solicitada){
       },3200);
     }
     sfx.fanfarria(); confeti(nuevoCampeon ? 400 : 160);
-    hablar(nuevoCampeon ? `¡${G.equipos[eq].nombre} llegó a ${META_PUNTOS} puntos y gana el juego! ¡Vamos al Dinero Rápido!` : `${G.equipos[eq].nombre} se lleva ${G.banco} puntos`, {cortar:false, demora:300});
+    hablar(nuevoCampeon ? `¡${G.equipos[eq].nombre} gana el juego ${G.subita?'en muerte súbita':'con '+G.equipos[eq].pts+' puntos'}! ¡Vamos al Dinero Rápido!` : `${G.equipos[eq].nombre} se lleva ${G.banco} puntos`, {cortar:false, demora:300});
   }
   function alBuzz(){
     contar(); sfx.campana();
@@ -1327,10 +1339,10 @@ function iniciarTV(solicitada){
     } else if (G.fase === 'juego') {
       if (i >= 0) { if (G.revel.every(Boolean)) premiar(G.turno); else G.quien = siguienteQuien(G.turno, G.quien); }
       else {
-        G.taches = Math.min(3, G.taches+1); mostrarTaches(G.taches);
-        if(G.taches===1)hablar(agotado?'¡Se acabó el tiempo! Primer tache.':persona?`¡Buen intento, ${persona}! Primer tache.`:'¡Primer tache!');
+        G.taches = Math.min(limite(), G.taches+1); mostrarTaches(G.taches);
+        if(!G.subita&&G.taches===1)hablar(agotado?'¡Se acabó el tiempo! Primer tache.':persona?`¡Buen intento, ${persona}! Primer tache.`:'¡Primer tache!');
         if(G.taches===2)hablar(`¡Dos taches! ${G.equipos[1-G.turno].nombre}, prepárense para robar ${G.banco} puntos.`);
-        if (G.taches >= 3) { G.fase = 'robo'; G.quien = liderOAlguien(1-G.turno);
+        if (G.taches >= limite()) { G.fase = 'robo'; G.quien = liderOAlguien(1-G.turno);
           hablar(`¡Ahora sí! ${nombreDe(G.quien)||G.equipos[1-G.turno].nombre}, ¡a robar ${G.banco} puntos!`); }
         else G.quien = siguienteQuien(G.turno, G.quien);
       }
@@ -1345,7 +1357,7 @@ function iniciarTV(solicitada){
     const q = PREGUNTAS[G.qi]; if (!q) return;
     const tipo = (tema(q)==='Navidad'?'':'Categoría '+tema(q)+'. ')+(G.mult===3 ? 'Pregunta triple. ' : G.mult===2 ? 'Pregunta doble. ' : '');
     const pareja=presentar?G.reps.map((p,i)=>nombreDe(p)||G.equipos[i].nombre).join(' contra ')+'. ':'';
-    hablar(`${pareja}${tipo}¡Cien navideños dijeron! ${q.p}`, {demora: 400});
+    hablar(`${G.subita?'¡Muerte súbita! Un tache y hay robo. ':''}${pareja}${tipo}¡Cien navideños dijeron! ${q.p}`, {demora: 400});
   }
 
   const corregibles = new Map(Object.entries({
@@ -1354,6 +1366,9 @@ function iniciarTV(solicitada){
     mostrarResto:'revelación', ajustar:'ajuste'
   }));
   function accion(m){
+    if(G.campeon!==null && ['siguiente','lobby','ajustar'].includes(m.a))return;
+    if(m.a==='final'&&G.campeon===null&&!G.final)return;
+    if(m.a==='dr_iniciar'&&(G.campeon===null||G.fase!=='fin'))return;
     if(m.revision!=null && m.revision!==revision){ difundirCond(); return; }
     if(!m.automatico && ['tache','revelar','cuenta','detener'].includes(m.a) && vencer())return;
     const nombre=m.automatico?'tiempo agotado':corregibles.get(m.a);
@@ -1383,7 +1398,7 @@ function iniciarTV(solicitada){
         const i = m.qi!=null && PREGUNTAS[m.qi] ? m.qi : G.mezcla && libres.length ? libres[Math.floor(Math.random()*libres.length)] : sigPregunta(); if (i<0){if(!document.querySelector('dialog[open]'))elegirTemas(datosTemas(),accion);return}
         if(G.preparar){versionVoz++;window.speechSynthesis?.cancel();G.preparar=null}
         G.qi=i; if(!G.usadas.includes(i)) G.usadas.push(i);
-        G.revel=PREGUNTAS[i].r.map(()=>false); G.taches=0; G.banco=0; G.mult=multDe(i, G.usadas.length-1);
+        G.revel=PREGUNTAS[i].r.map(()=>false); G.taches=0; G.banco=0; G.subita=G.terminadas>=5;G.mult=multDe(G.terminadas);
         G.buzz=null; G.control=null; G.turno=null; G.dice=null; G.ganoRonda=null; G.fase='enf'; G.dr=null; G.cuenta=null; G.final=false; G.enf=null; G.quien=null;
         elegirReps();
         if (G.usadas.length===1) { sfx.jingle(); confeti(120); } else sfx.campana();
@@ -1392,7 +1407,7 @@ function iniciarTV(solicitada){
       case 'leer': { if (G.fase==='dr') hablar('¡Dinero Rápido!'); else leerPregunta(); break; }
       case 'detener': G.cuenta=null;break;
       case 'cuenta': { contar(false); sfx.tic(); break; }
-      case 'final': { G.final = !G.final; if (G.final) { sfx.jingle(); confeti(500); const gan = G.equipos[0].pts>=G.equipos[1].pts ? 0 : 1; hablar(`¡Felices fiestas! Los campeones son ${G.equipos[gan].nombre}`, {demora:2500}); } break; }
+      case 'final': { G.final = !G.final; if (G.final) { sfx.jingle(); confeti(500); const gan=G.campeon; hablar(`¡Felices fiestas! Los campeones son ${G.equipos[gan].nombre}`, {demora:2500}); } break; }
       case 'buzzManual': {
         if(G.fase!=='enf'||salida||G.final)break;
         const eq = m.eq===1?1:0; const p = G.reps[eq];
@@ -1416,7 +1431,7 @@ function iniciarTV(solicitada){
       case 'hacerLider': { const p=String(m.pid||''); const j=jugadores.get(p); if (j) G.lideres[j.eq]=p; break; }
       case 'cambiarFam': { const p=String(m.pid||''); const j=jugadores.get(p); if (j) { if (G.lideres[j.eq]===p) G.lideres[j.eq]=null; j.eq=1-j.eq; } break; }
       case 'reiniciar': {
-        G.equipos.forEach(e=>e.pts=0); G.fase='lobby'; G.qi=-1; G.revel=[]; G.taches=0; G.banco=0; G.buzz=null; G.control=null; G.turno=null; G.dice=null; G.ganoRonda=null; G.campeon=null; G.usadas=[]; G.rot=[0,0]; G.dr=null; G.cuenta=null; G.final=false;
+        G.equipos.forEach(e=>e.pts=0); G.fase='lobby'; G.qi=-1; G.revel=[]; G.taches=0; G.banco=0; G.buzz=null; G.control=null; G.turno=null; G.dice=null; G.ganoRonda=null; G.campeon=null; G.terminadas=0;G.subita=false; G.usadas=[]; G.rot=[0,0]; G.dr=null; G.cuenta=null; G.final=false;
         break; }
       case 'lobby': { G.fase='lobby'; break; }
       /* ---- Dinero rápido ---- */
@@ -1428,6 +1443,7 @@ function iniciarTV(solicitada){
       case 'dr_parar': { if(!G.dr) break; G.dr.timer=null; break; }
       case 'dr_asignar': {
         if(!G.dr) break; const c=(m.j===2?2:1)-1, k=m.q|0; if(k<0||k>4) break;
+        if(m.i>=0&&G.dr.r[1-c][k]?.i===m.i){sfx.tache();mostrarTaches(1);hablar('¡Repetida! Dime otra.');break}
         const dq = DINERO_RAPIDO[k]; if(!dq) break;
         if (m.i===-1) G.dr.r[c][k] = {txt: limpio(m.txt,30)||'—', pts:0, vis:false, i:-1};
         else if (dq.r[m.i]) G.dr.r[c][k] = {txt: dq.r[m.i][0], pts: dq.r[m.i][1], vis:false, i:m.i};
@@ -1492,7 +1508,7 @@ function iniciarTV(solicitada){
     const banda=$('#listos-tv'), e=P.espera;
     banda.classList.toggle('oculto',!e);
     banda.classList.toggle('completo',!!e?.todos);
-    banda.textContent=e?(e.todos?'¡Todos listos para la siguiente ronda!':'¿Listos para la siguiente ronda?')+(e.total?' · '+e.listos+' de '+e.total:''):'';
+    banda.textContent=e&&P.definicion?'Muerte súbita · Capitanes a la botonera · Un solo tache':e?(e.todos?'¡Todos listos para la siguiente ronda!':'¿Listos para la siguiente ronda?')+(e.total?' · '+e.listos+' de '+e.total:''):'';
     [0,1].forEach(eq => {
       const f = $('#fam'+eq);
       f.querySelector('.fn').textContent = G.equipos[eq].nombre;
@@ -1509,7 +1525,7 @@ function iniciarTV(solicitada){
     $('#tablero').classList.toggle('oculto', enDR); $('#dr-tv').classList.toggle('oculto', !enDR);
     if (enDR) { $('#preg').innerHTML = '<small>Ronda final</small>💰 Dinero Rápido'; pintarDR(); }
     else {
-      $('#preg').innerHTML = G.qi>=0 ? `<small>${esc(P.categoria)} · Pregunta ${G.usadas.length} · ${nombreMult(G.mult)}</small>${esc(P.pregunta)}` : '<small>100 personas dijeron…</small>¡Bienvenidos!';
+      $('#preg').innerHTML = G.qi>=0 ? `<small>${esc(P.categoria)} · ${tituloRonda()}</small>${esc(P.pregunta)}` : '<small>100 personas dijeron…</small>¡Bienvenidos!';
       const n = P.n, filas = Math.max(1, Math.ceil(Math.max(n,1)/2)), tot = filas*2;
       const tb=$('#tablero');
       const clave=JSON.stringify([G.qi,P.revel,n]);
@@ -1533,9 +1549,9 @@ function iniciarTV(solicitada){
       case 'enf': t = `🔔 Cara a cara: <b>${esc(P.reps[0]||eqN(0))}</b> vs <b>${esc(P.reps[1]||eqN(1))}</b> — ¡el primero que presione contesta!`; break;
       case 'enf_resp': t = `🎤 Contesta: <b>${esc(nombreDe(G.quien) || eqN(G.enf?G.enf.contesta:G.buzz.eq))}</b> (${eqN(G.enf?G.enf.contesta:G.buzz.eq)})${G.enf && G.enf.contesta!==G.enf.primero ? ' · si dice una más alta, gana el control' : ' · presionó primero'}`; break;
       case 'decide': t = `🤔 ${eqN(G.control)}: ¿juegan o pasan?`; break;
-      case 'juego': t = `🎤 Contesta: <b>${esc(nombreDe(G.quien) || eqN(G.turno))}</b> (${eqN(G.turno)}) · ${3-G.taches} oportunidad${3-G.taches===1?'':'es'}`; break;
+      case 'juego': t = `🎤 Contesta: <b>${esc(nombreDe(G.quien) || eqN(G.turno))}</b> (${eqN(G.turno)}) · ${limite()-G.taches} oportunidad${limite()-G.taches===1?'':'es'}`; break;
       case 'robo': t = `🦹 ¡${eqN(1-G.turno)} puede robar ${G.banco} puntos! Contesta: <b>${esc(nombreDe(G.quien) || eqN(1-G.turno))}</b>`; break;
-      case 'fin': t = G.campeon!==null ? `🏆 ¡${eqN(G.campeon)} llegó a ${META_PUNTOS} puntos!` : `⭐ ${eqN(G.ganoRonda)} se lleva ${G.banco} puntos`; break;
+      case 'fin': t = G.campeon!==null ? `🏆 ¡${eqN(G.campeon)} gana ${G.subita?'en muerte súbita':'con '+G.equipos[G.campeon].pts+' puntos'}!` : `⭐ ${eqN(G.ganoRonda)} se lleva ${G.banco} puntos`; break;
       case 'dr': t = G.dr ? `💰 Turno de <b>${esc(G.dr.nombres[G.dr.j-1])}</b> · meta ${META_DINERO_RAPIDO} puntos` : ''; break;
     }
     const cartel=$('#respuesta-tv');
@@ -1561,7 +1577,7 @@ function iniciarTV(solicitada){
     const v = $('#velo-final');
     if (!G.final) { v.classList.add('oculto'); return; }
     v.classList.remove('oculto');
-    const gan = G.equipos[0].pts >= G.equipos[1].pts ? 0 : 1, seg = 1-gan;
+    const gan=G.campeon??0, seg=1-gan;
     const drTxt = G.dr ? (drTotal() >= META_DINERO_RAPIDO ? `💰 ¡Y ganaron el Dinero Rápido con ${drTotal()} puntos!` : `💰 Dinero Rápido: ${drTotal()} puntos`) : '';
     v.innerHTML = `<div class="final">
       <h1 class="titulo">¡Felices fiestas!</h1>
@@ -1632,7 +1648,7 @@ function iniciarTV(solicitada){
       pintarCampeon.hecho = true;
       $('#velo-modal').classList.add('fiesta');
       const v=$('#velo-modal'); v.classList.remove('oculto');
-      v.innerHTML = `<div class="gran-msg"><div class="t1">¡Llegaron a ${META_PUNTOS} puntos!</div><div class="t2">🏆 ${esc(G.equipos[G.campeon].nombre)}</div><div class="t3">Siguen al Dinero Rápido 💰</div></div>`;
+      v.innerHTML = `<div class="gran-msg"><div class="t1">${G.subita?'¡Ganaron la muerte súbita!':'¡Ganaron con '+G.equipos[G.campeon].pts+' puntos!'}</div><div class="t2">🏆 ${esc(G.equipos[G.campeon].nombre)}</div><div class="t3">Siguen al Dinero Rápido 💰</div></div>`;
       clearTimeout(pintarCampeon.timer);
       pintarCampeon.timer=setTimeout(()=>{if(v.classList.contains('fiesta')){v.classList.add('oculto');v.classList.remove('fiesta')}},5000);
     }
@@ -1659,9 +1675,9 @@ function iniciarTV(solicitada){
     v.innerHTML = `<div class="modal-cond" style="display:flex;flex-direction:column;gap:12px">
       <h2>⚙️ Opciones</h2>
       <button class="btn oro" id="m-temas">Cambiar categorías</button><button class="btn oro" id="m-editor">📝 Editar preguntas</button>
-      <button class="btn verde" id="m-lobby">👥 Ver lista de jugadores / QR</button>
+      <button class="btn verde" id="m-lobby" ${G.campeon!==null?'hidden':''}>👥 Ver lista de jugadores / QR</button>
       <button class="btn verde" id="m-voz">${voz ? '🗣️ Voz: encendida' : '🤐 Voz: apagada'}</button>
-      <button class="btn verde" id="m-final">🏆 Pantalla de campeones</button>
+      <button class="btn verde" id="m-final" ${G.campeon===null?'hidden':''}>🏆 Pantalla de campeones</button>
       <button class="btn gris" id="m-reini">↺ Reiniciar marcador y preguntas</button>
       <button class="btn" id="m-invitar">Invitar a distancia</button><button class="btn gris" id="m-sala">✦ Crear sala nueva (todos vuelven a escanear)</button>
       <button class="btn" id="m-cerrar">Cerrar</button>
@@ -1907,7 +1923,7 @@ function iniciarMovil(rol, codigoIni){
     const s=S,d=s.dr,fam=e=>esc(s.equipos[e].nombre);
     const juega=s.quien?.nombre||s.equipos[s.fase==='robo'?1-s.turno:s.fase==='enf_resp'?s.enfContesta:s.turno]?.nombre||'';
     let titulo=esc(s.categoria)+' · '+esc(s.pregunta),pie='',contenido=filasPublicas(s);
-    if(s.final){titulo='¡Felices fiestas!';contenido='';pie='🏆 '+fam(s.equipos[0].pts>=s.equipos[1].pts?0:1)}
+    if(s.final){titulo='¡Felices fiestas!';contenido='';pie='🏆 '+fam(s.campeon??0)}
     else if(s.fase==='lobby'){
       titulo='100 Navideños Dijeron';
       contenido='<div class="publicas">'+s.fams.map(l=>'<div>'+(l.filter(j=>j.on).map(j=>esc(j.n)).join(' · ')||'Esperando jugadores')+'</div>').join('')+'</div>';
@@ -1924,7 +1940,7 @@ function iniciarMovil(rol, codigoIni){
     '<div class="marcador">'+s.equipos.map((e,i)=>'<div class="'+(i?'b':'a')+'">'+fam(i)+'<b>'+e.pts+'</b></div>').join('')+'</div>'+
     '<h2>'+titulo+'</h2>'+(s.dice&&['juego','robo','enf_resp'].includes(s.fase)?'<div class="riesgo">'+esc(s.dice.nombre)+' · '+esc(s.dice.texto)+'</div>':'')+
     contenido+'<div class="preparados">'+pie+' <b id="tiempo-remoto"></b></div>'+
-    (!s.final&&s.fase!=='lobby'&&s.fase!=='dr'?'<b>'+s.banco+' puntos · '+nombreMult(s.mult)+'</b>':'');
+    (!s.final&&s.fase!=='lobby'&&s.fase!=='dr'?'<b>'+s.banco+' puntos · '+esc(s.tituloRonda)+'</b>':'');
     con(conTxt,conMal);
     $('#audio-local').onclick=()=>{vozLocal=!vozLocal;window.speechSynthesis?.cancel();if(vozLocal)hablar('¡Bienvenidos a la sala!',{prueba:''});verTablero(s)};
     if(vozLocal&&antes){
@@ -1982,9 +1998,9 @@ function iniciarMovil(rol, codigoIni){
       case 'juego': {
         const quien = s.quien ? esc(s.quien.nombre) : fam(s.turno);
         const tach = `<div class="tache-movil">${'✕'.repeat(s.taches)||'&nbsp;'}</div>`;
-        if (s.meToca) cuerpo = `<div class="msg">🎤 ¡Te toca contestar!</div>${tach}<div class="sub">Les quedan ${3-s.taches} oportunidad${3-s.taches===1?'':'es'}.</div>` + txtBox('Escribe tu respuesta (opcional)');
+        if (s.meToca) cuerpo = `<div class="msg">🎤 ¡Te toca contestar!</div>${tach}<div class="sub">Les quedan ${s.limite-s.taches} oportunidad${s.limite-s.taches===1?'':'es'}.</div>` + txtBox('Escribe tu respuesta (opcional)');
         else if (yo.eq===s.turno) cuerpo = `<div class="msg">Su familia está jugando</div>${tach}<div class="sub">Ahora contesta <b>${quien}</b>. ¡No le soplen! 🤫</div>` + (s.puedeTexto ? txtBox('Respuesta de tu familia') : '');
-        else cuerpo = `<div class="msg">Juega ${fam(s.turno)}</div>${tach}<div class="sub">Contesta ${quien}. Si hacen 3 taches, ustedes pueden robar: vayan pensando una respuesta 🤫</div>`;
+        else cuerpo = `<div class="msg">Juega ${fam(s.turno)}</div>${tach}<div class="sub">Contesta ${quien}. ${s.subita?'Un fallo y pueden robar. ¡Prepárense!':'Con tres taches pueden robar. Vayan pensando una respuesta.'}</div>`;
         break; }
       case 'robo':
         if (s.meToca || (yo.eq===1-s.turno && s.puedeTexto)) cuerpo = `<div class="msg">🦹 ¡Pueden robar ${s.banco} puntos!</div><div class="sub">${s.soyLider?'👑 Tú das la respuesta. ':''}Pónganse de acuerdo: solo tienen UNA oportunidad. Usa el micrófono o escribe.</div>` + txtBox('Respuesta para robar (opcional)');
@@ -2010,7 +2026,7 @@ function iniciarMovil(rol, codigoIni){
     mw.innerHTML = `
       <div><span class="chip" style="background:${yo.eq===0?'var(--rojo)':'var(--verde)'}">${s.soyLider?'👑 ':''}${esc(yo.nombre)} · ${fam(yo.eq)}</span></div>
       <div class="marcador"><div class="a ${yo.eq===0?'yo':''}">${fam(0)}<b>${s.equipos[0].pts}</b></div><div class="b ${yo.eq===1?'yo':''}">${fam(1)}<b>${s.equipos[1].pts}</b></div></div>
-      ${s.qi>=0 && s.fase!=='dr' && s.fase!=='lobby' ? `<div class="tarjeta"><div class="sub">${esc(s.categoria)} · ${nombreMult(s.mult)}</div><div style="font-weight:900;font-size:20px">${esc(s.pregunta)}</div></div>` : ''}
+      ${s.qi>=0 && s.fase!=='dr' && s.fase!=='lobby' ? `<div class="tarjeta"><div class="sub">${esc(s.categoria)} · ${esc(s.tituloRonda)}</div><div style="font-weight:900;font-size:20px">${esc(s.pregunta)}</div></div>` : ''}
       ${s.msCuenta>0?`<div id="reloj-jugador" role="timer"><span>${s.puedeTexto?'¡Tu turno!':'Tiempo para responder'}</span><b></b></div>`:''}
       ${s.fase==='juego'&&s.taches===2?`<div class="riesgo">¡Dos taches! Si fallan, ${fam(1-s.turno)} puede robar ${s.banco} puntos.</div>`:''}
       ${cuerpo}
@@ -2114,8 +2130,8 @@ function iniciarMovil(rol, codigoIni){
       <button type="button" id="oir" ${o.sintesis?'':'disabled'}>Probar voz en la TV</button>
       <label>Música y efectos<input id="efectos" type="checkbox" ${o.sonido?'checked':''}></label>
       <button type="submit" class="aplicar">Guardar ajustes</button>
-      <button type="button" data-op="lobby">Mostrar QR y jugadores</button>
-      <button type="button" data-op="final">${S.final?'Ocultar':'Mostrar'} campeones</button>
+      <button type="button" data-op="lobby" ${S.campeon!==null?'hidden':''}>Mostrar QR y jugadores</button>
+      <button type="button" data-op="final" ${S.campeon===null?'hidden':''}>${S.final?'Ocultar':'Mostrar'} campeones</button>
       <button type="button" data-op="reiniciar">Reiniciar partida</button>
     </form>`;
     ajustes.showModal();ajustes.scrollTop=0;
@@ -2159,17 +2175,17 @@ function iniciarMovil(rol, codigoIni){
       case 'enf_resp': fase = `🎤 ¿Qué contestó <b>${s.quien ? esc(s.quien.nombre) : fam(s.enfContesta)}</b> (${fam(s.enfContesta)})?<br><span style="font-weight:700;font-size:14px">Toca su respuesta o “No está”. El juego decide solo quién gana el control.</span>`; break;
       case 'decide': fase = `🤔 ${fam(s.control)} ganó el control. Su líder decide en su celular si juegan o pasan (o elige tú):`;
         botones = `<div class="fila-btn"><button class="btn verde" data-a="decidir" data-jugar="1">▶ Juegan</button><button class="btn gris" data-a="decidir" data-jugar="0">↪ Pasan</button></div>`; break;
-      case 'juego': fase = `🎤 ¿Qué contestó <b>${s.quien ? esc(s.quien.nombre) : fam(s.turno)}</b> (${fam(s.turno)})?<br><span style="font-weight:700;font-size:14px">Taches: ${'✕'.repeat(s.taches)||'ninguno'} (${s.taches}/3). Al tercero, la otra familia roba.</span>`; break;
+      case 'juego': fase = `🎤 ¿Qué contestó <b>${s.quien ? esc(s.quien.nombre) : fam(s.turno)}</b> (${fam(s.turno)})?<br><span style="font-weight:700;font-size:14px">Taches: ${'✕'.repeat(s.taches)||'ninguno'} (${s.taches}/${s.limite}). ${s.subita?'Un fallo abre el robo.':'Al tercero, la otra familia roba.'}</span>`; break;
       case 'robo': fase = `🦹 ROBO: ¿qué contestó <b>${s.quien ? esc(s.quien.nombre) : fam(1-s.turno)}</b> (${fam(1-s.turno)})?<br><span style="font-weight:700;font-size:14px">Si está en el tablero se llevan los ${s.banco} puntos; si no, se los queda ${fam(s.turno)}.</span>`; break;
-      case 'fin': fase = s.campeon!==null ? `🏆 ${fam(s.campeon)} llegó a ${s.meta}. ¡Vamos al Dinero Rápido!` : `⭐ ${fam(s.ganoRonda)} se llevó ${s.banco} puntos. Puedes voltear las que faltaron.`;
+      case 'fin': fase = s.campeon!==null ? `🏆 ${fam(s.campeon)} ganó ${s.subita?'en muerte súbita':'con '+s.equipos[s.campeon].pts+' puntos'}. ¡Vamos al Dinero Rápido!` : `⭐ ${fam(s.ganoRonda)} se llevó ${s.banco} puntos. Puedes voltear las que faltaron.`;
         botones = `<button class="btn oro" data-a="mostrarResto">👀 Mostrar respuestas que faltaron</button>
           ${s.espera?`<div class="preparados ${s.espera.todos?'completo':''}">
           ${s.espera.total?s.espera.listos+' de '+s.espera.total+' listos':'Sin celulares conectados'}
           ${[0,1].map(eq=>{const grupo=s.confirmaciones.filter(j=>j.eq===eq);return grupo.length?`<small><b>${fam(eq)}</b> · ${grupo.map(j=>(j.ok?'✓ ':'… ')+esc(j.nombre)).join(' · ')}</small>`:''}).join('')}
           <button class="btn gris" data-a="preguntarListos">Repetir anuncio</button></div>`:''}
-          ${s.siguiente?`<button class="btn verde" data-a="siguiente">▶ Siguiente pregunta</button>`:'<div class="sub">Elige otra categoría para continuar.</div>'}
-          <button class="btn ${s.campeon!==null?'':'gris'}" id="ir-dr">💰 Ir al Dinero Rápido</button>
-          <button class="btn gris" data-a="final">🏆 ${s.final?'Quitar':'Mostrar'} pantalla de campeones</button>`; break;
+          ${s.campeon!==null?'':s.siguiente?`<button class="btn verde" data-a="siguiente">▶ ${s.definicion?'Muerte súbita':'Siguiente pregunta'}</button>`:'<div class="sub">Elige otra categoría para continuar.</div>'}
+          <button class="btn ${s.campeon!==null?'':'gris'}" id="ir-dr" ${s.campeon===null?'hidden':''}>💰 Ir al Dinero Rápido</button>
+          <button class="btn gris" data-a="final" ${s.campeon===null?'hidden':''}>🏆 ${s.final?'Quitar':'Mostrar'} pantalla de campeones</button>`; break;
       case 'dr': return pintarCondDR();
     }
     const enJuego = ['enf','enf_resp','decide','juego','robo','fin'].includes(s.fase);
@@ -2179,7 +2195,7 @@ function iniciarMovil(rol, codigoIni){
     mw.innerHTML = `
       <div class="barra">${botonAjustes}<span>Sala ${esc(codigo)}</span><span class="estado-con" id="ec"></span></div>
       <div class="marcador"><div class="a">${fam(0)}<b>${s.equipos[0].pts}</b></div><div class="b">${fam(1)}<b>${s.equipos[1].pts}</b></div></div>
-      ${s.qi>=0 && s.fase!=='lobby' ? `<div class="tarjeta"><div class="sub">${esc(s.categoria)} · Pregunta ${s.ronda||s.qi+1} · ${nombreMult(s.mult)} · en juego: <b>${s.banco}</b></div><div style="font-weight:900;font-size:21px">${esc(s.pregunta)}</div></div>` : ''}
+      ${s.qi>=0 && s.fase!=='lobby' ? `<div class="tarjeta"><div class="sub">${esc(s.categoria)} · ${esc(s.tituloRonda)} · en juego: <b>${s.banco}</b></div><div style="font-weight:900;font-size:21px">${esc(s.pregunta)}</div></div>` : ''}
       <div class="c-fase">${fase}</div>
       ${s.dice && califica ? `<div class="c-dice" role="status"><small>${esc(s.dice.nombre)} · ${fam(s.dice.eq)}</small><strong>${esc(s.dice.texto)}</strong>${s.sug>=0&&!s.revel[s.sug]?`<span>Posible coincidencia · #${s.sug+1} ${esc(s.respuestas[s.sug].txt)}</span>`:''}</div>` : ''}
       ${s.deshacer?`<button class="volver" data-a="deshacer">↶ Deshacer ${esc(s.deshacer)}</button>`:''}
@@ -2194,7 +2210,7 @@ function iniciarMovil(rol, codigoIni){
       ${accionArriba?'':botones}
       ${['juego','robo'].includes(s.fase) ? `<details class="tarjeta"><summary class="sub">Corregir: dar los puntos en juego a…</summary><div class="fila-btn"><button class="btn gris" data-a="darBanco" data-eq="0">${fam(0)}</button><button class="btn gris" data-a="darBanco" data-eq="1">${fam(1)}</button></div></details>` : ''}
       ${['enf','enf_resp'].includes(s.fase) ? `<details class="tarjeta"><summary class="sub">Corregir: dar el control a…</summary><div class="fila-btn"><button class="btn gris" data-a="control" data-eq="0">${fam(0)}</button><button class="btn gris" data-a="control" data-eq="1">${fam(1)}</button></div></details>` : ''}
-      <details class="tarjeta"><summary class="sub">Ajustar marcador / cambiar pregunta</summary>
+      <details class="tarjeta" ${s.campeon!==null?'hidden':''}><summary class="sub">Ajustar marcador / cambiar pregunta</summary>
         ${[0,1].map(e=>`<div class="ajuste"><span>${fam(e)}</span><button data-aj="${e}" data-n="-10">−10</button><button data-aj="${e}" data-n="-1">−1</button><button data-aj="${e}" data-n="10">+10</button></div>`).join('')}
         <button class="btn gris" id="saltar">⏭ Saltar a otra pregunta</button>
         <button class="btn gris" data-a="lobby">👥 Mostrar QR / jugadores en la pantalla</button>
