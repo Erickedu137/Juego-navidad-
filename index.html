@@ -469,6 +469,27 @@ const NOMBRES_FAMILIAS = ["Familia Nochebuena", "Familia Rodolfo"];
   #ideas{display:grid;gap:7px;background:#112d50;border:1px solid #4774a1;border-radius:16px;padding:12px;overflow-wrap:anywhere}
   #ideas button{background:#ffdf91;color:#102443;text-align:left;padding:12px;border-radius:10px;font-size:17px;font-weight:800}
   #ideas small{font-size:15px}
+  #inicio{overflow:auto;justify-content:safe center}
+  .rango{color:#8b283a;font-weight:900}
+  .invitar{margin:auto;background:#102642;color:white;border:1px solid #6286ad;border-radius:20px;padding:22px;width:min(94vw,470px);max-height:94dvh}
+  .invitar::backdrop{background:#031123de}
+  .invitar h2{color:#ffdf8a;font-size:28px}
+  .invitar p,.invitar .btn{margin:12px 0}
+  .invitar label{display:block;margin-top:18px;font-weight:900}
+  .invitar input{display:block;width:100%;padding:12px;border-radius:9px;border:none;margin:6px 0;font-size:16px}
+  .invitar .fila-btn button{background:#28578c;padding:11px;border-radius:12px;font-weight:900;font-size:16px}
+  .visor{max-width:1350px;gap:1.6vh;font-weight:900;font-size:clamp(17px,3vh,38px);overflow-wrap:anywhere}
+  .visor .marcador b{font-size:1.6em}
+  .visor .preparados{font-size:1.05em}
+  .visor .cab{font-size:16px}
+  .publicas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .publicas div{padding:1.35vh 1vw;background:#16416e;border:1px solid #5586b5;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:900;overflow-wrap:anywhere}
+  .publicas div.vista{background:#ffecbd;color:#142743;justify-content:space-between}
+  .publicas b{color:#a01238}
+  .publicas section b{color:#ffdb76}
+  .publicas section div{margin-top:5px}
+  #ver-publicas .publicas{grid-template-columns:1fr}
+  @media(max-width:600px){.visor .publicas{grid-template-columns:1fr}.visor .cab{font-size:13px}.visor .configurar{padding:7px}.qrbox .cod{font-size:32px}}
 </style>
 </head>
 <body>
@@ -477,9 +498,11 @@ const NOMBRES_FAMILIAS = ["Familia Nochebuena", "Familia Rodolfo"];
 <!-- ============ INICIO ============ -->
 <section id="inicio" class="capa oculto">
   <h1 class="titulo">100 Navideños Dijeron</h1>
-  <p>Abre esta página en la compu conectada a la tele o al proyector. Los jugadores escanean el código con su celular, y el conductor controla el tablero desde su propio celular.</p>
-  <button class="btn" id="btn-crear">📺 Esta es la pantalla del juego</button>
-  <button class="btn verde" id="btn-unirme">📱 Soy jugador, tengo un código</button>
+  <p>Jueguen desde distintas casas. Crea una sala aquí y mantén esta pantalla abierta durante la partida.</p>
+  <button class="btn oro" id="btn-crear">Crear sala en línea</button>
+  <button class="btn verde" id="btn-unirme">Jugar con código</button>
+  <button class="btn gris" id="btn-ver">Ver tablero con código</button>
+  <button class="btn gris oculto" id="reanudar"></button>
 </section>
 
 <!-- ============ PANTALLA TV ============ -->
@@ -528,7 +551,7 @@ const store = {
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const limpio = (s,n) => String(s ?? '').replace(/\s+/g,' ').trim().slice(0,n);
 const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
-const codigoNuevo = () => { const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let c=''; for(let i=0;i<4;i++) c+=a[Math.floor(Math.random()*a.length)]; return c; };
+const codigoNuevo = () => { const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let c=''; for(let i=0;i<6;i++) c+=a[Math.floor(Math.random()*a.length)]; return c; };
 const pinNuevo = () => String(Math.floor(1000+Math.random()*9000));
 /* ---------- red: los mensajes viajan por servidores MQTT públicos (sin conexión directa) ----------
    Se conecta a varios servidores a la vez y manda cada mensaje por todos; el que llegue primero cuenta.
@@ -740,38 +763,85 @@ function pasoCf(){ cfx.clearRect(0,0,cf.width,cf.height);
     pinta();
   }
 
+function ranking(filas,i,puntos){
+  const mayor=Math.max(...filas.map(r=>r[1]));
+  const popular=filas[i][1]===mayor?(filas.filter(r=>r[1]===mayor).length>1?' ¡Empatada en primer lugar!':' ¡La más popular!'):'';
+  return 'Respuesta número '+(i+1)+'. '+filas[i][0]+'.'+popular+' '+puntos+(puntos===1?' punto.':' puntos.');
+}
+function invitar(codigo){
+  const d=document.createElement('dialog');d.className='invitar';
+  document.body.append(d);
+  d.innerHTML='<h2>Sala '+esc(codigo)+'</h2><p>Deja abierta la pantalla principal. Comparte un enlace por jugador y otro para el tablero de cada casa.</p>';
+  for(const tipo of ['sala','ver']){
+    const url=location.origin+location.pathname+'?'+tipo+'='+codigo;
+    const fila=document.createElement('div');
+    fila.innerHTML='<label>'+(tipo==='sala'?'Para jugar en el celular':'Para ver el tablero en otra TV')+'<input readonly></label><div class="fila-btn"><button>Copiar enlace</button><button>Compartir</button></div>';
+    d.append(fila);
+    const input=fila.querySelector('input'),[copiar,enviar]=fila.querySelectorAll('button');
+    input.value=url;input.onclick=()=>input.select();
+    copiar.onclick=async()=>{try{await navigator.clipboard.writeText(url);copiar.textContent='✓ Copiado'}catch{input.select();copiar.textContent='Copia el texto'}};
+    enviar.onclick=async()=>{
+      const text=(tipo==='sala'?'¡Juega en la sala ':'Mira el tablero de la sala ')+codigo+'!';
+      if(!navigator.share){window.open('https://wa.me/?text='+encodeURIComponent(text+' '+url),'_blank','noopener');return}
+      try{await navigator.share({text,url})}catch(e){if(e.name!=='AbortError')copiar.click()}
+    };
+  }
+  const cerrar=document.createElement('button');cerrar.className='btn verde';cerrar.textContent='Cerrar';d.append(cerrar);
+  d.onclose=()=>d.remove();cerrar.onclick=()=>d.close();d.showModal();
+}
 /* ---------- arranque ---------- */
 const params = new URLSearchParams(location.search);
 const salaURL = (params.get('sala')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const condURL = (params.get('conductor')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
-if (condURL) iniciarMovil('conductor', condURL);
+const verURL=(params.get('ver')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+if(verURL)iniciarMovil('visor',verURL);
+else if (condURL) iniciarMovil('conductor', condURL);
 else if (salaURL) iniciarMovil('jugador', salaURL);
-else if (params.has('pantalla') || store.get('cn-host')) iniciarTV();
-else $('#inicio').classList.remove('oculto');
-$('#btn-crear').onclick = () => { $('#inicio').classList.add('oculto'); iniciarTV(); };
+else if(params.has('pantalla'))iniciarTV(params.get('pantalla'));
+else{
+  $('#inicio').classList.remove('oculto');
+  const anterior=store.get('cn-codigo');
+  if(anterior){const b=$('#reanudar');b.classList.remove('oculto');b.textContent='Retomar sala '+anterior;b.onclick=()=>location.search='?pantalla='+anterior}
+}
+$('#btn-crear').onclick=()=>{ $('#inicio').classList.add('oculto');iniciarTV('nueva') };
+$('#btn-ver').onclick=()=>{const c=(prompt('Código de la sala')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c)location.search='?ver='+c};
 $('#btn-unirme').onclick = () => { $('#inicio').classList.add('oculto'); iniciarMovil('jugador',''); };
 
 /* =====================================================================
    PANTALLA (anfitrión: guarda el estado del juego)
    ===================================================================== */
-function iniciarTV(){
-  store.set('cn-host','1');
+function iniciarTV(solicitada){
+  const previa=store.get('cn-codigo'),local=solicitada||previa;
+  const valida=local&&/^[A-Z0-9]{4,6}$/.test(local);
+  const antigua=valida&&local===previa&&!store.get('tv:'+local+':pin')&&store.get('cn-pin');
+  let codigo=valida&&(antigua||store.get('tv:'+local+':pin'))?local:codigoNuevo();
+  const llave=k=>'tv:'+codigo+':'+k;
+  if(antigua)for(const k of ['pin','juego','jug']){const v=store.get('cn-'+k);if(v)store.set(llave(k),v)}
+  let pin=store.get(llave('pin'))||pinNuevo();
+  store.set(llave('pin'),pin);
+  history.replaceState(null,'',location.pathname+'?pantalla='+codigo);
   $('#tv').classList.remove('oculto');
-  let codigo = store.get('cn-codigo') || codigoNuevo();
-  let pin = store.get('cn-pin') || pinNuevo(); store.set('cn-pin', pin);
-  try { const c = JSON.parse(store.get('cn-preguntas')||'null');
+  try { const c = JSON.parse(store.get(llave('preguntas'))||store.get('cn-preguntas')||'null');
     if (c && Array.isArray(c.q) && c.q.length && Array.isArray(c.d) && c.d.length===5) { PREGUNTAS = c.q; DINERO_RAPIDO = c.d; } } catch(e){}
   let peer=null, intentos=0;
   const jugadores = new Map();   // pid -> {nombre, eq, conn, online, orden}
+  const visores=new Set();
+  function enviarVisor(c){
+    if(!c.open){visores.delete(c);return}
+    const s=publico();
+    s.final=G.final;s.msCuenta=Math.max(0,(G.cuenta||0)-Date.now());
+    if(s.dr?.tapar1)s.dr.filas[0]=s.dr.filas[0].map(()=>null);
+    try{c.send(s)}catch{}
+  }
   const conductores = new Set(); // conexiones de conductor
   let ordenSig = 0;
 
   let versionBanco=azar();
   const valido=a=>Array.isArray(a)&&a.length===5&&a.every(t=>Number.isInteger(t)&&t>=1&&t<=180);
-  const claveTiempos='cn-tiempos-v2';
+  const claveTiempos=llave('tiempos');
   let tiempos=[15,15,15,...TIEMPO_DR];
   try{
-    const actuales=JSON.parse(store.get(claveTiempos));
+    const actuales=JSON.parse(store.get(claveTiempos)||store.get('cn-tiempos-v2'));
     if(valido(actuales))tiempos=actuales;
     else{
       const previos=JSON.parse(store.get('cn-tiempos'));
@@ -834,14 +904,14 @@ function iniciarTV(){
     enf: null, quien: null // cara a cara en curso y quién tiene que contestar
   };
   try {
-    const g = JSON.parse(store.get('cn-juego')||'null');
+    const g = JSON.parse(store.get(llave('juego'))||'null');
     if (g) { Object.assign(G, g); G.buzz=null; G.dice=null; G.cuenta=null; if (G.fase==='enf_resp') { G.fase='enf'; G.enf=null; G.quien=null; } if (G.dr) G.dr.timer=null;
       if (G.qi >= PREGUNTAS.length) { G.qi=-1; G.fase='lobby'; } G.usadas = (G.usadas||[]).filter(i=>i<PREGUNTAS.length); }
-    JSON.parse(store.get('cn-jug')||'[]').forEach(j => { jugadores.set(j.pid,{nombre:j.nombre,eq:j.eq,conn:null,online:false,orden:j.orden}); ordenSig=Math.max(ordenSig,j.orden+1); });
+    JSON.parse(store.get(llave('jug'))||'[]').forEach(j => { jugadores.set(j.pid,{nombre:j.nombre,eq:j.eq,conn:null,online:false,orden:j.orden}); ordenSig=Math.max(ordenSig,j.orden+1); });
   } catch(e){}
   function guardar(){
-    store.set('cn-juego', JSON.stringify(G));
-    store.set('cn-jug', JSON.stringify([...jugadores].map(([pid,j])=>({pid,nombre:j.nombre,eq:j.eq,orden:j.orden}))));
+    store.set(llave('juego'), JSON.stringify(G));
+    store.set(llave('jug'), JSON.stringify([...jugadores].map(([pid,j])=>({pid,nombre:j.nombre,eq:j.eq,orden:j.orden}))));
   }
 
   /* ----- conexión ----- */
@@ -870,6 +940,8 @@ function iniciarTV(){
     conn.on('data', raw => {
       let m=raw; if (typeof m==='string'){ try{ m=JSON.parse(m); }catch(e){ return; } }
       if (!m || typeof m!=='object') return;
+      if(visores.has(conn))return;
+      if(m.t==='ver'&&!esCond&&!pid){visores.add(conn);enviarVisor(conn);return}
       if (m.t==='conductor') {
         if (String(m.pin)===pin) { esCond=true; conductores.add(conn); enviarCond(conn); }
         else try{ conn.send({t:'pinmal'}); }catch(e){}
@@ -940,7 +1012,7 @@ function iniciarTV(){
       }
     });
     conn.on('close', () => {
-      conductores.delete(conn);
+      visores.delete(conn);conductores.delete(conn);
       if (pid && jugadores.has(pid) && jugadores.get(pid).conn===conn) { const j=jugadores.get(pid); j.online=false; j.conn=null; actualizarCapitan();pintar(); if(espera()||G.fase==="robo")difundir();else difundirCond(); }
     });
     conn.on('error', ()=>{});
@@ -976,7 +1048,7 @@ function iniciarTV(){
     const ln = [0,1].map(eq => { const p=G.lideres[eq]; return p && jugadores.has(p) && jugadores.get(p).eq===eq ? jugadores.get(p).nombre : null; });
     return {
       t:'estado', duelo, salida:G.fase==='enf'?salida:0, espera:espera(), equipos:G.equipos, fase:G.fase, qi:G.qi, totalQ:PREGUNTAS.length, pregunta:q?q.p:'',
-      n: q ? q.r.length : 0, revel: q ? q.r.map((r,i)=>G.revel[i]?{txt:r[0],pts:r[1]}:null) : [],
+      n: q ? q.r.length : 0, revel: q ? q.r.map((r,i)=>G.revel[i]?{txt:r[0],pts:r[1],top:r[1]===Math.max(...q.r.map(x=>x[1]))}:null) : [],
       taches:G.taches, banco:G.banco, mult:G.mult, buzz:G.buzz?{eq:G.buzz.eq,nombre:G.buzz.nombre}:null,
       reps:rn, control:G.control, turno:G.turno, dice:G.dice, ganoRonda:G.ganoRonda, campeon:G.campeon,
       quien: G.quien ? {nombre: nombreDe(G.quien), eq: jugadores.has(G.quien) ? jugadores.get(G.quien).eq : null} : null,
@@ -1042,7 +1114,7 @@ function iniciarTV(){
     try{ j.conn.send(s); }catch(e){}
   }
   function difundirCond(){ conductores.forEach(c => { if (c.open) enviarCond(c); else conductores.delete(c); }); }
-  function difundir(){ for (const pid of jugadores.keys()) enviarJug(pid); difundirCond(); }
+  function difundir(){ visores.forEach(enviarVisor);for (const pid of jugadores.keys()) enviarJug(pid); difundirCond(); }
 
   /* ----- lógica del juego ----- */
   function sigPregunta(){ for (let i=0;i<PREGUNTAS.length;i++) if (!G.usadas.includes(i)) return i; return -1; }
@@ -1102,11 +1174,11 @@ function iniciarTV(){
   function juzgar(i,agotado=false){
     const q = PREGUNTAS[G.qi]; if (!q) return;
     if (i >= q.r.length || (i >= 0 && G.revel[i])) return;
-    if (G.fase === 'fin') { if (i >= 0) { G.revel[i] = true; sfx.correcto(); } return; }
+    if (G.fase === 'fin') { if (i >= 0) { G.revel[i] = true; sfx.correcto();hablar(ranking(q.r,i,q.r[i][1]*G.mult)); } return; }
     if (!['enf_resp','juego','robo'].includes(G.fase)) return;
     const persona=G.dice?.nombre||nombreDe(G.quien)||'';
     G.cuenta = null; G.dice = null;
-    if (i >= 0) { G.revel[i] = true; G.banco += q.r[i][1] * G.mult; sfx.correcto(); hablar(`${['¡Muy bien','¡Eso es','¡Excelente'][i%3]}${persona?', '+persona:''}! ${q.r[i][0]}, ${q.r[i][1]*G.mult} puntos.`); }
+    if (i >= 0) { G.revel[i] = true; G.banco += q.r[i][1] * G.mult; sfx.correcto(); hablar(`${['¡Muy bien','¡Eso es','¡Excelente'][i%3]}${persona?', '+persona:''}! ${ranking(q.r,i,q.r[i][1]*G.mult)}`); }
     else { sfx.tache(); }
     if (G.fase === 'enf_resp') {
       const e = G.enf || (G.enf = {primero: G.buzz ? G.buzz.eq : 0, contesta: G.buzz ? G.buzz.eq : 0, resp:[null,null]});
@@ -1227,7 +1299,7 @@ function iniciarTV(){
       case 'dr_revelar': {
         if(!G.dr) break; const c=(m.j===2?2:1)-1, k=m.q|0; const x=G.dr.r[c][k];
         if (x && !x.vis) { x.vis=true; x.pts>0 ? sfx.correcto() : sfx.tache(); if (c===0) G.dr.tapar1=false;
-          if (!m.silencio) hablar(`${x.txt}… ${x.pts} puntos`); }
+          if (!m.silencio) hablar(DINERO_RAPIDO[k].r[x.i]?ranking(DINERO_RAPIDO[k].r,x.i,x.pts):`${x.txt}… ${x.pts} puntos`); }
         if (drTotal() >= META_DINERO_RAPIDO && !G.dr.gano) { G.dr.gano=true; setTimeout(()=>{ sfx.fanfarria(); confeti(500); },400);
           hablar(`¡Llegaron a ${META_DINERO_RAPIDO} puntos! ¡Ganaron el Dinero Rápido!`, {cortar:false, demora:500}); }
         break; }
@@ -1310,7 +1382,7 @@ function iniciarTV(){
       let h=''; for (let i=0;i<tot;i++) {
         const r = P.revel[i]; const existe = i<n;
         const nueva=r && previo && previo[0]===G.qi && !previo[1][i];
-        h += `<div class="casilla ${nueva?'nueva':''} ${r?'rev':''} ${existe?'':'vacia'}"><div class="in" style="animation-delay:${nueva?orden++*100:0}ms"><div class="cara frente"><span>${i+1}</span></div><div class="cara atras">${r?`<span>${esc(r.txt)}</span><b>${r.pts}</b>`:''}</div></div></div>`;
+        h += `<div class="casilla ${nueva?'nueva':''} ${r?'rev':''} ${existe?'':'vacia'}"><div class="in" style="animation-delay:${nueva?orden++*100:0}ms"><div class="cara frente"><span>${i+1}</span></div><div class="cara atras">${r?`<span><small class="rango">${r.top?'★ ':''}#${i+1}</small> ${esc(r.txt)}</span><b>${r.pts}</b>`:''}</div></div></div>`;
       }
       tb.dataset.clave=clave; tb.style.gridTemplateRows = `repeat(${filas},1fr)`; tb.innerHTML = h;
       }
@@ -1397,7 +1469,7 @@ function iniciarTV(){
         <div class="col-fam b"><h3 id="lf1"></h3><ul id="ll1"></ul></div>
         <div class="col-fam reglas-tv"><h3>📜 Cómo se juega</h3>${reglasHTML()}</div>
         <div style="grid-column:1/-1;display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
-          <button class="btn gris" id="l-ed">📝 Editar preguntas</button>
+          <button class="btn" id="l-invitar">Invitar a distancia</button><button class="btn gris" id="l-ed">📝 Editar preguntas</button>
           <button class="btn oro" id="l-cond">🎤 Conectar conductor</button>
           <button class="btn verde" id="l-ini">▶ Empezar juego</button>
         </div>
@@ -1406,6 +1478,7 @@ function iniciarTV(){
       try { new QRCode($('#qr-l'), {text:linkJugador(), width:400, height:400, colorDark:'#0b1a2e', colorLight:'#fff8ec', correctLevel:QRCode.CorrectLevel.M}); } catch(e){}
       $('#l-cond').onclick = abrirConductor;
       $('#l-ed').onclick = abrirEditor;
+      $('#l-invitar').onclick=()=>invitar(codigo);
       $('#l-ini').onclick = () => accion({a:'siguiente'});
       estadoCon(textoCon, conMal);
     }
@@ -1450,7 +1523,7 @@ function iniciarTV(){
       <button class="btn verde" id="m-voz">${voz ? '🗣️ Voz: encendida' : '🤐 Voz: apagada'}</button>
       <button class="btn verde" id="m-final">🏆 Pantalla de campeones</button>
       <button class="btn gris" id="m-reini">↺ Reiniciar marcador y preguntas</button>
-      <button class="btn gris" id="m-sala">✦ Crear sala nueva (todos vuelven a escanear)</button>
+      <button class="btn" id="m-invitar">Invitar a distancia</button><button class="btn gris" id="m-sala">✦ Crear sala nueva (todos vuelven a escanear)</button>
       <button class="btn" id="m-cerrar">Cerrar</button>
       <p class="ayuda">Teclado: <kbd>N</kbd> siguiente · <kbd>1</kbd>–<kbd>8</kbd> voltear · <kbd>X</kbd> no está (tache) · <kbd>A</kbd>/<kbd>B</kbd> quién presionó · <kbd>J</kbd> jugar · <kbd>P</kbd> pasar · <kbd>R</kbd> mostrar resto · <kbd>C</kbd> conteo · <kbd>L</kbd> leer pregunta · haz clic en el nombre de una familia para cambiarlo</p></div>`;
     $('#m-cerrar').onclick = () => v.classList.add('oculto');
@@ -1459,16 +1532,15 @@ function iniciarTV(){
     $('#m-final').onclick = () => { v.classList.add('oculto'); accion({a:'final'}); };
     $('#m-lobby').onclick = () => { v.classList.add('oculto'); accion({a:'lobby'}); };
     $('#m-reini').onclick = () => { if (confirm('¿Poner el marcador en cero y empezar de nuevo?')) { v.classList.add('oculto'); accion({a:'reiniciar'}); } };
-    $('#m-sala').onclick = () => { if (!confirm('¿Crear una sala nueva?')) return; v.classList.add('oculto');
-      jugadores.forEach(j=>{ if(j.conn) try{ j.conn.close(); }catch(e){} }); jugadores.clear(); conductores.forEach(c=>{try{c.close();}catch(e){}}); conductores.clear();
-      codigo=codigoNuevo(); pin=pinNuevo(); store.set('cn-pin',pin); G.lideres=[null,null]; $('#velo-lobby').dataset.listo=''; accion({a:'reiniciar'}); conectar(); };
+    $('#m-sala').onclick=()=>{if(confirm('¿Abrir otra sala? La partida actual quedará guardada en esta pantalla.'))location.search='?pantalla=nueva'};
+    $('#m-invitar').onclick=()=>{v.classList.add('oculto');invitar(codigo)};
   }
 
   // el navegador solo deja sonar audio y voz después de un clic en la pantalla
   var activado = false;
   document.addEventListener('pointerdown', () => { if (activado) return; activado = true; ac();
     try{ const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); }catch(e){}
-    const a = $('#activar'); if (a) a.remove(); });
+    const a = $('#activar'); if (a) a.style.visibility='hidden'; });
 
   function abrirEditor(){
     const inicial=versionBanco;
@@ -1484,7 +1556,7 @@ function iniciarTV(){
     const igual=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
     if(G.usadas.some(i=>!igual(q[i],PREGUNTAS[i])))return 'Evita cambiar o mover preguntas ya jugadas. Puedes editar las que faltan o reiniciar la partida desde Ajustes.';
     if(G.dr&&!igual(d,DINERO_RAPIDO))return 'Termina Dinero Rápido antes de editar sus preguntas.';
-    try{localStorage.setItem('cn-preguntas',JSON.stringify({q,d}))}catch{return 'No se pudo guardar en la TV. Revisa el almacenamiento.'}
+    try{localStorage.setItem(llave('preguntas'),JSON.stringify({q,d}))}catch{return 'No se pudo guardar en la TV. Revisa el almacenamiento.'}
     PREGUNTAS=q; DINERO_RAPIDO=d; versionBanco=azar();guardar();pintar();difundir();
     return '';
   }
@@ -1497,7 +1569,7 @@ function iniciarTV(){
   $('#h-full').onclick = () => { try{ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }catch(e){} };
   addEventListener('keydown', ev => {
     if (/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return;
-    if (!$('#velo-editor').classList.contains('oculto')) return;
+    if(document.querySelector('dialog[open]')||!$('#velo-editor').classList.contains('oculto'))return;
     const k = ev.key.toLowerCase();
     if(ev.repeat || ev.metaKey || ev.ctrlKey || ev.altKey)return;
     if(k==='z')return accion({a:'deshacer'});
@@ -1527,7 +1599,8 @@ function iniciarMovil(rol, codigoIni){
   const mw = $('#mw');
   let pid = store.get('cn-pid'); if (!pid) { pid='p'+Math.random().toString(36).slice(2,12); store.set('cn-pid',pid); }
   let nombre = store.get('cn-nombre') || '', eqSel = store.get('cn-eq')==='1' ? 1 : 0;
-  let codigo = codigoIni, pin = store.get('cn-pin-c') || '';
+  let vozLocal=false;
+  let codigo = codigoIni, pin = store.get('cn-pin-c:'+codigo) || '';
   let peer=null, conn=null, S=null, reintento=null, recibido=0;
   let conTxt='Conectando…', conMal=false;
   // conductor: pantalla local
@@ -1598,15 +1671,20 @@ function iniciarMovil(rol, codigoIni){
       ac();
       codigo = ($('#r-cod').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
       if (!codigo) return $('#r-err').textContent='Escribe el código de sala';
-      if (esCond) { pin = ($('#r-pin').value||'').replace(/\D/g,''); if (pin.length!==4) return $('#r-err').textContent='El PIN tiene 4 números'; store.set('cn-pin-c',pin); }
-      else { nombre = limpio($('#r-nom').value,18); if (!nombre) return $('#r-err').textContent='Escribe tu nombre'; store.set('cn-nombre',nombre); store.set('cn-eq',String(eqSel)); }
+      if (esCond) { pin = ($('#r-pin').value||'').replace(/\D/g,''); if (pin.length!==4) return $('#r-err').textContent='El PIN tiene 4 números'; store.set('cn-pin-c:'+codigo,pin); }
+      else { nombre = limpio($('#r-nom').value,18); if (!nombre) return $('#r-err').textContent='Escribe tu nombre'; store.set('cn-nombre',nombre); try{sessionStorage.setItem('jugando',codigo)}catch{} store.set('cn-eq',String(eqSel)); }
       history.replaceState(null,'', location.pathname + (esCond?'?conductor=':'?sala=') + codigo);
       mw.innerHTML = `<h1 class="titulo">100 Navideños Dijeron</h1><div class="msg">Conectando…</div><div class="estado-con" id="ec"></div>`;
       conectar();
     };
   }
-  registro();
-  if (codigo && rol==='jugador' && nombre) $('#r-ok').click();
+  if(rol==='visor'){
+    mw.classList.add('visor');
+    mw.innerHTML='<div class="msg">Abriendo tablero…</div><div id="ec"></div>';
+    conectar();
+    setInterval(()=>{const t=$('#tiempo-remoto');if(t&&S){const ms=S.fase==='dr'?S.dr?.restante:S.msCuenta;t.textContent=ms>0?Math.max(0,Math.ceil((ms-Date.now()+recibido)/1000))+' s':''}},100);
+  }else registro();
+  if (codigo && rol==='jugador' && nombre && sessionStorage.getItem('jugando')===codigo) $('#r-ok').click();
   if (codigo && rol==='conductor' && pin) $('#r-ok').click();
 
   function con(t,mal){ conTxt=t; conMal=!!mal; const e=$('#ec'); if(e){ e.textContent=t; e.classList.toggle('error',conMal); } }
@@ -1627,7 +1705,7 @@ function iniciarMovil(rol, codigoIni){
   function abrir(){
     if (conn) { try{ conn.close(); }catch(e){} }
     conn = peer.connect(PREFIJO+codigo, {reliable:true});
-    conn.on('open', () => { con('🎄 Conectado'); if (rol==='conductor') conn.send({t:'conductor', pin}); else conn.send({t:'unir', pid, nombre, eq:eqSel}); });
+    conn.on('open', () => { con('🎄 Conectado'); if(rol==='visor')conn.send({t:'ver'});else if (rol==='conductor') conn.send({t:'conductor', pin}); else conn.send({t:'unir', pid, nombre, eq:eqSel}); });
     conn.on('data', raw => { let m=raw; if (typeof m==='string'){ try{m=JSON.parse(m);}catch(e){return;} } recibir(m); });
     conn.on('close', () => { con('Se perdió la conexión, reintentando…', true); programar(); });
     conn.on('error', () => programar());
@@ -1645,7 +1723,7 @@ function iniciarMovil(rol, codigoIni){
 
   function recibir(m){
     if (!m||typeof m!=='object') return;
-    if (m.t==='pinmal') { clearTimeout(reintento); try{conn.close();}catch(e){} conn=null; pin=''; store.set('cn-pin-c',''); registro(); $('#r-err').textContent='PIN incorrecto'; return; }
+    if (m.t==='pinmal') { clearTimeout(reintento); try{conn.close();}catch(e){} conn=null; pin=''; store.set('cn-pin-c:'+codigo,''); registro(); $('#r-err').textContent='PIN incorrecto'; return; }
     if(rol==='conductor'){
       if(m.t==='ajustado'){ajustes.close();con('✓ Ajustes guardados');return}
       if(m.t==='banco' && ajustes.open){ajustes.close();editorCompartido(m.q,m.d,(q,d)=>pedir({t:'guardarBanco',id:m.id,q,d}));return}
@@ -1665,6 +1743,7 @@ function iniciarMovil(rol, codigoIni){
       avisarJugador(antes);
     }
 
+    if(rol==='visor'){verTablero(antes);return}
     rol==='conductor' ? pintarCond() : pintarJug();
     if(rol==='conductor' && S.dice && S.dice.texto!==antes?.dice?.texto && !document.querySelector('dialog[open]'))mw.querySelector('.c-dice')?.scrollIntoView({block:'nearest'});
   }
@@ -1678,6 +1757,39 @@ function iniciarMovil(rol, codigoIni){
       b.textContent=dato.nombre+' · '+dato.texto;
       b.onclick=()=>{cancelarMicro();const campo=$('#j-txt');if(campo){campo.value=dato.texto;campo.scrollIntoView({block:'nearest'});if($('#dictar'))$('#dictar').textContent='🎙 Responder con voz';$('#ayuda-voz').textContent='Revisa y envía tu respuesta.'}};
       caja.append(b);
+    }
+  }
+  function filasPublicas(s){
+    return '<div class="publicas">'+s.revel.map((r,i)=>'<div class="'+(r?'vista':'')+'"><small>'+(r?.top?'★ ':'')+'#'+(i+1)+'</small>'+(r?'<span>'+esc(r.txt)+'</span><b>'+r.pts+'</b>':'')+'</div>').join('')+'</div>';
+  }
+  function verTablero(antes){
+    const s=S,d=s.dr,fam=e=>esc(s.equipos[e].nombre);
+    const juega=s.quien?.nombre||s.equipos[s.fase==='robo'?1-s.turno:s.fase==='enf_resp'?s.enfContesta:s.turno]?.nombre||'';
+    let titulo=esc(s.pregunta),pie='',contenido=filasPublicas(s);
+    if(s.final){titulo='¡Felices fiestas!';contenido='';pie='🏆 '+fam(s.equipos[0].pts>=s.equipos[1].pts?0:1)}
+    else if(s.fase==='lobby'){
+      titulo='100 Navideños Dijeron';
+      contenido='<div class="publicas">'+s.fams.map(l=>'<div>'+(l.filter(j=>j.on).map(j=>esc(j.n)).join(' · ')||'Esperando jugadores')+'</div>').join('')+'</div>';
+      pie='Entra desde tu celular con el código '+esc(codigo);
+    }else if(s.fase==='dr'&&d){
+      titulo='Dinero Rápido · '+d.total+' / '+d.meta;
+      contenido='<div class="publicas">'+d.filas.map((l,i)=>'<section><b>'+esc(d.nombres[i])+'</b>'+l.map(r=>'<div>'+(r?.txt?esc(r.txt)+' · '+r.pts:'—')+'</div>').join('')+'</section>').join('')+'</div>';
+      pie='Turno de '+esc(d.nombres[d.j-1]);
+    }else if(s.fase==='enf')pie=s.reps.map((n,i)=>esc(n||s.equipos[i].nombre)).join(' vs ')+' · '+(s.salida===4?'Prepárense':s.salida||'¡YA!');
+    else if(s.fase==='decide')pie=fam(s.control)+' · ¿Juegan o pasan?';
+    else if(s.fase==='fin')pie='🏆 '+fam(s.ganoRonda)+' gana '+s.banco+' puntos'+(s.espera?' · ¿Listos? '+s.espera.listos+'/'+s.espera.total:'');
+    else pie=(s.fase==='robo'?'¡Robo! ':'Contesta ')+esc(juega)+' '+('✕'.repeat(s.taches||0));
+    mw.innerHTML='<div class="cab"><b>Sala '+esc(codigo)+'</b><span id="ec"></span><button class="configurar" id="audio-local">'+(vozLocal?'Silenciar':'Activar voz')+'</button></div>'+
+    '<div class="marcador">'+s.equipos.map((e,i)=>'<div class="'+(i?'b':'a')+'">'+fam(i)+'<b>'+e.pts+'</b></div>').join('')+'</div>'+
+    '<h2>'+titulo+'</h2>'+(s.dice&&['juego','robo','enf_resp'].includes(s.fase)?'<div class="riesgo">'+esc(s.dice.nombre)+' · '+esc(s.dice.texto)+'</div>':'')+
+    contenido+'<div class="preparados">'+pie+' <b id="tiempo-remoto"></b></div>'+
+    (!s.final&&s.fase!=='lobby'&&s.fase!=='dr'?'<b>'+s.banco+' puntos · '+nombreMult(s.mult)+'</b>':'');
+    con(conTxt,conMal);
+    $('#audio-local').onclick=()=>{vozLocal=!vozLocal;window.speechSynthesis?.cancel();if(vozLocal)hablar('¡Bienvenidos a la sala!',{prueba:''});verTablero(s)};
+    if(vozLocal&&antes){
+      if(s.fase==='enf'&&antes.duelo!==s.duelo)hablar(s.pregunta,{prueba:''});
+      const i=s.revel.findIndex((r,k)=>r&&!antes.revel[k]);
+      if(i>=0&&antes.qi===s.qi){const r=s.revel[i];hablar('Respuesta número '+(i+1)+'. '+r.txt+'. '+(r.top?'¡La más popular! ':'')+r.pts*s.mult+' puntos.',{prueba:''})}
     }
   }
   function pintarJug(){
@@ -1761,6 +1873,7 @@ function iniciarMovil(rol, codigoIni){
       ${s.msCuenta>0?`<div id="reloj-jugador" role="timer"><span>${s.puedeTexto?'¡Tu turno!':'Tiempo para responder'}</span><b></b></div>`:''}
       ${s.fase==='juego'&&s.taches===2?`<div class="riesgo">¡Dos taches! Si fallan, ${fam(1-s.turno)} puede robar ${s.banco} puntos.</div>`:''}
       ${cuerpo}
+      ${s.n&&s.fase!=='lobby'&&s.fase!=='dr'?`<details class="tarjeta" ${$('#ver-publicas')?.open?'open':''} id="ver-publicas"><summary>Tablero · ${s.banco} puntos</summary>${filasPublicas(s)}</details>`:''}
       ${s.ideas&&!s.dice?'<div id="ideas" aria-live="polite"></div>':''}
       <div class="estado-con"  id="ec"></div>`;
     con(conTxt, conMal);
@@ -1847,6 +1960,7 @@ function iniciarMovil(rol, codigoIni){
     if(!o)return alert('Actualiza la pantalla de la TV para usar los ajustes.');
     ajustes.innerHTML=`<form id="preferencias">
       <div class="cab"><h2>Ajustes del juego</h2><button type="button" id="salir">Cerrar</button></div>
+      <button type="button" id="invitar-mando">Invitar a distancia</button>
       <button type="button" id="preguntas">Editar preguntas y respuestas</button>
       <h3>Tiempo en segundos</h3>
       ${['Cara a cara','Turno normal','Robo','Dinero Rápido · 1','Dinero Rápido · 2'].map((n,i)=>`<label>${n}<input type="number" inputmode="numeric" required min="1" max="180" value="${o.tiempos[i]}"></label>`).join('')}
@@ -1863,6 +1977,7 @@ function iniciarMovil(rol, codigoIni){
       <button type="button" data-op="reiniciar">Reiniciar partida</button>
     </form>`;
     ajustes.showModal();ajustes.scrollTop=0;
+    $('#invitar-mando').onclick=()=>{ajustes.close();invitar(codigo)};
     $('#salir').onclick=()=>ajustes.close();
     $('#oir').onclick=()=>pedir({t:'probar',nombre:$('#voces').value});
     $('#preguntas').onclick=()=>pedir({t:'banco'});
