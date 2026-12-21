@@ -564,6 +564,16 @@ const NOMBRES_FAMILIAS = ["Familia Nochebuena", "Familia Rodolfo"];
   #l-temas{max-width:100%;overflow-wrap:anywhere}
   .lobby .btn{font-size:clamp(14px,1.9vh,19px);padding:12px 14px}
   [hidden]{display:none!important}
+  .volver-inicio,.herr .volver-inicio{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;min-height:42px;padding:7px 14px;border:1px solid #bad6ff55;border-radius:12px;background:#102c48;color:#fff5d9;font-size:16px;font-weight:800;cursor:pointer}
+  .volver-inicio span{color:#ffdb78;font-size:22px;line-height:1}
+  .volver-inicio:hover,.volver-inicio:focus-visible{border-color:#ffd67a;background:#214868}
+  .nav-inicio{max-width:460px;margin:auto;padding:calc(8px + env(safe-area-inset-top)) 14px 0}
+  #movil:has(.visor) .nav-inicio{max-width:1350px}
+  .lobby-tit{position:relative}
+  .lobby-tit .volver-inicio{position:absolute;left:0;top:0}
+  .lobby-tit h1{padding-inline:112px}
+  .acciones-final{display:flex;gap:14px}
+  @media(max-width:760px){.lobby-tit .volver-inicio{position:static;display:flex;margin-bottom:10px}.lobby-tit h1{padding:0}.herr{flex-wrap:wrap}.herr button{padding:7px 10px}.herr .volver-inicio{padding:7px 10px}}
 </style>
 </head>
 <body>
@@ -593,7 +603,7 @@ const NOMBRES_FAMILIAS = ["Familia Nochebuena", "Familia Rodolfo"];
   <div class="dr oculto" id="dr-tv"></div>
   <div class="tv-bottom">
     <div class="ticker" id="ticker"></div>
-    <div class="herr">
+    <div class="herr"><button type="button" class="volver-inicio" aria-label="Volver al inicio"><span aria-hidden="true">←</span> Inicio</button>
       <button id="h-cond" title="Conectar conductor">🎤</button>
       <button id="h-son" title="Sonido">🔊</button>
       <button id="h-full" title="Pantalla completa">⛶</button>
@@ -611,7 +621,7 @@ const NOMBRES_FAMILIAS = ["Familia Nochebuena", "Familia Rodolfo"];
 <canvas id="confeti"></canvas>
 
 <!-- ============ CELULAR (jugador / conductor) ============ -->
-<section id="movil" class="capa oculto"><div class="movil-wrap" id="mw"></div></section>
+<section id="movil" class="capa oculto"><nav class="nav-inicio"><button type="button" class="volver-inicio" aria-label="Volver al inicio"><span aria-hidden="true">←</span> Inicio</button></nav><div class="movil-wrap" id="mw"></div></section>
 
 <script>
 (() => {
@@ -913,6 +923,13 @@ $('#btn-unirme').onclick = () => { $('#inicio').classList.add('oculto'); iniciar
 /* =====================================================================
    PANTALLA (anfitrión: guarda el estado del juego)
    ===================================================================== */
+function conectarInicio(salir){
+  document.addEventListener('click',evento=>{
+    if(!evento.target.closest('.volver-inicio')||salir()===false)return;
+    window.speechSynthesis?.cancel();
+    location.replace(location.pathname);
+  });
+}
 function iniciarTV(solicitada){
   const previa=store.get('cn-codigo'),local=solicitada||previa;
   const valida=local&&/^[A-Z0-9]{4,6}$/.test(local);
@@ -1587,7 +1604,7 @@ function iniciarTV(solicitada){
       </div>
       ${drTxt ? `<div class="dr-res">${drTxt}</div>` : ''}
       <div class="t1" style="font-size:2.4vh;opacity:.8">Gracias por jugar 100 Navideños Dijeron 🎄</div>
-      <button class="btn gris" id="f-cerrar">Cerrar</button></div>`;
+      <div class="acciones-final"><button type="button" class="volver-inicio" aria-label="Volver al inicio"><span aria-hidden="true">←</span> Inicio</button><button class="btn gris" id="f-cerrar">Cerrar</button></div></div>`;
     $('#f-cerrar').onclick = () => accion({a:'final'});
   }
 
@@ -1613,7 +1630,7 @@ function iniciarTV(solicitada){
     if (!v.dataset.listo || v.dataset.cod !== codigo) {
       v.dataset.listo='1'; v.dataset.cod=codigo;
       v.innerHTML = `<div class="lobby">
-        <div class="lobby-tit"><h1 class="titulo">100 Navideños Dijeron</h1><p>Escanea el código, escribe tu nombre y elige tu familia. Cada familia escoge a su líder 👑, que le pone nombre.</p>
+        <div class="lobby-tit"><button type="button" class="volver-inicio" aria-label="Volver al inicio"><span aria-hidden="true">←</span> Inicio</button><h1 class="titulo">100 Navideños Dijeron</h1><p>Escanea el código, escribe tu nombre y elige tu familia. Cada familia escoge a su líder 👑, que le pone nombre.</p>
           ${activado ? '' : '<p id="activar" style="color:var(--oro);font-weight:900">🔊 Haz clic una vez en esta pantalla para activar el sonido y la voz</p>'}</div>
         <div class="qrbox"><div>Escanea para jugar</div><div class="qr" id="qr-l"></div><div>Código de sala</div><div class="cod">${esc(codigo)}</div>
           <div class="url">${location.protocol==='file:' ? 'Sube este archivo a internet (ej. Vercel) para que funcione el QR' : esc(linkJugador().replace(/^https?:\/\//,''))}</div>
@@ -1680,7 +1697,7 @@ function iniciarTV(solicitada){
       <button class="btn verde" id="m-final" ${G.campeon===null?'hidden':''}>🏆 Pantalla de campeones</button>
       <button class="btn gris" id="m-reini">↺ Reiniciar marcador y preguntas</button>
       <button class="btn" id="m-invitar">Invitar a distancia</button><button class="btn gris" id="m-sala">✦ Crear sala nueva (todos vuelven a escanear)</button>
-      <button class="btn" id="m-cerrar">Cerrar</button>
+      <button type="button" class="volver-inicio" aria-label="Volver al inicio"><span aria-hidden="true">←</span> Inicio</button><button class="btn" id="m-cerrar">Cerrar</button>
       <p class="ayuda">Teclado: <kbd>N</kbd> siguiente · <kbd>1</kbd>–<kbd>8</kbd> voltear · <kbd>X</kbd> no está (tache) · <kbd>A</kbd>/<kbd>B</kbd> quién presionó · <kbd>J</kbd> jugar · <kbd>P</kbd> pasar · <kbd>R</kbd> mostrar resto · <kbd>C</kbd> conteo · <kbd>L</kbd> leer pregunta · haz clic en el nombre de una familia para cambiarlo</p></div>`;
     $('#m-cerrar').onclick = () => v.classList.add('oculto');
     $('#m-temas').onclick=()=>{v.classList.add('oculto');elegirTemas(datosTemas(),accion)};
@@ -1743,6 +1760,15 @@ function iniciarTV(solicitada){
   });
   setInterval(() => { let c=false; jugadores.forEach(j=>{ if (j.online && (!j.conn||!j.conn.open)) { j.online=false; c=true; } }); if (c) { actualizarCapitan();pintar(); if(espera()||G.fase==="robo")difundir();else difundirCond(); } }, 3000);
 
+  conectarInicio(()=>{
+    if(!confirm('¿Volver al inicio? La sala se desconectará para todos. Puedes retomarla en esta pantalla con el marcador guardado.'))return false;
+    guardar();
+    store.set('cn-codigo',codigo);
+    if(store.get(llave('juego'))!==JSON.stringify(G)||store.get('cn-codigo')!==codigo){
+      if(!confirm('No se pudo guardar la partida en este dispositivo. ¿Salir de todos modos?'))return false;
+    }
+    peer?.destroy();
+  });
   if(G.fase==='enf')prepararDuelo();
   pintar(); conectar();
 }
@@ -1835,6 +1861,12 @@ function iniciarMovil(rol, codigoIni){
       conectar();
     };
   }
+  conectarInicio(()=>{
+    cancelarMicro();
+    if(rol==='jugador'){vibrar(0);try{sessionStorage.removeItem('jugando')}catch{}}
+    peer?.destroy();
+    clearTimeout(reintento);
+  });
   if(rol==='visor'){
     mw.classList.add('visor');
     mw.innerHTML='<div class="msg">Abriendo tablero…</div><div id="ec"></div>';
