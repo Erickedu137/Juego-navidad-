@@ -445,6 +445,19 @@ const NOMBRES_FAMILIAS = ["Familia Nochebuena", "Familia Rodolfo"];
   #panel-ajustes .aplicar{background:#ffdb7e;color:#10243b;position:sticky;bottom:0}
   #panel-ajustes [data-op=reiniciar]{color:#ffbac1;background:#542439}
   @media(max-width:760px){#respuesta-tv strong,#respuesta-tv strong.larga{font-size:27px}#respuesta-tv small{font-size:16px}.ed-lista button{flex-shrink:0}.ed-tabs button{padding:10px 8px}.ed-form{min-width:0}.ed-lista{max-height:160px}.mando .barra{font-size:14px}}
+  #tv.alerta-robo #ticker,.riesgo{background:#ffd36a;color:#341526;font-weight:900;line-height:1.2}
+  #tv.alerta-robo #ticker{justify-content:center;text-align:center;padding-right:12vh}
+  .riesgo{padding:10px;border-radius:14px}
+  #reloj-jugador{position:sticky;top:5px;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:6px;background:#0d4743;border:1px solid #60e4bc;border-radius:15px;overflow:hidden;padding:6px 15px 10px;font-size:17px;font-weight:900;box-shadow:0 4px 14px #0006}
+  #reloj-jugador b{font-size:32px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  #reloj-jugador:after{content:'';position:absolute;bottom:0;left:0;height:6px;width:var(--resto);background:#70f4cc;transition:width .1s linear}
+  #reloj-jugador.prisa{background:#9f1333;border-color:#ffa792}
+  #reloj-jugador.prisa:after{background:#ffce77}
+  #mw:has(.contestar){gap:8px;padding-top:8px}
+  #mw:has(.contestar) .marcador{display:none}
+  #mw:has(.contestar) .tarjeta{padding:12px;gap:9px}
+  .contestar .sub{font-size:14px}
+  @media(max-width:760px){#tv.alerta-robo #ticker{padding-right:12px}}
 </style>
 </head>
 <body>
@@ -746,7 +759,20 @@ function iniciarTV(){
   let tiempos=[5,5,5,...TIEMPO_DR];
   try{const a=JSON.parse(store.get('cn-tiempos'));if(valido(a))tiempos=a}catch{}
   const duracion=()=>tiempos[G.fase==='enf_resp'?0:G.fase==='robo'?2:1];
-  function contar(){G.totalMs=duracion()*1000;G.cuenta=Date.now()+G.totalMs}
+  let idTurno=azar();
+  const enRespuesta=()=>['enf_resp','juego','robo'].includes(G.fase)&&!G.final;
+  function contar(nuevo=true){
+    if(!enRespuesta()||G.dice)return;
+    if(nuevo)idTurno=azar();
+    G.totalMs=duracion()*1000;
+    G.cuenta=Date.now()+G.totalMs;
+  }
+  function vencer(){
+    if(!G.cuenta||Date.now()<G.cuenta)return false;
+    G.cuenta=null;
+    if(enRespuesta()&&!G.dice)accion({a:'tache',automatico:true});
+    return true;
+  }
   const historial=[];
   let revision=0;
   const G = {
@@ -838,7 +864,8 @@ function iniciarTV(){
         }
       } else if (m.t==='texto') {
         const texto = limpio(m.texto,60); if (!texto) return;
-        if (puedeTexto(pid)) { G.cuenta=null; G.dice = {eq:j.eq, nombre:j.nombre, texto}; sfx.tic(); pintar(); difundir(); }
+        if(m.turnoId!==idTurno || G.dice || vencer()){enviarJug(pid);return}
+        if (puedeTexto(pid)&&enRespuesta()) { G.cuenta=null; revision++; G.dice = {eq:j.eq, nombre:j.nombre, texto}; sfx.tic(); pintar(); difundir(); }
       } else if (m.t==='decidir') {
         if (G.fase==='decide' && j.eq===G.control && mandaLider(pid)) accion({a:'decidir', jugar: !!m.jugar});
       } else if (m.t==='familia') {
@@ -930,7 +957,11 @@ function iniciarTV(){
     s.meToca = !!G.quien && G.quien===pid;
     s.puedeBuzz = G.fase==='enf' && !G.buzz && G.reps.includes(pid);
     s.gane = !!(G.buzz && G.buzz.pid===pid);
-    s.puedeTexto = puedeTexto(pid);
+    s.puedeTexto = puedeTexto(pid)&&enRespuesta();
+    s.turnoId=idTurno;
+    s.msCuenta=Math.max(0,(G.cuenta||0)-Date.now());
+    s.totalMs=G.totalMs;
+    s.revision=revision;
     try{ j.conn.send(s); }catch(e){}
   }
   function difundirCond(){ conductores.forEach(c => { if (c.open) enviarCond(c); else conductores.delete(c); }); }
@@ -1007,10 +1038,12 @@ function iniciarTV(){
       if (i >= 0) { if (G.revel.every(Boolean)) premiar(G.turno); else G.quien = siguienteQuien(G.turno, G.quien); }
       else {
         G.taches = Math.min(3, G.taches+1); mostrarTaches(G.taches);
+        if(G.taches===2)hablar(`¡Dos taches! ${G.equipos[1-G.turno].nombre}, prepárense para robar ${G.banco} puntos.`);
         if (G.taches >= 3) { G.fase = 'robo'; G.quien = liderOAlguien(1-G.turno);
-          hablar(`¡Atención! ¡Llegó el momento del robo! ${G.equipos[1-G.turno].nombre} puede robar los puntos`, {cortar:false, demora:900}); }
+          hablar(`¡Ahora sí! ${G.equipos[1-G.turno].nombre}, ¡a robar ${G.banco} puntos!`); }
         else G.quien = siguienteQuien(G.turno, G.quien);
       }
+      if(G.fase==='juego'||G.fase==='robo')contar();
     } else if (G.fase === 'robo') {
       if (i >= 0) { premiar(1-G.turno); hablar('¡Robaron los puntos!', {cortar:false, demora:200}); }
       else { mostrarTaches(1); premiar(G.turno); }
@@ -1029,7 +1062,8 @@ function iniciarTV(){
   }));
   function accion(m){
     if(m.revision!=null && m.revision!==revision){ difundirCond(); return; }
-    const nombre=corregibles.get(m.a);
+    if(!m.automatico && ['tache','revelar','cuenta','detener'].includes(m.a) && vencer())return;
+    const nombre=m.automatico?'tiempo agotado':corregibles.get(m.a);
     const antes=nombre && G.fase!=='dr' ? JSON.stringify(G) : null;
     if(m.a==='deshacer'){
       const paso=historial.pop();
@@ -1038,7 +1072,7 @@ function iniciarTV(){
       revision++;
       versionVoz++;
       window.speechSynthesis?.cancel();
-      mostrarTaches(0);
+      mostrarTaches(0); idTurno=azar();
     }
     const q = PREGUNTAS[G.qi];
     switch (m.a) {
@@ -1055,7 +1089,7 @@ function iniciarTV(){
         break; }
       case 'leer': { if (G.fase==='dr') hablar('¡Dinero Rápido!'); else leerPregunta(); break; }
       case 'detener': G.cuenta=null;break;
-      case 'cuenta': { contar(); sfx.tic(); break; }
+      case 'cuenta': { contar(false); sfx.tic(); break; }
       case 'final': { G.final = !G.final; if (G.final) { sfx.jingle(); confeti(500); const gan = G.equipos[0].pts>=G.equipos[1].pts ? 0 : 1; hablar(`¡Felices fiestas! Los campeones son ${G.equipos[gan].nombre}`, {demora:2500}); } break; }
       case 'buzzManual': {
         if (G.fase!=='enf' && G.fase!=='enf_resp') break;
@@ -1071,7 +1105,7 @@ function iniciarTV(){
         // empieza a contestar el siguiente después de quien pasó al cara a cara
         G.quien = siguienteQuien(G.turno, G.reps[G.turno]);
         hablar(`${G.equipos[G.turno].nombre} ${m.jugar?'juega':'recibe la pregunta'}. Contesta ${nombreDe(G.quien) || 'la familia'}`, {cortar:false});
-        if (G.revel.every(Boolean)) premiar(G.turno);
+        if (G.revel.every(Boolean)) premiar(G.turno);else contar();
         break; }
       case 'darBanco': { if (['juego','robo'].includes(G.fase)) premiar(m.eq===1?1:0); break; }
       case 'mostrarResto': { if (G.fase==='fin' && q) { G.revel = q.r.map(()=>true); sfx.correcto(); } break; }
@@ -1108,6 +1142,7 @@ function iniciarTV(){
       case 'dr_repetida': { sfx.tache(); mostrarTaches(1); break; }
       case 'dr_salir': { G.dr=null; G.fase = G.qi>=0 ? 'fin' : 'lobby'; break; }
     }
+    if(!enRespuesta())G.cuenta=null;
     if(antes && antes!==JSON.stringify(G)){
       historial.push({nombre,estado:antes});
       if(historial.length>24)historial.shift();
@@ -1138,7 +1173,7 @@ function iniciarTV(){
     el.classList.remove('oculto'); el.querySelector('span').textContent = s;
     el.style.setProperty('--p', Math.max(0, r/G.totalMs)); el.classList.toggle('poco', s<=2);
     if (s !== ultCuenta) { ultCuenta = s; if (s>0) sfx.tic(); }
-    if (r <= 0) { G.cuenta = null; sfx.fin(); setTimeout(()=>el.classList.add('oculto'), 600); difundirCond(); }
+    if (r <= 0) {el.classList.add('oculto');ultCuenta=null;vencer()}
   }, 100);
 
   /* ----- dibujo de la TV ----- */
@@ -1202,6 +1237,9 @@ function iniciarTV(){
     cartel.classList.toggle('oculto',!hay);
     $('#tv').classList.toggle('con-texto',!!hay);
     cartel.innerHTML=hay?`<small>${esc(G.dice.nombre)} · ${eqN(G.dice.eq)}</small><strong class="${G.dice.texto.length>32?'larga':''}">${esc(G.dice.texto)}</strong>`:'';
+    const alerta=G.fase==='juego'&&G.taches===2;
+    $('#tv').classList.toggle('alerta-robo',alerta);
+    if(alerta)t=`¡DOS TACHES! · Contesta ${esc(nombreDe(G.quien)||G.equipos[G.turno].nombre)} · Si falla, ${eqN(1-G.turno)} puede robar ${G.banco} puntos`;
     $('#ticker').innerHTML = t;
 
     pintarLobby();
@@ -1392,6 +1430,25 @@ function iniciarMovil(rol, codigoIni){
   let conTxt='Conectando…', conMal=false;
   // conductor: pantalla local
   let drVista = {j:1};
+  let ultimaConexion=null, micro=null, turnoPintado=null;
+  const Reconocimiento=window.SpeechRecognition||window.webkitSpeechRecognition;
+  function cancelarMicro(){
+    const anterior=micro;micro=null;
+    try{anterior?.abort()}catch{}
+  }
+  function relojJugador(){
+    const el=$('#reloj-jugador');if(!el||!S)return;
+    const ms=Math.max(0,S.msCuenta-(Date.now()-recibido));
+    const seg=Math.ceil(ms/1000);
+    el.querySelector('b').textContent=seg+' s';
+    el.style.setProperty('--resto',(100*ms/S.totalMs)+'%');
+    el.classList.toggle('prisa',seg<=3);
+    if(!ms)cancelarMicro();
+  }
+  if(rol==='jugador'){
+    setInterval(relojJugador,100);
+    window.addEventListener('pagehide',cancelarMicro);
+  }
   mw.classList.toggle('mando',rol==='conductor');
 
   function registro(){
@@ -1469,7 +1526,10 @@ function iniciarMovil(rol, codigoIni){
       if(m.t==='resultado'){if(m.error)alert(m.error);else{$('#velo-editor').classList.add('oculto');con('✓ Preguntas guardadas')}return}
     }
     if (m.t!=='estado') return;
-    const antes = S; S = m; recibido = Date.now();
+    const antes = S;
+    if(rol==='jugador' && antes && m.revision<antes.revision && conn===ultimaConexion)return;
+    ultimaConexion=conn;
+    S = m; recibido = Date.now();
     if (rol==='jugador') {
       if (S.yo) { eqSel = S.yo.eq; store.set('cn-eq', String(eqSel)); }
       if (antes && S.fase==='juego' && S.taches>ultTaches && navigator.vibrate) navigator.vibrate([200,80,200]);
@@ -1486,7 +1546,12 @@ function iniciarMovil(rol, codigoIni){
     const yo=s.yo||{eq:eqSel,nombre}; const fam = e => esc(s.equipos[e].nombre);
     const enfRival = s.reps ? s.reps[1-yo.eq] : null;
     let cuerpo = '';
-    const txtBox = (ph) => `<div class="tarjeta"><input id="j-txt" placeholder="${ph}" maxlength="60"><button class="btn verde" id="j-env">Enviar a la pantalla</button><div class="sub">También puedes decirla en voz alta 😉</div></div>`;
+    const txtBox=()=>s.dice?`<div class="tarjeta"><b>✓ Respuesta recibida</b><div class="msg">${esc(s.dice.texto)}</div>Espera al conductor.</div>`:
+      `<div class="tarjeta contestar">
+      ${Reconocimiento?'<button class="btn oro" id="dictar">🎙 Responder con voz</button>':''}
+      <div id="ayuda-voz" class="sub" role="status">${Reconocimiento?'Al terminar de hablar se enviará el texto.':'Escribe o dicta con el micrófono del teclado.'}</div>
+      <input id="j-txt" placeholder="Escribe tu respuesta" maxlength="60" enterkeyhint="send" autocomplete="off">
+      <button class="btn verde" id="j-env">Enviar respuesta</button></div>`;
     switch (s.fase) {
       case 'lobby': {
         const lider = s.lideres ? s.lideres[yo.eq] : null, liderOn = s.liderOn ? s.liderOn[yo.eq] : false;
@@ -1512,7 +1577,7 @@ function iniciarMovil(rol, codigoIni){
         break;
       case 'enf_resp': {
         const quien = s.quien ? esc(s.quien.nombre) : fam(s.enfContesta);
-        if (s.meToca) cuerpo = (s.gane ? `<button id="buzzer" class="gane">🏆</button>` : '') + `<div class="msg">🎤 ¡Te toca contestar!</div><div class="sub">${s.gane ? 'Presionaste primero. ' : 'Si tu respuesta es más alta que la de tu rival, tu familia gana el control. '}Dila en voz alta.</div>` + txtBox('Escribe tu respuesta (opcional)');
+        if (s.meToca) cuerpo = `<div class="msg">🎤 ¡Te toca contestar!</div><div class="sub">${s.gane ? 'Presionaste primero. ' : 'Si tu respuesta es más alta que la de tu rival, tu familia gana el control. '}Usa el micrófono o escribe.</div>` + txtBox('Escribe tu respuesta (opcional)');
         else if (s.puedeTexto) cuerpo = `<div class="msg">🎤 Le toca a tu familia</div>` + txtBox('Respuesta (opcional)');
         else cuerpo = `<div class="msg">🎤 Contesta ${quien}</div><div class="sub">${fam(s.enfContesta)} · mira la pantalla 👀</div>`;
         break; }
@@ -1525,12 +1590,12 @@ function iniciarMovil(rol, codigoIni){
       case 'juego': {
         const quien = s.quien ? esc(s.quien.nombre) : fam(s.turno);
         const tach = `<div class="tache-movil">${'✕'.repeat(s.taches)||'&nbsp;'}</div>`;
-        if (s.meToca) cuerpo = `<div class="msg">🎤 ¡Te toca contestar!</div>${tach}<div class="sub">Di tu respuesta en voz alta. Les quedan ${3-s.taches} oportunidad${3-s.taches===1?'':'es'}.</div>` + txtBox('Escribe tu respuesta (opcional)');
+        if (s.meToca) cuerpo = `<div class="msg">🎤 ¡Te toca contestar!</div>${tach}<div class="sub">Les quedan ${3-s.taches} oportunidad${3-s.taches===1?'':'es'}.</div>` + txtBox('Escribe tu respuesta (opcional)');
         else if (yo.eq===s.turno) cuerpo = `<div class="msg">Su familia está jugando</div>${tach}<div class="sub">Ahora contesta <b>${quien}</b>. ¡No le soplen! 🤫</div>` + (s.puedeTexto ? txtBox('Respuesta de tu familia') : '');
         else cuerpo = `<div class="msg">Juega ${fam(s.turno)}</div>${tach}<div class="sub">Contesta ${quien}. Si hacen 3 taches, ustedes pueden robar: vayan pensando una respuesta 🤫</div>`;
         break; }
       case 'robo':
-        if (s.meToca || (yo.eq===1-s.turno && s.puedeTexto)) cuerpo = `<div class="msg">🦹 ¡Pueden robar ${s.banco} puntos!</div><div class="sub">${s.soyLider?'👑 Tú das la respuesta. ':''}Pónganse de acuerdo: solo tienen UNA oportunidad. Dila en voz alta.</div>` + txtBox('Respuesta para robar (opcional)');
+        if (s.meToca || (yo.eq===1-s.turno && s.puedeTexto)) cuerpo = `<div class="msg">🦹 ¡Pueden robar ${s.banco} puntos!</div><div class="sub">${s.soyLider?'👑 Tú das la respuesta. ':''}Pónganse de acuerdo: solo tienen UNA oportunidad. Usa el micrófono o escribe.</div>` + txtBox('Respuesta para robar (opcional)');
         else if (yo.eq===1-s.turno) cuerpo = `<div class="msg">🦹 ¡Pueden robar ${s.banco} puntos!</div><div class="sub">Díganle su idea a <b>${s.quien?esc(s.quien.nombre):'su líder'}</b>: da la única respuesta.</div>`;
         else cuerpo = `<div class="msg">😬 ${fam(1-s.turno)} intenta robar</div><div class="sub">Crucen los dedos…</div>`;
         break;
@@ -1540,16 +1605,23 @@ function iniciarMovil(rol, codigoIni){
       case 'dr':
         cuerpo = `<div class="msg">💰 ¡Dinero Rápido!</div><div class="sub">${s.dr?esc(s.dr.nombres[0])+' y '+esc(s.dr.nombres[1]):''} juegan por su familia. ¡Mira la pantalla!</div>`; break;
     }
-    const prev = $('#j-txt') ? $('#j-txt').value : '';
+    const cambio=turnoPintado!==s.turnoId;
+    if(cambio||s.dice||!s.puedeTexto)cancelarMicro();
+    turnoPintado=s.turnoId;
+    const prev = !cambio && $('#j-txt') ? $('#j-txt').value : '';
     const activo = document.activeElement ? document.activeElement.id : '';
     const prevFam = activo==='j-fam' ? $('#j-fam').value : null;
     mw.innerHTML = `
       <div><span class="chip" style="background:${yo.eq===0?'var(--rojo)':'var(--verde)'}">${s.soyLider?'👑 ':''}${esc(yo.nombre)} · ${fam(yo.eq)}</span></div>
       <div class="marcador"><div class="a ${yo.eq===0?'yo':''}">${fam(0)}<b>${s.equipos[0].pts}</b></div><div class="b ${yo.eq===1?'yo':''}">${fam(1)}<b>${s.equipos[1].pts}</b></div></div>
       ${s.qi>=0 && s.fase!=='dr' && s.fase!=='lobby' ? `<div class="tarjeta"><div class="sub">Pregunta · ${nombreMult(s.mult)}</div><div style="font-weight:900;font-size:20px">${esc(s.pregunta)}</div></div>` : ''}
+      ${s.msCuenta>0?`<div id="reloj-jugador" role="timer"><span>${s.puedeTexto?'¡Tu turno!':'Tiempo para responder'}</span><b></b></div>`:''}
+      ${s.fase==='juego'&&s.taches===2?`<div class="riesgo">¡Dos taches! Si fallan, ${fam(1-s.turno)} puede robar ${s.banco} puntos.</div>`:''}
       ${cuerpo}
       <div class="estado-con" id="ec"></div>`;
     con(conTxt, conMal);
+    relojJugador();
+    if(cambio&&s.puedeTexto)window.scrollTo(0,0);
     const bz = $('#buzzer');
     if (bz && s.puedeBuzz) bz.addEventListener('pointerdown', ev => { ev.preventDefault(); sfx.click(); if (navigator.vibrate) navigator.vibrate(40); if (enviar({t:'boton'})) { bz.disabled=true; bz.textContent='…'; } });
     else if (bz && !s.gane) bz.disabled = true;
@@ -1561,8 +1633,48 @@ function iniciarMovil(rol, codigoIni){
       const guardaFam = () => { const v=limpio(jf.value,24); if (!v) return; if (enviar({t:'nombreFam', nombre:v})) { jf.blur(); const b=$('#j-fam-ok'); if (b) b.textContent='✓ Guardado'; } };
       $('#j-fam-ok').onclick = guardaFam; jf.onkeydown = e => { if (e.key==='Enter') guardaFam(); }; }
     if (tx) { tx.value = prev; if (activo==='j-txt') tx.focus();
-      const mandar = () => { const v=limpio(tx.value,60); if (!v) return; if (enviar({t:'texto', texto:v})) { tx.value=''; $('#j-env').textContent='✓ Enviada'; setTimeout(()=>{ const b=$('#j-env'); if(b) b.textContent='Enviar a la pantalla'; },1500); } };
-      $('#j-env').onclick = mandar; tx.onkeydown = e => { if (e.key==='Enter') mandar(); }; }
+      const aviso=t=>{const el=$('#ayuda-voz');if(el)el.textContent=t};
+      const mandar=()=>{
+        const v=limpio(tx.value,60);if(!v||s.turnoId!==S.turnoId||S.dice)return;
+        cancelarMicro();
+        if(S.msCuenta && Date.now()-recibido>=S.msCuenta){aviso('Se acabó el tiempo.');return}
+        if(enviar({t:'texto',texto:v,turnoId:s.turnoId}))aviso('Enviando…');
+        else aviso('Sin conexión. Intenta de nuevo.');
+      };
+      $('#j-env').onclick=mandar;tx.onkeydown=e=>{if(e.key==='Enter')mandar()};
+      const boton=$('#dictar');
+      if(boton){
+        if(micro)boton.textContent='■ Terminar y enviar';
+        boton.onclick=()=>{
+          if(micro){try{micro.stop()}catch{}return}
+          const id=s.turnoId;
+          try{
+            const r=micro=new Reconocimiento();
+            r.lang='es-MX';r.interimResults=true;r.continuous=false;
+            const vigente=()=>micro===r&&S.turnoId===id&&!S.dice;
+            boton.textContent='■ Terminar y enviar';aviso('Escuchando…');
+            r.onresult=e=>{
+              if(!vigente())return;
+              const resultado=e.results[e.resultIndex||0],campo=$('#j-txt');
+              if(!campo||!resultado?.[0])return;
+              campo.value=limpio(resultado[0].transcript,60);
+              if(resultado.isFinal&&campo.value)$('#j-env').click();
+            };
+            r.onerror=e=>{
+              if(!vigente())return;
+              micro=null;
+              $('#dictar').textContent='🎙 Reintentar';
+              aviso(e.error==='not-allowed'?'Permite el micrófono o escribe tu respuesta.':'No se pudo dictar. Escribe o vuelve a intentar.');
+            };
+            r.onend=()=>{
+              if(!vigente())return;
+              micro=null;$('#dictar').textContent='🎙 Reintentar';aviso('Revisa el texto y toca Enviar o vuelve a dictar.');
+            };
+            r.start();
+          }catch{cancelarMicro();boton.textContent='🎙 Reintentar';aviso('Usa el micrófono del teclado o escribe.')}
+        };
+      }
+    }
     if ($('#d-jugar')) { $('#d-jugar').onclick = () => enviar({t:'decidir', jugar:true}); $('#d-pasar').onclick = () => enviar({t:'decidir', jugar:false}); }
   }
 
@@ -1580,7 +1692,7 @@ function iniciarMovil(rol, codigoIni){
       <button type="button" id="preguntas">Editar preguntas y respuestas</button>
       <h3>Tiempo en segundos</h3>
       ${['Cara a cara','Turno normal','Robo','Dinero Rápido · 1','Dinero Rápido · 2'].map((n,i)=>`<label>${n}<input type="number" inputmode="numeric" required min="1" max="180" value="${o.tiempos[i]}"></label>`).join('')}
-      <small>De 1 a 180 segundos. Se aplica al próximo conteo. En turno y robo, tú inicias el reloj.</small>
+      <small>De 1 a 180 segundos. Se aplica al próximo conteo. El reloj inicia solo. Si se acaba sin respuesta, se marca un fallo. Puedes detenerlo para aceptar una respuesta en persona.</small>
       <h3>Audio de la TV</h3>
       <label>Voz del concurso<input id="locucion" type="checkbox" ${o.voz?'checked':''}></label>
       <select id="voces" aria-label="Voz de la TV"><option value="">Automática</option>${o.voces.map(n=>`<option ${n===o.preferida?'selected':''}>${esc(n)}</option>`).join('')}</select>
@@ -1734,6 +1846,7 @@ function iniciarMovil(rol, codigoIni){
 </script>
 </body>
 </html>
+
 
 
 
