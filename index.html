@@ -36,7 +36,19 @@ let PREGUNTAS = [
   { p: "Algo que haces en Año Nuevo", r: [["Comer uvas",38],["Brindar",20],["Abrazar",15],["Salir con maletas",12],["Ropa interior roja o amarilla",8],["Barrer",4]] },
   { p: "Algo que pides con las 12 uvas", r: [["Bajar de peso",30],["Dinero",25],["Salud",18],["Viajar",12],["Amor",8],["Trabajo",5]] },
   { p: "Un postre de Navidad", r: [["Buñuelos",30],["Pastel",20],["Gelatina",15],["Rosca",12],["Pay",10],["Galletas",8]] },
-  { p: "Algo que se te olvida comprar para la cena", r: [["Hielo",28],["Refresco",20],["Tortillas",15],["Pan",12],["Servilletas",10],["Pilas",8]] }
+  { p: "Algo que se te olvida comprar para la cena", r: [["Hielo",28],["Refresco",20],["Tortillas",15],["Pan",12],["Servilletas",10],["Pilas",8]] },
+  {"p": "¿Qué gritan cuando alguien le pega a la piñata?", "r": [["¡Dale, dale, dale!", 33], ["¡Ya le diste una!", 24], ["¡Más fuerte!", 17], ["¡Arriba!", 12], ["¡Abajo!", 9], ["¡Ya se acabó!", 5]]},
+  {"p": "Algo que encuentras en el aguinaldo de una posada", "r": [["Cacahuates", 29], ["Mandarinas", 25], ["Colaciones", 19], ["Caña", 14], ["Tejocotes", 8], ["Paletas", 5]]},
+  {"p": "¿De qué son los tamales que se acaban primero?", "r": [["Verde", 37], ["Rojo", 22], ["Rajas", 16], ["Dulce", 11], ["Mole", 8], ["Elote", 6]]},
+  {"p": "Algo que llevas a la cena y regresa vacío", "r": [["Tóper", 31], ["Botella", 23], ["Charola", 18], ["Olla", 15], ["Cartera", 9], ["Hielera", 4]]},
+  {"p": "¿Quién se queda dormido antes de las doce?", "r": [["Abuelo", 33], ["Papá", 24], ["Bebé", 17], ["Tío", 12], ["Abuela", 9], ["Primo", 5]]},
+  {"p": "Algo que se usa para pedir posada", "r": [["Velitas", 29], ["Letanía", 25], ["Peregrinos", 19], ["Luces de bengala", 14], ["Pandereta", 8], ["Guitarra", 5]]},
+  {"p": "¿Qué le ponen a la ensalada de manzana?", "r": [["Crema", 37], ["Nuez", 22], ["Piña", 16], ["Pasas", 11], ["Leche condensada", 8], ["Durazno", 6]]},
+  {"p": "Algo que haces si te sale el muñeco en la rosca", "r": [["Comprar tamales", 31], ["Esconderlo", 23], ["Reírme", 18], ["Enseñarlo", 15], ["Negarlo", 9], ["Pedir cooperación", 4]]},
+  {"p": "Algo que se oye en la calle en Nochebuena", "r": [["Cohetes", 33], ["Música", 24], ["Villancicos", 17], ["Perros ladrando", 12], ["Campanas", 9], ["Gritos", 5]]},
+  {"p": "¿Qué se pelea la familia en el recalentado?", "r": [["Pierna de pavo", 29], ["Espagueti", 25], ["Ensalada de manzana", 19], ["Bacalao", 14], ["Romeritos", 8], ["Postre", 5]]},
+  {"p": "Algo que se coloca en un nacimiento mexicano", "r": [["Niño Dios", 37], ["María", 22], ["José", 16], ["Reyes Magos", 11], ["Borregos", 8], ["Musgo", 6]]},
+  {"p": "¿Por qué se retrasa la cena de Navidad?", "r": [["Pavo crudo", 31], ["Falta un familiar", 23], ["Tráfico", 18], ["Falta el hielo", 15], ["Se acabó el gas", 9], ["Fotos familiares", 4]]}
 ];
 
 /* DINERO RÁPIDO — 5 preguntas. Meta: 200 puntos entre los dos jugadores. */
@@ -379,6 +391,37 @@ const NOMBRES_FAMILIAS = ["Familia Nochebuena", "Familia Rodolfo"];
   .mando #r-pin{letter-spacing:.23em;font-size:24px}
   .mando #r-pin::placeholder{letter-spacing:normal;font-size:18px}
   @media(max-height:520px){.mando .pie-mando{position:static}}
+  /* Escenario de la posada */
+  #tv{background:radial-gradient(ellipse at 50% -30%,#20658c80,transparent 62%),linear-gradient(115deg,#90132e30,transparent 35% 65%,#00806436)}
+  #tv .fam{justify-content:space-between;background:linear-gradient(115deg,#821634,#390f27);border-color:#ef617b66}
+  #tv .fam.b{background:linear-gradient(245deg,#036250,#042c33);border-color:#63f3bd66}
+  #tv .fam .fn{color:white;overflow-wrap:anywhere}
+  #tv .fam.turno{border-color:#ffe186;box-shadow:0 0 2vh #ffca5266}
+  .fam .fp{background:#080e21aa;color:white;font-variant-numeric:tabular-nums}
+  .banco .bv{background:linear-gradient(#fff2a9,#f6b447);border-color:#fff1ae;color:#1e1925;box-shadow:0 0 3vh #ec9e3840}
+  #preg{background:none;box-shadow:none;border:none;padding:0;text-shadow:0 2px 5px #00112a}
+  #preg small{color:#ffdc84;opacity:1;letter-spacing:.17em}
+  #preg small:before,#preg small:after{content:' ✦ ';color:#fff3c7}
+  #tablero{position:relative;background:linear-gradient(#0d233e,#061426);border:2px solid #ffdc89;box-shadow:0 0 0 .45vh #80522e,0 0 0 .6vh #ffdd8b,0 1vh 4vh #0008,inset 0 0 2vh #000a}
+  #tablero:before,#tablero:after{content:'';position:absolute;left:2%;right:2%;top:.2vh;height:1.3vh;background:radial-gradient(circle,#fffddd 0 .31vh,#ffbe59 .36vh,transparent .6vh) center/3.2vh 100%;filter:drop-shadow(0 0 4px #ffb544);animation:luces 2s ease-in-out infinite alternate;pointer-events:none}
+  #tablero:after{top:auto;bottom:.2vh;animation-delay:-2s}
+  @keyframes luces{from{opacity:.56}to{opacity:1}}
+  .casilla:not(.vacia) .frente{background:radial-gradient(ellipse at top,#2367a3,transparent 80%),linear-gradient(#163e74,#0b2951);border:1px solid #508cc2;box-shadow:inset 0 2px 0 #b1edff44,0 3px 0 #020c1d}
+  .casilla:not(.vacia) .frente span{background:linear-gradient(#fff9cc,#ffc559);box-shadow:0 2px 0 #ad6922,0 0 1.5vh #ffce582e}
+  .casilla .frente:before,.casilla .frente:after{content:'';width:29%;height:1px;margin:0 5%;background:linear-gradient(90deg,transparent,#94deff88)}
+  .casilla .frente:after{transform:rotate(180deg)}
+  .casilla .atras{background:linear-gradient(#fffdf1,#ffe9b8);border:2px solid #ffcc65;overflow-wrap:anywhere;gap:1vw}
+  .casilla .atras b{background:#9a1636}
+  .casilla.nueva .in{animation:giro .62s cubic-bezier(.2,.65,.25,1) both}
+  @keyframes giro{from{transform:rotateX(0)}65%{transform:rotateX(192deg) scale(1.02)}to{transform:rotateX(180deg)}}
+  #tv.robo #ticker{background:#981632;color:white;box-shadow:0 0 2vh #ff304c55}
+  #tv.robo #tablero{border-color:#ff7186;box-shadow:0 0 3vh #ff2a48aa}
+  #velo-final,.fiesta{background:radial-gradient(ellipse at center,#254568,#041329 78%)}
+  .podio .p1,.fiesta .t2{animation:premio .8s ease-out both}
+  .podio .p1:before,.fiesta .t2:before{content:'✦  CAMPEONES  ✦';display:block;letter-spacing:.22em;font-size:.45em;margin-bottom:1em}
+  @keyframes premio{from{opacity:0;transform:translateY(5vh) scale(.8)}70%{transform:scale(1.04)}to{opacity:1;transform:none}}
+  @media(min-width:761px){#tablero{padding:2vh 1.3vw;gap:1.3vh 1vw}#tv .fam .fn{font-size:min(3.2vh,2vw)}.fam .ft:empty{display:none}.casilla .atras{font-size:min(3.6vh,2.25vw)}}
+  @media(prefers-reduced-motion:reduce){#tablero:before,#tablero:after,.casilla.nueva .in,.podio .p1,.fiesta .t2{animation:none}}
 </style>
 </head>
 <body>
@@ -550,6 +593,7 @@ function hablar(texto, {cortar=true, demora=0}={}){
 const cf = $('#confeti'), cfx = cf.getContext('2d'); let piezas = [], cfVivo = false;
 function tamCf(){ cf.width=innerWidth; cf.height=innerHeight; } addEventListener('resize',tamCf); tamCf();
 function confeti(n=180){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const cols=['#c8102e','#0f6b3a','#f5c542','#fff8ec','#1e63c6','#ff7a00'];
   for(let i=0;i<n;i++) piezas.push({x:Math.random()*cf.width, y:-20-Math.random()*cf.height*.5, vx:(Math.random()-.5)*4, vy:Math.random()*3+2, r:Math.random()*6.283, vr:(Math.random()-.5)*.3, w:Math.random()*10+6, h:Math.random()*6+4, c:cols[i%cols.length]});
   if(!cfVivo){ cfVivo=true; requestAnimationFrame(pasoCf); }
@@ -734,6 +778,7 @@ function iniciarTV(){
     const s = publico(); s.rol='conductor';
     const q = PREGUNTAS[G.qi];
     s.respuestas = q ? q.r.map(r=>({txt:r[0],pts:r[1]})) : [];
+    s.mezcla=!!G.mezcla; s.ronda=G.usadas.length;
     s.siguiente = sigPregunta()>=0;
     s.lista = PREGUNTAS.map(x=>x.p); s.usadas = G.usadas; s.final = G.final; s.cuenta = !!G.cuenta;
     s.sug = sugerencia();
@@ -867,8 +912,10 @@ function iniciarTV(){
     }
     const q = PREGUNTAS[G.qi];
     switch (m.a) {
+      case 'mezclar': if(G.fase==='lobby') G.mezcla=!G.mezcla; break;
       case 'siguiente': {
-        const i = m.qi!=null && PREGUNTAS[m.qi] ? m.qi : sigPregunta(); if (i<0) break;
+        const libres=PREGUNTAS.map((_,i)=>i).filter(i=>!G.usadas.includes(i));
+        const i = m.qi!=null && PREGUNTAS[m.qi] ? m.qi : G.mezcla && libres.length ? libres[Math.floor(Math.random()*libres.length)] : sigPregunta(); if (i<0) break;
         G.qi=i; if(!G.usadas.includes(i)) G.usadas.push(i);
         G.revel=PREGUNTAS[i].r.map(()=>false); G.taches=0; G.banco=0; G.mult=multDe(i, G.usadas.length-1);
         G.buzz=null; G.control=null; G.turno=null; G.dice=null; G.ganoRonda=null; G.fase='enf'; G.dr=null; G.cuenta=null; G.final=false; G.enf=null; G.quien=null;
@@ -964,13 +1011,21 @@ function iniciarTV(){
   }, 100);
 
   /* ----- dibujo de la TV ----- */
+  let pulso=0;
+  setInterval(()=>{
+    if(G.fase!=='robo'||!sonido||G.final||document.hidden||audio?.state!=='running'){pulso=0;return}
+    const nota=[110,165,220,165,110,165,233,165][pulso++%8];
+    tono(nota,0,.29,'triangle',.085);
+    if(pulso%2) tono(55,0,.25,'sine',.12);
+  },340);
   function pintar(){
+    $('#tv').classList.toggle('robo',G.fase==='robo');
     const P = publico();
     [0,1].forEach(eq => {
       const f = $('#fam'+eq);
       f.querySelector('.fn').textContent = G.equipos[eq].nombre;
       f.querySelector('.fp').textContent = G.equipos[eq].pts;
-      const activo = (G.fase==='juego' && G.turno===eq) || (G.fase==='robo' && G.turno===1-eq) || (G.fase==='decide' && G.control===eq) || (G.fase==='enf_resp' && G.buzz && G.buzz.eq===eq);
+      const activo = (G.fase==='juego' && G.turno===eq) || (G.fase==='robo' && G.turno===1-eq) || (G.fase==='decide' && G.control===eq) || (G.fase==='enf_resp' && G.enf && G.enf.contesta===eq);
       f.classList.toggle('turno', !!activo);
       f.querySelector('.ft').textContent = (G.turno===eq && (G.fase==='juego'||G.fase==='robo')) ? '✕'.repeat(G.taches) : '';
     });
@@ -983,12 +1038,19 @@ function iniciarTV(){
     if (enDR) { $('#preg').innerHTML = '<small>Ronda final</small>💰 Dinero Rápido'; pintarDR(); }
     else {
       $('#preg').innerHTML = G.qi>=0 ? `<small>Pregunta ${G.usadas.length} · ${nombreMult(G.mult)}</small>${esc(P.pregunta)}` : '<small>100 personas dijeron…</small>¡Bienvenidos!';
-      const n = P.n, filas = Math.max(4, Math.ceil(Math.max(n,1)/2)), tot = filas*2;
+      const n = P.n, filas = Math.max(1, Math.ceil(Math.max(n,1)/2)), tot = filas*2;
+      const tb=$('#tablero');
+      const clave=JSON.stringify([G.qi,P.revel,n]);
+      if(tb.dataset.clave!==clave){
+      const previo=tb.dataset.clave?JSON.parse(tb.dataset.clave):null;
+      let orden=0;
       let h=''; for (let i=0;i<tot;i++) {
         const r = P.revel[i]; const existe = i<n;
-        h += `<div class="casilla ${r?'rev':''} ${existe?'':'vacia'}"><div class="in"><div class="cara frente"><span>${i+1}</span></div><div class="cara atras">${r?`<span>${esc(r.txt)}</span><b>${r.pts}</b>`:''}</div></div></div>`;
+        const nueva=r && previo && previo[0]===G.qi && !previo[1][i];
+        h += `<div class="casilla ${nueva?'nueva':''} ${r?'rev':''} ${existe?'':'vacia'}"><div class="in" style="animation-delay:${nueva?orden++*100:0}ms"><div class="cara frente"><span>${i+1}</span></div><div class="cara atras">${r?`<span>${esc(r.txt)}</span><b>${r.pts}</b>`:''}</div></div></div>`;
       }
-      const tb=$('#tablero'); tb.style.gridTemplateRows = `repeat(${filas},1fr)`; tb.innerHTML = h;
+      tb.dataset.clave=clave; tb.style.gridTemplateRows = `repeat(${filas},1fr)`; tb.innerHTML = h;
+      }
     }
 
     // ticker
@@ -1081,15 +1143,21 @@ function iniciarTV(){
     // breve celebración cuando alguien llega a la meta
     if (G.campeon!==null && !pintarCampeon.hecho) {
       pintarCampeon.hecho = true;
+      $('#velo-modal').classList.add('fiesta');
       const v=$('#velo-modal'); v.classList.remove('oculto');
       v.innerHTML = `<div class="gran-msg"><div class="t1">¡Llegaron a ${META_PUNTOS} puntos!</div><div class="t2">🏆 ${esc(G.equipos[G.campeon].nombre)}</div><div class="t3">Siguen al Dinero Rápido 💰</div></div>`;
-      setTimeout(()=>v.classList.add('oculto'), 5000);
+      clearTimeout(pintarCampeon.timer);
+      pintarCampeon.timer=setTimeout(()=>{if(v.classList.contains('fiesta')){v.classList.add('oculto');v.classList.remove('fiesta')}},5000);
     }
-    if (G.campeon===null) pintarCampeon.hecho = false;
+    if (G.campeon===null) {
+      pintarCampeon.hecho=false;
+      const v=$('#velo-modal');
+      if(v.classList.contains('fiesta')){v.classList.remove('fiesta');v.classList.add('oculto')}
+    }
   }
 
   function abrirConductor(){
-    const v=$('#velo-modal'); v.classList.remove('oculto');
+    const v=$('#velo-modal'); v.classList.remove('fiesta'); v.classList.remove('oculto');
     v.innerHTML = `<div class="modal-cond"><h2>🎤 Celular del conductor</h2>
       <p>El conductor escanea este código. Ahí verá todas las respuestas, así que <b>no lo muestres a los jugadores</b>.</p>
       <div class="qr" id="qr-c"></div><div>PIN</div><div class="pin">${esc(pin)}</div>
@@ -1100,7 +1168,7 @@ function iniciarTV(){
   }
 
   function menu(){
-    const v=$('#velo-modal'); v.classList.remove('oculto');
+    const v=$('#velo-modal'); v.classList.remove('fiesta'); v.classList.remove('oculto');
     v.innerHTML = `<div class="modal-cond" style="display:flex;flex-direction:column;gap:12px">
       <h2>⚙️ Opciones</h2>
       <button class="btn oro" id="m-editor">📝 Editar preguntas</button>
@@ -1444,7 +1512,8 @@ function iniciarMovil(rol, codigoIni){
             ${l.length ? l.map(j=>`<div class="ajuste" style="grid-template-columns:1fr auto auto"><span>${j.lider?'👑 ':''}${esc(j.n)}${j.on?'':' 💤'}</span>
               <button data-lid="${esc(j.pid)}" title="Hacer líder">${j.lider?'👑 Líder':'👑'}</button><button data-cf="${esc(j.pid)}" title="Cambiar de familia">⇄</button></div>`).join('') : '<div class="sub">Nadie todavía</div>'}
           </div>`).join('') + `<div class="sub">👑 = hacer líder · ⇄ = pasar a la otra familia</div>
-          <button class="btn verde" data-a="siguiente">▶ Empezar primera pregunta</button>`; break;
+          <button class="btn verde" data-a="siguiente">▶ Empezar pregunta</button>
+          <button class="btn gris" data-a="mezclar" aria-pressed="${!!s.mezcla}">Mezclar preguntas · ${s.mezcla?'Sí':'No'}</button>`; break;
       case 'enf': fase = `1️⃣ CARA A CARA — lee la pregunta en voz alta. Pasan <b>${esc(s.reps[0]||fam(0))}</b> y <b>${esc(s.reps[1]||fam(1))}</b>. Espera a que alguien presione el botón.`;
         botones = `<div class="sub">¿No tienen celular? Marca qué familia presionó primero:</div><div class="fila-btn"><button class="btn" data-a="buzzManual" data-eq="0">${fam(0)}</button><button class="btn verde" data-a="buzzManual" data-eq="1">${fam(1)}</button></div>`; break;
       case 'enf_resp': fase = `🎤 ¿Qué contestó <b>${s.quien ? esc(s.quien.nombre) : fam(s.enfContesta)}</b> (${fam(s.enfContesta)})?<br><span style="font-weight:700;font-size:14px">Toca su respuesta o “No está”. El juego decide solo quién gana el control.</span>`; break;
@@ -1466,7 +1535,7 @@ function iniciarMovil(rol, codigoIni){
     mw.innerHTML = `
       <div class="barra"><span>Sala ${esc(codigo)}</span><span class="estado-con" id="ec"></span></div>
       <div class="marcador"><div class="a">${fam(0)}<b>${s.equipos[0].pts}</b></div><div class="b">${fam(1)}<b>${s.equipos[1].pts}</b></div></div>
-      ${s.qi>=0 && s.fase!=='lobby' ? `<div class="tarjeta"><div class="sub">Pregunta ${s.qi+1} · ${nombreMult(s.mult)} · en juego: <b>${s.banco}</b></div><div style="font-weight:900;font-size:21px">${esc(s.pregunta)}</div></div>` : ''}
+      ${s.qi>=0 && s.fase!=='lobby' ? `<div class="tarjeta"><div class="sub">Pregunta ${s.ronda||s.qi+1} · ${nombreMult(s.mult)} · en juego: <b>${s.banco}</b></div><div style="font-weight:900;font-size:21px">${esc(s.pregunta)}</div></div>` : ''}
       <div class="c-fase">${fase}</div>
       ${s.dice && ['enf_resp','juego','robo'].includes(s.fase) ? `<div class="c-dice">💬 ${esc(s.dice.nombre)} escribió: “${esc(s.dice.texto)}”${s.sug>=0?' → ¿es la #'+(s.sug+1)+'?':''}</div>` : ''}
       ${s.deshacer?`<button class="volver" data-a="deshacer">↶ Deshacer ${esc(s.deshacer)}</button>`:''}
@@ -1553,4 +1622,5 @@ function iniciarMovil(rol, codigoIni){
 </script>
 </body>
 </html>
+
 
