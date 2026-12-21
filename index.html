@@ -52,6 +52,70 @@ let PREGUNTAS = [
 ];
 
 /* DINERO RÁPIDO — 5 preguntas. Meta: 200 puntos entre los dos jugadores. */
+// Puntos de juego ilustrativos para las categorías adicionales.
+PREGUNTAS.forEach(q=>q.cat='Navidad');
+PREGUNTAS.push(
+{"p":"Algo que se grita al ver llegar al mariachi","r":[["¡Otra!",35],["¡El Rey!",23],["¡Cielito lindo!",17],["¡Viva México!",12],["¡Que siga!",8],["¡Salud!",5]],"cat":"México"},
+{"p":"Algo que compras en un tianguis","r":[["Ropa",31],["Fruta",24],["Verduras",18],["Zapatos",13],["Juguetes",9],["Antigüedades",5]],"cat":"México"},
+{"p":"Algo que encuentras en una feria de pueblo","r":[["Juegos mecánicos",36],["Puestos de comida",22],["Música",16],["Gritos",11],["Premios",9],["Fuegos artificiales",6]],"cat":"México"},
+{"p":"Algo que llevas a la playa en vacaciones","r":[["Traje de baño",30],["Bloqueador",25],["Toalla",20],["Lentes de sol",12],["Sombrero",8],["Hielera",5]],"cat":"México"},
+{"p":"Algo que se escucha por las calles de una colonia","r":[["El gas",33],["Fierro viejo",26],["Tamales",15],["El pan",12],["Camotes",8],["El agua",6]],"cat":"México"},
+{"p":"Un estado de México que visitarías por su comida","r":[["Oaxaca",35],["Puebla",23],["Jalisco",17],["Yucatán",12],["Michoacán",8],["Sinaloa",5]],"cat":"México"},
+{"p":"Algo que ves en una plaza de pueblo","r":[["Quiosco",31],["Iglesia",24],["Palomas",18],["Bancas",13],["Fuente",9],["Globeros",5]],"cat":"México"},
+{"p":"Algo que se pone en una ofrenda de Día de Muertos","r":[["Fotos",36],["Cempasúchil",22],["Veladoras",16],["Pan de muerto",11],["Comida",9],["Papel picado",6]],"cat":"México"},
+{"p":"Una figura de la lotería mexicana","r":[["El gallo",30],["La sirena",25],["El borracho",20],["El catrín",12],["La dama",8],["El corazón",5]],"cat":"México"},
+{"p":"Algo que encuentras en una papelería mexicana","r":[["Cuadernos",33],["Lápices",26],["Copias",15],["Cartulinas",12],["Pegamento",8],["Estampas",6]],"cat":"México"},
+{"p":"Algo que le pones a un taco al pastor","r":[["Salsa",35],["Piña",23],["Cebolla",17],["Cilantro",12],["Limón",8],["Guacamole",5]],"cat":"Comida"},
+{"p":"¿Qué pedirías en una cenaduría?","r":[["Pozole",31],["Enchiladas",24],["Sopes",18],["Tostadas",13],["Tacos dorados",9],["Flautas",5]],"cat":"Comida"},
+{"p":"Un sabor de agua fresca","r":[["Horchata",36],["Jamaica",22],["Limón",16],["Tamarindo",11],["Melón",9],["Pepino",6]],"cat":"Comida"},
+{"p":"Algo que le echas a los esquites","r":[["Mayonesa",30],["Chile",25],["Queso",20],["Limón",12],["Sal",8],["Mantequilla",5]],"cat":"Comida"},
+{"p":"Un pan dulce que acompañas con café","r":[["Concha",33],["Cuernito",26],["Dona",15],["Oreja",12],["Mantecada",8],["Chocolatín",6]],"cat":"Comida"},
+{"p":"Algo que se quema si te distraes en la cocina","r":[["Arroz",35],["Tortillas",23],["Frijoles",17],["Pan",12],["Carne",8],["Huevo",5]],"cat":"Comida"},
+{"p":"Un ingrediente para preparar guacamole","r":[["Aguacate",31],["Limón",24],["Cebolla",18],["Jitomate",13],["Chile",9],["Cilantro",5]],"cat":"Comida"},
+{"p":"¿Qué preparas cuando tienes mucha hambre y poco tiempo?","r":[["Quesadillas",36],["Sándwich",22],["Huevos",16],["Sopa instantánea",11],["Atún",9],["Cereal",6]],"cat":"Comida"},
+{"p":"Algo que pides extra en la pizzería","r":[["Queso",30],["Salsa",25],["Pepperoni",20],["Aderezo",12],["Servilletas",8],["Chile seco",5]],"cat":"Comida"},
+{"p":"Algo que sirves en una carne asada además de carne","r":[["Cebollitas",33],["Guacamole",26],["Chorizo",15],["Quesadillas",12],["Frijoles",8],["Papas",6]],"cat":"Comida"},
+{"p":"Algo que siempre dice una mamá al salir de casa","r":[["Llévate un suéter",35],["Ten cuidado",23],["Me avisas",17],["No llegues tarde",12],["Lleva las llaves",8],["Pórtate bien",5]],"cat":"Familia"},
+{"p":"¿Qué se pelean los hermanos?","r":[["Control de la tele",31],["Comida",24],["Ropa",18],["Asiento delantero",13],["Cargador",9],["Baño",5]],"cat":"Familia"},
+{"p":"Algo que hace el tío en todas las reuniones","r":[["Cuenta chistes",36],["Baila",22],["Canta",16],["Se duerme",11],["Hace la carne",9],["Toma fotos",6]],"cat":"Familia"},
+{"p":"¿Quién tarda más en salir para una foto familiar?","r":[["La abuela",30],["Mamá",25],["El primo",20],["Papá",12],["El bebé",8],["El fotógrafo",5]],"cat":"Familia"},
+{"p":"Algo que una abuela guarda en una lata de galletas","r":[["Hilos",33],["Botones",26],["Agujas",15],["Dinero",12],["Fotos",8],["Galletas",6]],"cat":"Familia"},
+{"p":"Algo que se te pierde dentro de casa","r":[["Llaves",35],["Celular",23],["Control remoto",17],["Calcetín",12],["Lentes",8],["Cartera",5]],"cat":"Familia"},
+{"p":"Una tarea de la casa que todos evitan","r":[["Lavar los trastes",31],["Limpiar el baño",24],["Barrer",18],["Trapear",13],["Sacar la basura",9],["Planchar",5]],"cat":"Familia"},
+{"p":"Algo que le enseñas a un perrito","r":[["Sentarse",36],["Dar la pata",22],["Ir al baño",16],["Traer la pelota",11],["Quedarse quieto",9],["Dar vueltas",6]],"cat":"Familia"},
+{"p":"Algo que se olvida al empacar para un viaje familiar","r":[["Cargador",30],["Cepillo de dientes",25],["Ropa interior",20],["Pijama",12],["Medicinas",8],["Sandalias",5]],"cat":"Familia"},
+{"p":"Algo que mandan al grupo familiar","r":[["Buenos días",33],["Memes",26],["Fotos",15],["Bendiciones",12],["Cadenas",8],["Invitaciones",6]],"cat":"Familia"},
+{"p":"Algo que compras antes de entrar al cine","r":[["Palomitas",35],["Refresco",23],["Nachos",17],["Dulces",12],["Hot dog",8],["Chocolate",5]],"cat":"Cine y series"},
+{"p":"Un género de película para una primera cita","r":[["Romance",31],["Comedia",24],["Terror",18],["Acción",13],["Drama",9],["Ciencia ficción",5]],"cat":"Cine y series"},
+{"p":"Algo que molesta durante una película","r":[["Que hablen",36],["El celular",22],["Patadas al asiento",16],["Ruido al comer",11],["Que cuenten el final",9],["Que se levanten",6]],"cat":"Cine y series"},
+{"p":"¿Qué hace alguien cuando le da miedo una película?","r":[["Se tapa los ojos",30],["Grita",25],["Abraza a alguien",20],["Se esconde",12],["Se ríe",8],["La apaga",5]],"cat":"Cine y series"},
+{"p":"Algo que pasa al final de una telenovela","r":[["Boda",33],["Muere el villano",26],["Reencuentro",15],["Nace un bebé",12],["Perdón",8],["Viaje",6]],"cat":"Cine y series"},
+{"p":"Un lugar típico de una película de terror","r":[["Casa abandonada",35],["Cementerio",23],["Bosque",17],["Hospital",12],["Escuela",8],["Sótano",5]],"cat":"Cine y series"},
+{"p":"Algo que hace un detective en una película","r":[["Busca pistas",31],["Interroga",24],["Persigue",18],["Toma fotos",13],["Se disfraza",9],["Resuelve el caso",5]],"cat":"Cine y series"},
+{"p":"Algo que haces cuando termina tu serie favorita","r":[["Busco otra",36],["Lloro",22],["La vuelvo a ver",16],["Busco la siguiente temporada",11],["La recomiendo",9],["Leo teorías",6]],"cat":"Cine y series"},
+{"p":"Un poder que te gustaría tener de película","r":[["Volar",30],["Invisibilidad",25],["Leer mentes",20],["Teletransportación",12],["Superfuerza",8],["Viajar en el tiempo",5]],"cat":"Cine y series"},
+{"p":"Algo que aparece en una película de piratas","r":[["Barco",33],["Tesoro",26],["Parche",15],["Loro",12],["Espada",8],["Mapa",6]],"cat":"Cine y series"},
+{"p":"Algo que no puede faltar en una fiesta","r":[["Música",35],["Comida",23],["Invitados",17],["Bebidas",12],["Baile",8],["Pastel",5]],"cat":"Música y fiesta"},
+{"p":"Un instrumento de una banda de rock","r":[["Guitarra",31],["Batería",24],["Bajo",18],["Teclado",13],["Saxofón",9],["Pandereta",5]],"cat":"Música y fiesta"},
+{"p":"Algo que haces cuando no sabes la letra de una canción","r":[["Tarareo",36],["Invento la letra",22],["Bailo",16],["Busco la letra",11],["Muevo la boca",9],["Espero el coro",6]],"cat":"Música y fiesta"},
+{"p":"Un género musical que pone a bailar a la familia","r":[["Cumbia",30],["Salsa",25],["Banda",20],["Reguetón",12],["Merengue",8],["Disco",5]],"cat":"Música y fiesta"},
+{"p":"Algo que llevas a un concierto","r":[["Boleto",33],["Celular",26],["Dinero",15],["Identificación",12],["Playera",8],["Cartel",6]],"cat":"Música y fiesta"},
+{"p":"¿Qué hace un invitado cuando ya se quiere ir?","r":[["Se despide",35],["Mira el reloj",23],["Pide un coche",17],["Bosteza",12],["Busca sus cosas",8],["Dice que mañana trabaja",5]],"cat":"Música y fiesta"},
+{"p":"Algo que pide el público en un concierto","r":[["Otra canción",31],["Un saludo",24],["Una foto",18],["Un autógrafo",13],["Su canción favorita",9],["Que vuelva",5]],"cat":"Música y fiesta"},
+{"p":"Un lugar donde cantas aunque cantes mal","r":[["Regadera",36],["Carro",22],["Karaoke",16],["Cuarto",11],["Fiesta",9],["Cocina",6]],"cat":"Música y fiesta"},
+{"p":"Algo que se reparte en una fiesta infantil","r":[["Pastel",30],["Dulces",25],["Bolos",20],["Pizza",12],["Gelatina",8],["Globos",5]],"cat":"Música y fiesta"},
+{"p":"¿Qué hace el DJ cuando nadie baila?","r":[["Cambia la canción",33],["Sube el volumen",26],["Anima con el micrófono",15],["Pone cumbia",12],["Acepta peticiones",8],["Cambia las luces",6]],"cat":"Música y fiesta"},
+{"p":"Algo que grita un aficionado en un partido de futbol","r":[["¡Gol!",35],["¡Árbitro!",23],["¡Vamos!",17],["¡Penal!",12],["¡Tira!",8],["¡Pásala!",5]],"cat":"Deportes"},
+{"p":"Algo que llevas al gimnasio","r":[["Agua",31],["Toalla",24],["Audífonos",18],["Tenis",13],["Guantes",9],["Mochila",5]],"cat":"Deportes"},
+{"p":"Un deporte que se practica en equipo","r":[["Futbol",36],["Basquetbol",22],["Voleibol",16],["Beisbol",11],["Futbol americano",9],["Hockey",6]],"cat":"Deportes"},
+{"p":"Algo que compras en el estadio","r":[["Bebida",30],["Papas",25],["Playera",20],["Banderín",12],["Hot dog",8],["Cacahuates",5]],"cat":"Deportes"},
+{"p":"Algo que hace un futbolista al meter gol","r":[["Grita",33],["Abraza al equipo",26],["Corre",15],["Se desliza",12],["Baila",8],["Besa el escudo",6]],"cat":"Deportes"},
+{"p":"Un deporte que practicas en el agua","r":[["Natación",35],["Surf",23],["Buceo",17],["Waterpolo",12],["Clavados",8],["Remo",5]],"cat":"Deportes"},
+{"p":"Una excusa para no hacer ejercicio","r":[["No tengo tiempo",31],["Estoy cansado",24],["Mañana empiezo",18],["Me duele algo",13],["Hace frío",9],["Está lloviendo",5]],"cat":"Deportes"},
+{"p":"Algo que hace un árbitro","r":[["Pita",36],["Saca tarjeta",22],["Marca falta",16],["Corre",11],["Revisa el video",9],["Agrega tiempo",6]],"cat":"Deportes"},
+{"p":"Algo que ves en una carrera de diez kilómetros","r":[["Corredores",30],["Agua",25],["Meta",20],["Números",12],["Medallas",8],["Porristas",5]],"cat":"Deportes"},
+{"p":"Algo que lleva un ciclista","r":[["Casco",33],["Guantes",26],["Lentes",15],["Agua",12],["Luces",8],["Rodilleras",6]],"cat":"Deportes"}
+);
 let DINERO_RAPIDO = [
   { p: "Algo que trae la piñata", r: [["Cacahuates",30],["Mandarina",25],["Caña",18],["Colación",14],["Tejocote",8],["Jícama",5]] },
   { p: "Un color de la Navidad", r: [["Rojo",45],["Verde",30],["Blanco",10],["Dorado",9],["Plateado",4]] },
@@ -490,6 +554,15 @@ const NOMBRES_FAMILIAS = ["Familia Nochebuena", "Familia Rodolfo"];
   .publicas section div{margin-top:5px}
   #ver-publicas .publicas{grid-template-columns:1fr}
   @media(max-width:600px){.visor .publicas{grid-template-columns:1fr}.visor .cab{font-size:13px}.visor .configurar{padding:7px}.qrbox .cod{font-size:32px}}
+  .temas label{display:flex;align-items:center;gap:12px;border:1px solid #456285;padding:11px;border-radius:12px;margin-top:7px;cursor:pointer;overflow-wrap:anywhere}
+  .temas label:has(:checked){border-color:#ffd35f;background:#ffdb7217;color:#ffdf8e}
+  .temas label input{width:21px;height:21px;flex:none;accent-color:#ffce56;margin:0}
+  .temas small{margin-left:auto;white-space:nowrap}
+  .temas .fila-btn #t-aplicar{background:#13805a}
+  .temas button:disabled,#l-ini:disabled,[data-a=siguiente]:disabled{opacity:.45}
+  .tema-lista{max-height:40dvh;overflow:auto}
+  #l-temas{max-width:100%;overflow-wrap:anywhere}
+  .lobby .btn{font-size:clamp(14px,1.9vh,19px);padding:12px 14px}
 </style>
 </head>
 <body>
@@ -686,6 +759,34 @@ function pasoCf(){ cfx.clearRect(0,0,cf.width,cf.height);
 
   const clon = x => JSON.parse(JSON.stringify(x));
   const ORIG_Q = clon(PREGUNTAS), ORIG_D = clon(DINERO_RAPIDO);
+  function tema(q){return limpio(q?.cat,32)||'Personalizadas'}
+  function nombresTemas(qs){return [...new Set(qs.map(tema))]}
+  function resumenTemas(t){
+    const activos=t.filter(x=>x.activo);
+    return (activos.length===t.length&&t.length>1?'Todas':activos.length>2?activos.length+' categorías':activos.map(x=>x.nombre).join(' + '))+' · '+activos.reduce((n,x)=>n+x.libres,0)+' disponibles';
+  }
+  function elegirTemas(datos,enviar){
+    const d=document.createElement('dialog');d.className='invitar temas';
+    document.body.append(d);
+    d.innerHTML=`<h2>Categorías</h2><p>Elige un tema o alterna varios desde la próxima pregunta. Dinero Rápido tiene su propia lista.</p>
+    <div class="fila-btn"><button id="t-todos">Todas</button><button id="t-limpiar">Limpiar</button></div>
+    <div class="tema-lista">${datos.temas.map((x,i)=>`<label><input type="checkbox" value="${i}" ${x.activo?'checked':''}><span>${esc(x.nombre)}</span><small>${x.libres} de ${x.total}</small></label>`).join('')}</div>
+    <label><input id="t-azar" type="checkbox" ${datos.mezcla?'checked':''}>Mezclar al azar</label>
+    <p id="t-total" role="status"></p>
+    <div class="fila-btn"><button id="t-cancelar">Cancelar</button><button id="t-aplicar">Aplicar</button></div>`;
+    const checks=[...d.querySelectorAll('.tema-lista input')];
+    const seleccion=()=>checks.filter(c=>c.checked).map(c=>datos.temas[+c.value]);
+    const actualizar=()=>{
+      const a=seleccion(),n=a.reduce((sum,x)=>sum+x.libres,0);
+      $('#t-total').textContent=n?n+' preguntas sin jugar':a.length?'Ya se jugaron todas. Elige otro tema.':'Elige al menos una categoría.';
+      $('#t-aplicar').disabled=!n;
+    };
+    d.onchange=actualizar;
+    for(const id of ['todos','limpiar'])$('#t-'+id).onclick=()=>{checks.forEach(c=>c.checked=id==='todos');actualizar()};
+    $('#t-cancelar').onclick=()=>d.close();
+    $('#t-aplicar').onclick=()=>{enviar({a:'temas',seleccion:seleccion().map(x=>x.nombre),mezcla:$('#t-azar').checked});d.close()};
+    d.onclose=()=>d.remove();actualizar();d.showModal();
+  }
   function editorCompartido(Q,D,guardarCambios){
     const v = $('#velo-editor'); v.classList.remove('oculto');
     const ed = { tab:'q', sel:0, Q:clon(Q), D:clon(D) };
@@ -694,7 +795,7 @@ function pasoCf(){ cfx.clearRect(0,0,cf.width,cf.height);
       const q = lista()[ed.sel], p = v.querySelector('#e-p'); if (!q || !p) return;
       q.p = p.value.trim();
       q.r = [...v.querySelectorAll('.ed-fila')].map(f => [f.querySelector('.e-t').value.trim(), Math.max(0, Math.min(100, parseInt(f.querySelector('.e-n').value,10)||0))]).filter(r => r[0]);
-      if (ed.tab==='q') { const x = +v.querySelector('#e-x').value; if (x) q.x = x; else delete q.x; }
+      if (ed.tab==='q') { q.cat=limpio($('#e-cat').value,32)||'Personalizadas';const x = +v.querySelector('#e-x').value; if (x) q.x = x; else delete q.x; }
     }
     function suma(){ let s=0; v.querySelectorAll('.ed-fila').forEach(f => { if (f.querySelector('.e-t').value.trim()) s += parseInt(f.querySelector('.e-n').value,10)||0; });
       const e=$('#e-suma'); if (e) { e.textContent = `Total: ${s} de 100 personas`; e.classList.toggle('mal', s>100); } }
@@ -711,7 +812,7 @@ function pasoCf(){ cfx.clearRect(0,0,cf.width,cf.height);
             ${ed.tab==='q' ? '<button class="nueva" id="e-nueva">＋ Nueva pregunta</button>' : ''}</div>
           <div class="ed-form">${q ? `
             <label>Pregunta ${ed.sel+1}</label><input id="e-p" class="pq" maxlength="120" value="${esc(q.p)}" placeholder="Ej. Algo que se pone en el árbol">
-            ${ed.tab==='q' ? `<label>Valor</label><select id="e-x">
+            ${ed.tab==='q' ? `<label for="e-cat">Categoría · elige o escribe una nueva</label><input id="e-cat" list="e-temas" maxlength="32" value="${esc(tema(q))}"><datalist id="e-temas">${nombresTemas(ed.Q).map(c=>`<option value="${esc(c)}"></option>`).join('')}</datalist><label>Valor</label><select id="e-x">
               <option value="0">Automático (1-3 simple, 4 doble, 5 en adelante triple)</option>
               <option value="1" ${q.x===1?'selected':''}>Simple</option><option value="2" ${q.x===2?'selected':''}>Doble</option><option value="3" ${q.x===3?'selected':''}>Triple</option></select>` : ''}
             <label>Respuestas y cuántas personas de 100 las dijeron</label>
@@ -734,7 +835,7 @@ function pasoCf(){ cfx.clearRect(0,0,cf.width,cf.height);
       v.querySelectorAll('.e-n,.e-t').forEach(i => i.addEventListener('input', suma));
       v.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { leerForm(); ed.tab=b.dataset.tab; ed.sel=0; pinta(); });
       v.querySelectorAll('[data-sel]').forEach(b => b.onclick = () => { leerForm(); ed.sel=+b.dataset.sel; pinta(); });
-      const nueva=$('#e-nueva'); if (nueva) nueva.onclick = () => { leerForm(); ed.Q.push({p:'', r:[]}); ed.sel=ed.Q.length-1; pinta(); const p=$('#e-p'); if (p) p.focus(); };
+      const nueva=$('#e-nueva'); if (nueva) nueva.onclick = () => { leerForm(); ed.Q.push({p:'',r:[],cat:tema(ed.Q[ed.sel])}); ed.sel=ed.Q.length-1; pinta(); const p=$('#e-p'); if (p) p.focus(); };
       const borrar=$('#e-borrar'); if (borrar) borrar.onclick = () => { if (!confirm('¿Borrar esta pregunta?')) return; ed.Q.splice(ed.sel,1); pinta(); };
       $('#e-cancel').onclick = () => v.classList.add('oculto');
       $('#e-rest').onclick = () => { if (!confirm('¿Regresar a las preguntas originales? (se aplica al guardar)')) return; ed.Q=clon(ORIG_Q); ed.D=clon(ORIG_D); ed.sel=0; pinta(); };
@@ -745,7 +846,7 @@ function pasoCf(){ cfx.clearRect(0,0,cf.width,cf.height);
       $('#e-file').onchange = ev => { const f = ev.target.files[0]; if (!f) return; const rd = new FileReader();
         rd.onload = () => { try { const c = JSON.parse(rd.result); const ok = x => Array.isArray(x) && x.every(q => q && typeof q.p==='string' && Array.isArray(q.r));
             if (!ok(c.q) || !ok(c.d) || !c.q.length || c.d.length!==5) throw 0;
-            ed.Q = c.q.map(q=>({p:limpio(q.p,120), r:q.r.slice(0,8).map(r=>[limpio(r[0],40), Math.max(0,Math.min(100,parseInt(r[1],10)||0))]), ...( [1,2,3].includes(q.x)?{x:q.x}:{} )}));
+            ed.Q = c.q.map(q=>({cat:tema(q),p:limpio(q.p,120), r:q.r.slice(0,8).map(r=>[limpio(r[0],40), Math.max(0,Math.min(100,parseInt(r[1],10)||0))]), ...( [1,2,3].includes(q.x)?{x:q.x}:{} )}));
             ed.D = c.d.map(q=>({p:limpio(q.p,120), r:q.r.slice(0,8).map(r=>[limpio(r[0],40), Math.max(0,Math.min(100,parseInt(r[1],10)||0))])}));
             ed.sel=0; pinta(); } catch(e){ alert('Ese archivo no es una copia válida de preguntas.'); } };
         rd.readAsText(f); };
@@ -823,6 +924,11 @@ function iniciarTV(solicitada){
   $('#tv').classList.remove('oculto');
   try { const c = JSON.parse(store.get(llave('preguntas'))||store.get('cn-preguntas')||'null');
     if (c && Array.isArray(c.q) && c.q.length && Array.isArray(c.d) && c.d.length===5) { PREGUNTAS = c.q; DINERO_RAPIDO = c.d; } } catch(e){}
+  if(!PREGUNTAS.some(q=>q.cat)){
+    const antiguos=ORIG_Q.filter(q=>q.cat==='Navidad');
+    PREGUNTAS.forEach(q=>q.cat=antiguos.some(a=>a.p===q.p)?'Navidad':'Personalizadas');
+    PREGUNTAS.push(...clon(ORIG_Q.filter(q=>q.cat!=='Navidad'&&!PREGUNTAS.some(a=>a.p===q.p))));
+  }
   let peer=null, intentos=0;
   const jugadores = new Map();   // pid -> {nombre, eq, conn, online, orden}
   const visores=new Set();
@@ -909,6 +1015,19 @@ function iniciarTV(solicitada){
       if (G.qi >= PREGUNTAS.length) { G.qi=-1; G.fase='lobby'; } G.usadas = (G.usadas||[]).filter(i=>i<PREGUNTAS.length); }
     JSON.parse(store.get(llave('jug'))||'[]').forEach(j => { jugadores.set(j.pid,{nombre:j.nombre,eq:j.eq,conn:null,online:false,orden:j.orden}); ordenSig=Math.max(ordenSig,j.orden+1); });
   } catch(e){}
+  function validarTemas(){
+    const cats=nombresTemas(PREGUNTAS);
+    G.temas=cats.filter(c=>G.temas?.includes(c));
+    if(!G.temas.length)G.temas=[cats.includes('Navidad')?'Navidad':cats[0]];
+  }
+  validarTemas();
+  function datosTemas(){
+    const temas=nombresTemas(PREGUNTAS).map(nombre=>{
+      const indices=PREGUNTAS.map((q,i)=>tema(q)===nombre?i:-1).filter(i=>i>=0);
+      return {nombre,total:indices.length,libres:indices.filter(i=>!G.usadas.includes(i)).length,activo:G.temas.includes(nombre)};
+    });
+    return {temas,mezcla:!!G.mezcla};
+  }
   function guardar(){
     store.set(llave('juego'), JSON.stringify(G));
     store.set(llave('jug'), JSON.stringify([...jugadores].map(([pid,j])=>({pid,nombre:j.nombre,eq:j.eq,orden:j.orden}))));
@@ -1047,7 +1166,7 @@ function iniciarTV(solicitada){
     const rn = G.reps.map(p => p && jugadores.has(p) ? jugadores.get(p).nombre : null);
     const ln = [0,1].map(eq => { const p=G.lideres[eq]; return p && jugadores.has(p) && jugadores.get(p).eq===eq ? jugadores.get(p).nombre : null; });
     return {
-      t:'estado', duelo, salida:G.fase==='enf'?salida:0, espera:espera(), equipos:G.equipos, fase:G.fase, qi:G.qi, totalQ:PREGUNTAS.length, pregunta:q?q.p:'',
+      t:'estado', categoria:q?tema(q):'', duelo, salida:G.fase==='enf'?salida:0, espera:espera(), equipos:G.equipos, fase:G.fase, qi:G.qi, totalQ:PREGUNTAS.length, pregunta:q?q.p:'',
       n: q ? q.r.length : 0, revel: q ? q.r.map((r,i)=>G.revel[i]?{txt:r[0],pts:r[1],top:r[1]===Math.max(...q.r.map(x=>x[1]))}:null) : [],
       taches:G.taches, banco:G.banco, mult:G.mult, buzz:G.buzz?{eq:G.buzz.eq,nombre:G.buzz.nombre}:null,
       reps:rn, control:G.control, turno:G.turno, dice:G.dice, ganoRonda:G.ganoRonda, campeon:G.campeon,
@@ -1077,9 +1196,9 @@ function iniciarTV(solicitada){
     const s = publico(); s.rol='conductor';
     const q = PREGUNTAS[G.qi];
     s.respuestas = q ? q.r.map(r=>({txt:r[0],pts:r[1]})) : [];
-    s.mezcla=!!G.mezcla; s.ronda=G.usadas.length;
+    s.temas=datosTemas().temas;s.mezcla=!!G.mezcla; s.ronda=G.usadas.length;
     s.siguiente = sigPregunta()>=0;
-    s.lista = PREGUNTAS.map(x=>x.p); s.usadas = G.usadas; s.final = G.final; s.cuenta = !!G.cuenta;
+    s.lista = disponibles().map(i=>({i,p:PREGUNTAS[i].p,c:tema(PREGUNTAS[i])})); s.usadas = G.usadas; s.final = G.final; s.cuenta = !!G.cuenta;
     s.sug = sugerencia();
     s.opciones={tiempos,voz,sonido,preferida,voces:voces().map(v=>v.name),actual:vozES?.name||'Voz del sistema',seg:duracion(),sintesis:!!window.speechSynthesis};
     s.revision=revision;
@@ -1117,7 +1236,18 @@ function iniciarTV(solicitada){
   function difundir(){ visores.forEach(enviarVisor);for (const pid of jugadores.keys()) enviarJug(pid); difundirCond(); }
 
   /* ----- lógica del juego ----- */
-  function sigPregunta(){ for (let i=0;i<PREGUNTAS.length;i++) if (!G.usadas.includes(i)) return i; return -1; }
+  function disponibles(){return PREGUNTAS.map((q,i)=>G.temas.includes(tema(q))&&!G.usadas.includes(i)?i:-1).filter(i=>i>=0)}
+  function sigPregunta(){
+    const libres=disponibles();
+    if(!libres.length)return -1;
+    const ultima=G.usadas.length?G.temas.indexOf(tema(PREGUNTAS[G.usadas.at(-1)])):-1;
+    for(let k=1;k<=G.temas.length;k++){
+      const categoria=G.temas[(ultima+k)%G.temas.length];
+      const i=libres.find(i=>tema(PREGUNTAS[i])===categoria);
+      if(i!=null)return i;
+    }
+    return libres[0];
+  }
   function elegirReps(){
     [0,1].forEach(eq => {
       // el líder pasa primero al enfrentamiento y luego van rotando los demás
@@ -1213,7 +1343,7 @@ function iniciarTV(solicitada){
   }
   function leerPregunta(presentar=false){
     const q = PREGUNTAS[G.qi]; if (!q) return;
-    const tipo = G.mult===3 ? 'Pregunta triple. ' : G.mult===2 ? 'Pregunta doble. ' : '';
+    const tipo = (tema(q)==='Navidad'?'':'Categoría '+tema(q)+'. ')+(G.mult===3 ? 'Pregunta triple. ' : G.mult===2 ? 'Pregunta doble. ' : '');
     const pareja=presentar?G.reps.map((p,i)=>nombreDe(p)||G.equipos[i].nombre).join(' contra ')+'. ':'';
     hablar(`${pareja}${tipo}¡Cien navideños dijeron! ${q.p}`, {demora: 400});
   }
@@ -1231,7 +1361,7 @@ function iniciarTV(solicitada){
     if(m.a==='deshacer'){
       const paso=historial.pop();
       if(!paso)return;
-      Object.assign(G,JSON.parse(paso.estado),{cuenta:null});
+      Object.assign(G,JSON.parse(paso.estado),{cuenta:null,temas:G.temas,mezcla:G.mezcla});
       revision++;
       versionVoz++;
       window.speechSynthesis?.cancel();
@@ -1240,10 +1370,17 @@ function iniciarTV(solicitada){
     const q = PREGUNTAS[G.qi];
     switch (m.a) {
       case 'preguntarListos': if(espera()){G.preparar.preguntado=true;preguntarListos()}break;
+      case 'temas': {
+        if(!Array.isArray(m.seleccion))return;
+        const elegidas=nombresTemas(PREGUNTAS).filter(c=>m.seleccion.includes(c));
+        if(!elegidas.length)return;
+        G.temas=elegidas;G.mezcla=!!m.mezcla;revision++;
+        break;
+      }
       case 'mezclar': if(G.fase==='lobby') G.mezcla=!G.mezcla; break;
       case 'siguiente': {
-        const libres=PREGUNTAS.map((_,i)=>i).filter(i=>!G.usadas.includes(i));
-        const i = m.qi!=null && PREGUNTAS[m.qi] ? m.qi : G.mezcla && libres.length ? libres[Math.floor(Math.random()*libres.length)] : sigPregunta(); if (i<0) break;
+        const libres=disponibles();if(m.qi!=null&&!libres.includes(m.qi))return;
+        const i = m.qi!=null && PREGUNTAS[m.qi] ? m.qi : G.mezcla && libres.length ? libres[Math.floor(Math.random()*libres.length)] : sigPregunta(); if (i<0){if(!document.querySelector('dialog[open]'))elegirTemas(datosTemas(),accion);return}
         if(G.preparar){versionVoz++;window.speechSynthesis?.cancel();G.preparar=null}
         G.qi=i; if(!G.usadas.includes(i)) G.usadas.push(i);
         G.revel=PREGUNTAS[i].r.map(()=>false); G.taches=0; G.banco=0; G.mult=multDe(i, G.usadas.length-1);
@@ -1372,7 +1509,7 @@ function iniciarTV(solicitada){
     $('#tablero').classList.toggle('oculto', enDR); $('#dr-tv').classList.toggle('oculto', !enDR);
     if (enDR) { $('#preg').innerHTML = '<small>Ronda final</small>💰 Dinero Rápido'; pintarDR(); }
     else {
-      $('#preg').innerHTML = G.qi>=0 ? `<small>Pregunta ${G.usadas.length} · ${nombreMult(G.mult)}</small>${esc(P.pregunta)}` : '<small>100 personas dijeron…</small>¡Bienvenidos!';
+      $('#preg').innerHTML = G.qi>=0 ? `<small>${esc(P.categoria)} · Pregunta ${G.usadas.length} · ${nombreMult(G.mult)}</small>${esc(P.pregunta)}` : '<small>100 personas dijeron…</small>¡Bienvenidos!';
       const n = P.n, filas = Math.max(1, Math.ceil(Math.max(n,1)/2)), tot = filas*2;
       const tb=$('#tablero');
       const clave=JSON.stringify([G.qi,P.revel,n]);
@@ -1469,7 +1606,7 @@ function iniciarTV(solicitada){
         <div class="col-fam b"><h3 id="lf1"></h3><ul id="ll1"></ul></div>
         <div class="col-fam reglas-tv"><h3>📜 Cómo se juega</h3>${reglasHTML()}</div>
         <div style="grid-column:1/-1;display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
-          <button class="btn" id="l-invitar">Invitar a distancia</button><button class="btn gris" id="l-ed">📝 Editar preguntas</button>
+          <button class="btn oro" id="l-temas"></button><button class="btn" id="l-invitar">Invitar a distancia</button><button class="btn gris" id="l-ed">📝 Editar preguntas</button>
           <button class="btn oro" id="l-cond">🎤 Conectar conductor</button>
           <button class="btn verde" id="l-ini">▶ Empezar juego</button>
         </div>
@@ -1478,10 +1615,13 @@ function iniciarTV(solicitada){
       try { new QRCode($('#qr-l'), {text:linkJugador(), width:400, height:400, colorDark:'#0b1a2e', colorLight:'#fff8ec', correctLevel:QRCode.CorrectLevel.M}); } catch(e){}
       $('#l-cond').onclick = abrirConductor;
       $('#l-ed').onclick = abrirEditor;
+      $('#l-temas').onclick=()=>elegirTemas(datosTemas(),accion);
       $('#l-invitar').onclick=()=>invitar(codigo);
       $('#l-ini').onclick = () => accion({a:'siguiente'});
       estadoCon(textoCon, conMal);
     }
+    $('#l-temas').textContent='Categorías · '+resumenTemas(datosTemas().temas);
+    $('#l-ini').disabled=sigPregunta()<0;
     $('#lf0').textContent = G.equipos[0].nombre; $('#lf1').textContent = G.equipos[1].nombre;
     $('#ll0').innerHTML = lis(P.fams[0]); $('#ll1').innerHTML = lis(P.fams[1]);
   }
@@ -1518,7 +1658,7 @@ function iniciarTV(solicitada){
     const v=$('#velo-modal'); v.classList.remove('fiesta'); v.classList.remove('oculto');
     v.innerHTML = `<div class="modal-cond" style="display:flex;flex-direction:column;gap:12px">
       <h2>⚙️ Opciones</h2>
-      <button class="btn oro" id="m-editor">📝 Editar preguntas</button>
+      <button class="btn oro" id="m-temas">Cambiar categorías</button><button class="btn oro" id="m-editor">📝 Editar preguntas</button>
       <button class="btn verde" id="m-lobby">👥 Ver lista de jugadores / QR</button>
       <button class="btn verde" id="m-voz">${voz ? '🗣️ Voz: encendida' : '🤐 Voz: apagada'}</button>
       <button class="btn verde" id="m-final">🏆 Pantalla de campeones</button>
@@ -1527,6 +1667,7 @@ function iniciarTV(solicitada){
       <button class="btn" id="m-cerrar">Cerrar</button>
       <p class="ayuda">Teclado: <kbd>N</kbd> siguiente · <kbd>1</kbd>–<kbd>8</kbd> voltear · <kbd>X</kbd> no está (tache) · <kbd>A</kbd>/<kbd>B</kbd> quién presionó · <kbd>J</kbd> jugar · <kbd>P</kbd> pasar · <kbd>R</kbd> mostrar resto · <kbd>C</kbd> conteo · <kbd>L</kbd> leer pregunta · haz clic en el nombre de una familia para cambiarlo</p></div>`;
     $('#m-cerrar').onclick = () => v.classList.add('oculto');
+    $('#m-temas').onclick=()=>{v.classList.add('oculto');elegirTemas(datosTemas(),accion)};
     $('#m-editor').onclick = () => { v.classList.add('oculto'); abrirEditor(); };
     $('#m-voz').onclick = () => { voz=!voz; difundirCond(); store.set('cn-voz', voz?'1':'0'); $('#m-voz').textContent = voz ? '🗣️ Voz: encendida' : '🤐 Voz: apagada'; if (voz) hablar('¡Hola! Yo leeré las preguntas.'); else try{ speechSynthesis.cancel(); }catch(e){} };
     $('#m-final').onclick = () => { v.classList.add('oculto'); accion({a:'final'}); };
@@ -1551,13 +1692,13 @@ function iniciarTV(solicitada){
   }
   function guardarBanco(q,d,id){
     if(id!==versionBanco)return 'Las preguntas cambiaron en otra pantalla. Vuelve a abrir el editor.';
-    const valida=x=>x && typeof x.p==='string' && x.p.trim() && x.p.length<=120 && (!x.x||[1,2,3].includes(x.x)) && Array.isArray(x.r)&&x.r.length>=2&&x.r.length<=8&&x.r.every(r=>Array.isArray(r)&&typeof r[0]==='string'&&r[0].trim()&&r[0].length<=40&&Number.isInteger(r[1])&&r[1]>=0&&r[1]<=100);
+    const valida=x=>x && (x.cat==null||typeof x.cat==='string'&&x.cat.length<=32) && typeof x.p==='string' && x.p.trim() && x.p.length<=120 && (!x.x||[1,2,3].includes(x.x)) && Array.isArray(x.r)&&x.r.length>=2&&x.r.length<=8&&x.r.every(r=>Array.isArray(r)&&typeof r[0]==='string'&&r[0].trim()&&r[0].length<=40&&Number.isInteger(r[1])&&r[1]>=0&&r[1]<=100);
     if(!Array.isArray(q)||!q.length||!Array.isArray(d)||d.length!==5||![...q,...d].every(valida))return 'Revisa el texto y los puntos de las preguntas.';
-    const igual=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    const igual=(a,b)=>a&&b&&JSON.stringify([a.p,a.r,a.x,a.cat])===JSON.stringify([b.p,b.r,b.x,b.cat]);
     if(G.usadas.some(i=>!igual(q[i],PREGUNTAS[i])))return 'Evita cambiar o mover preguntas ya jugadas. Puedes editar las que faltan o reiniciar la partida desde Ajustes.';
-    if(G.dr&&!igual(d,DINERO_RAPIDO))return 'Termina Dinero Rápido antes de editar sus preguntas.';
+    if(G.dr&&JSON.stringify(d)!==JSON.stringify(DINERO_RAPIDO))return 'Termina Dinero Rápido antes de editar sus preguntas.';
     try{localStorage.setItem(llave('preguntas'),JSON.stringify({q,d}))}catch{return 'No se pudo guardar en la TV. Revisa el almacenamiento.'}
-    PREGUNTAS=q; DINERO_RAPIDO=d; versionBanco=azar();guardar();pintar();difundir();
+    PREGUNTAS=q; DINERO_RAPIDO=d; validarTemas();versionBanco=azar();guardar();pintar();difundir();
     return '';
   }
   document.querySelectorAll('[data-ren]').forEach(el => el.onclick = () => { const eq=+el.dataset.ren; const n=prompt('Nombre de la familia', G.equipos[eq].nombre); if (n) accion({a:'nombre', eq, nombre:n}); });
@@ -1765,7 +1906,7 @@ function iniciarMovil(rol, codigoIni){
   function verTablero(antes){
     const s=S,d=s.dr,fam=e=>esc(s.equipos[e].nombre);
     const juega=s.quien?.nombre||s.equipos[s.fase==='robo'?1-s.turno:s.fase==='enf_resp'?s.enfContesta:s.turno]?.nombre||'';
-    let titulo=esc(s.pregunta),pie='',contenido=filasPublicas(s);
+    let titulo=esc(s.categoria)+' · '+esc(s.pregunta),pie='',contenido=filasPublicas(s);
     if(s.final){titulo='¡Felices fiestas!';contenido='';pie='🏆 '+fam(s.equipos[0].pts>=s.equipos[1].pts?0:1)}
     else if(s.fase==='lobby'){
       titulo='100 Navideños Dijeron';
@@ -1869,7 +2010,7 @@ function iniciarMovil(rol, codigoIni){
     mw.innerHTML = `
       <div><span class="chip" style="background:${yo.eq===0?'var(--rojo)':'var(--verde)'}">${s.soyLider?'👑 ':''}${esc(yo.nombre)} · ${fam(yo.eq)}</span></div>
       <div class="marcador"><div class="a ${yo.eq===0?'yo':''}">${fam(0)}<b>${s.equipos[0].pts}</b></div><div class="b ${yo.eq===1?'yo':''}">${fam(1)}<b>${s.equipos[1].pts}</b></div></div>
-      ${s.qi>=0 && s.fase!=='dr' && s.fase!=='lobby' ? `<div class="tarjeta"><div class="sub">Pregunta · ${nombreMult(s.mult)}</div><div style="font-weight:900;font-size:20px">${esc(s.pregunta)}</div></div>` : ''}
+      ${s.qi>=0 && s.fase!=='dr' && s.fase!=='lobby' ? `<div class="tarjeta"><div class="sub">${esc(s.categoria)} · ${nombreMult(s.mult)}</div><div style="font-weight:900;font-size:20px">${esc(s.pregunta)}</div></div>` : ''}
       ${s.msCuenta>0?`<div id="reloj-jugador" role="timer"><span>${s.puedeTexto?'¡Tu turno!':'Tiempo para responder'}</span><b></b></div>`:''}
       ${s.fase==='juego'&&s.taches===2?`<div class="riesgo">¡Dos taches! Si fallan, ${fam(1-s.turno)} puede robar ${s.banco} puntos.</div>`:''}
       ${cuerpo}
@@ -1961,6 +2102,7 @@ function iniciarMovil(rol, codigoIni){
     ajustes.innerHTML=`<form id="preferencias">
       <div class="cab"><h2>Ajustes del juego</h2><button type="button" id="salir">Cerrar</button></div>
       <button type="button" id="invitar-mando">Invitar a distancia</button>
+      <button type="button" id="aj-temas">Categorías de preguntas</button>
       <button type="button" id="preguntas">Editar preguntas y respuestas</button>
       <h3>Tiempo en segundos</h3>
       ${['Cara a cara','Turno normal','Robo','Dinero Rápido · 1','Dinero Rápido · 2'].map((n,i)=>`<label>${n}<input type="number" inputmode="numeric" required min="1" max="180" value="${o.tiempos[i]}"></label>`).join('')}
@@ -1980,6 +2122,7 @@ function iniciarMovil(rol, codigoIni){
     $('#invitar-mando').onclick=()=>{ajustes.close();invitar(codigo)};
     $('#salir').onclick=()=>ajustes.close();
     $('#oir').onclick=()=>pedir({t:'probar',nombre:$('#voces').value});
+    $('#aj-temas').onclick=()=>{ajustes.close();elegirTemas(S,m=>acc(m.a,m))};
     $('#preguntas').onclick=()=>pedir({t:'banco'});
     ajustes.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{
       const a=b.dataset.op;
@@ -2009,7 +2152,7 @@ function iniciarMovil(rol, codigoIni){
             ${l.length ? l.map(j=>`<div class="ajuste" style="grid-template-columns:1fr auto auto"><span>${j.lider?'👑 ':''}${esc(j.n)}${j.on?'':' 💤'}</span>
               <button data-lid="${esc(j.pid)}" title="Hacer líder">${j.lider?'👑 Líder':'👑'}</button><button data-cf="${esc(j.pid)}" title="Cambiar de familia">⇄</button></div>`).join('') : '<div class="sub">Nadie todavía</div>'}
           </div>`).join('') + `<div class="sub">👑 = hacer líder · ⇄ = pasar a la otra familia</div>
-          <button class="btn verde" data-a="siguiente">▶ Empezar pregunta</button>
+          <button class="btn verde" data-a="siguiente" ${s.siguiente?'':'disabled'}>▶ Empezar pregunta</button>
           <button class="btn gris" data-a="mezclar" aria-pressed="${!!s.mezcla}">Mezclar preguntas · ${s.mezcla?'Sí':'No'}</button>`; break;
       case 'enf': fase = `1️⃣ CARA A CARA — lee la pregunta en voz alta. Pasan <b>${esc(s.reps[0]||fam(0))}</b> y <b>${esc(s.reps[1]||fam(1))}</b>. Espera a que alguien presione el botón.`;
         botones = `<div class="sub">¿No tienen celular? Marca qué familia presionó primero:</div><div class="fila-btn"><button class="btn" data-a="buzzManual" data-eq="0">${fam(0)}</button><button class="btn verde" data-a="buzzManual" data-eq="1">${fam(1)}</button></div>`; break;
@@ -2024,7 +2167,7 @@ function iniciarMovil(rol, codigoIni){
           ${s.espera.total?s.espera.listos+' de '+s.espera.total+' listos':'Sin celulares conectados'}
           ${[0,1].map(eq=>{const grupo=s.confirmaciones.filter(j=>j.eq===eq);return grupo.length?`<small><b>${fam(eq)}</b> · ${grupo.map(j=>(j.ok?'✓ ':'… ')+esc(j.nombre)).join(' · ')}</small>`:''}).join('')}
           <button class="btn gris" data-a="preguntarListos">Repetir anuncio</button></div>`:''}
-          ${s.siguiente?`<button class="btn verde" data-a="siguiente">▶ Siguiente pregunta</button>`:'<div class="sub">Ya no hay más preguntas en la lista.</div>'}
+          ${s.siguiente?`<button class="btn verde" data-a="siguiente">▶ Siguiente pregunta</button>`:'<div class="sub">Elige otra categoría para continuar.</div>'}
           <button class="btn ${s.campeon!==null?'':'gris'}" id="ir-dr">💰 Ir al Dinero Rápido</button>
           <button class="btn gris" data-a="final">🏆 ${s.final?'Quitar':'Mostrar'} pantalla de campeones</button>`; break;
       case 'dr': return pintarCondDR();
@@ -2036,10 +2179,11 @@ function iniciarMovil(rol, codigoIni){
     mw.innerHTML = `
       <div class="barra">${botonAjustes}<span>Sala ${esc(codigo)}</span><span class="estado-con" id="ec"></span></div>
       <div class="marcador"><div class="a">${fam(0)}<b>${s.equipos[0].pts}</b></div><div class="b">${fam(1)}<b>${s.equipos[1].pts}</b></div></div>
-      ${s.qi>=0 && s.fase!=='lobby' ? `<div class="tarjeta"><div class="sub">Pregunta ${s.ronda||s.qi+1} · ${nombreMult(s.mult)} · en juego: <b>${s.banco}</b></div><div style="font-weight:900;font-size:21px">${esc(s.pregunta)}</div></div>` : ''}
+      ${s.qi>=0 && s.fase!=='lobby' ? `<div class="tarjeta"><div class="sub">${esc(s.categoria)} · Pregunta ${s.ronda||s.qi+1} · ${nombreMult(s.mult)} · en juego: <b>${s.banco}</b></div><div style="font-weight:900;font-size:21px">${esc(s.pregunta)}</div></div>` : ''}
       <div class="c-fase">${fase}</div>
       ${s.dice && califica ? `<div class="c-dice" role="status"><small>${esc(s.dice.nombre)} · ${fam(s.dice.eq)}</small><strong>${esc(s.dice.texto)}</strong>${s.sug>=0&&!s.revel[s.sug]?`<span>Posible coincidencia · #${s.sug+1} ${esc(s.respuestas[s.sug].txt)}</span>`:''}</div>` : ''}
       ${s.deshacer?`<button class="volver" data-a="deshacer">↶ Deshacer ${esc(s.deshacer)}</button>`:''}
+      ${['lobby','fin'].includes(s.fase)?`<button id="c-temas" class="btn oro">Categorías · ${esc(resumenTemas(s.temas))}</button>`:''}
       ${accionArriba?botones:''}
       ${califica ? `<div class="c-resp">${resp}</div>
         <div class="pie-mando">
@@ -2068,7 +2212,13 @@ function iniciarMovil(rol, codigoIni){
     mw.querySelectorAll('[data-lid]').forEach(b => b.onclick = () => acc('hacerLider', {pid:b.dataset.lid}));
     mw.querySelectorAll('[data-cf]').forEach(b => b.onclick = () => acc('cambiarFam', {pid:b.dataset.cf}));
     mw.querySelectorAll('[data-ren]').forEach(b => b.onclick = () => { const e=+b.dataset.ren; const n=prompt('Nombre de la familia', s.equipos[e].nombre); if (n) acc('nombre', {eq:e, nombre:n}); });
-    const sal = $('#saltar'); if (sal) sal.onclick = () => { const L = s.lista||[]; const lista = L.map((p,i)=>(i+1)+'. '+p+((s.usadas||[]).includes(i)?' ✓':'')).join('\n'); const n = parseInt(prompt('¿Qué número de pregunta? (✓ = ya salió)\n\n'+lista),10); if (n>=1 && n<=L.length) acc('siguiente',{qi:n-1}); };
+    if($('#c-temas'))$('#c-temas').onclick=()=>elegirTemas(s,m=>acc(m.a,m));
+    const sal=$('#saltar');if(sal)sal.onclick=()=>{
+      const L=s.lista||[];
+      if(!L.length)return elegirTemas(s,m=>acc(m.a,m));
+      const n=Number(prompt('Elige una pregunta sin jugar\n\n'+L.map((x,i)=>(i+1)+'. '+x.c+' · '+x.p).join('\n')));
+      if(L[n-1])acc('siguiente',{qi:L[n-1].i});
+    };
     const ir = $('#ir-dr'); if (ir) ir.onclick = () => {
       const n1 = prompt('Nombre del primer jugador del Dinero Rápido'); if (n1===null) return;
       const n2 = prompt('Nombre del segundo jugador (este espera sin oír)'); if (n2===null) return;
