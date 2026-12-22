@@ -785,6 +785,25 @@ button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset
 .mando #segundos:after{content:'';position:absolute;bottom:0;left:0;width:var(--tiempo);height:4px;background:#51e5cd}
 #mw.mando #segundos.urgente{background:#ffc760;color:#2e1722}
 #mw .c-resp button{scroll-margin-bottom:155px}
+.c-captura{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;background:#102d49;border:1px solid #5d809b;border-radius:13px;padding:10px}
+.c-captura p{font-size:13px;line-height:1.3;color:#dbe8f2;text-align:left;margin:0}
+.c-captura p b{display:block;color:#ffe09c;font-size:15px}
+.c-captura>button{font-size:14px;min-height:44px;padding:8px 12px}
+.c-editar-texto{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px}
+.c-editar-texto button{padding:8px 10px!important;font-size:13px!important;min-height:36px}
+.captura-pres{width:min(94vw,460px);padding:18px;overflow:auto}
+.captura-pres h2{font-size:24px}
+.captura-pres p{font-size:14px;line-height:1.4}
+.captura-pres label{margin-top:10px}
+.captura-pres textarea{resize:vertical;width:100%;min-height:80px;max-height:160px;border:2px solid #f2d389;background:#fff9eb;color:#132b40;font:inherit;font-size:19px;border-radius:12px;padding:12px;margin:8px 0}
+.captura-pres .captura-texto{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.captura-pres .captura-texto small{color:#d6e5ed}
+.captura-pres .captura-acciones{display:grid;gap:8px}
+.captura-pres .captura-acciones .btn{margin:0;width:100%;min-height:48px}
+.captura-pres .captura-estado{min-height:1.4em;color:#ffe3a6;font-size:13px}
+.captura-pres .voz-captura.escuchando{background:#a02c47;color:#fff}
+.captura-pres .captura-acciones .btn:disabled{opacity:.5}
+
 @media(max-width:365px){#mw:not(.visor){padding-inline:10px}.mando .barra{gap:4px}.mando .barra .estado-con{font-size:12px}.preg-m h2{font-size:18px}}
 .casilla.popular.rev .atras{background:linear-gradient(135deg,#fff8b6,#ffc45d);border:2px solid #fff4be;box-shadow:0 0 20px #ffc54669}
 .casilla.popular.nueva .atras{animation:destello .85s ease-out}
@@ -1590,6 +1609,7 @@ function iniciarTV(solicitada,presencial=false){
   function contar(nuevo=true,forzado=false){
     if(!enRespuesta()||G.dice)return;
     if(nuevo){idTurno=azar();ideas.clear();G.autor=null;G.demora=null}
+    if(!nuevo&&forzado){G.demora=null;G.autor=null}
     G.totalMs=duracion()*1000;
     G.cuenta=G.presencial&&G.relojManual&&!forzado?null:Date.now()+G.totalMs;
   }
@@ -1910,7 +1930,7 @@ function iniciarTV(solicitada,presencial=false){
     const sugerida=sugerencia();s.sug=sugerida?.i??-1;s.motivo=sugerida?.motivo;
     s.archivo=historialLocal().filter(p=>p.codigo===codigo);
     s.opciones={tiempos,voz,sonido,audio:{efectos:vSfx,voz:vVoz,musica:vMusica,activa:musica},preferida,voces:voces().map(v=>v.name),actual:vozES?.name||'Voz del sistema',seg:duracion(),sintesis:!!window.speechSynthesis};
-    s.revision=revision;
+    s.revision=revision;s.turnoId=idTurno;
     s.deshacer=historial.at(-1)?.nombre || '';
     s.msCuenta=Math.max(0,(G.cuenta||0)-Date.now());
     if(s.espera)s.confirmaciones=[...jugadores].filter(([,j])=>j.online).map(([p,j])=>({nombre:j.nombre,eq:j.eq,ok:G.preparar.ids.includes(p)}));
@@ -2075,7 +2095,8 @@ function iniciarTV(solicitada,presencial=false){
     if(typeof m.a!=='string')return;
     if(m.a.startsWith('dr_')&&m.a!=='dr_iniciar'&&(G.fase!=='dr'||!G.dr))return;
     if(m.revision!=null && m.revision!==revision){ difundirCond(); return; }
-    if(!m.automatico && ['tache','revelar','cuenta','detener'].includes(m.a) && vencer())return;
+    if((m.a==='respuestaPres'||m.a==='retirarRespuestaPres'||m.a==='detener'&&m.turnoId!=null)&&(!enRespuesta()||m.turnoId!==idTurno||((m.a!=='detener')&&!G.presencial))){difundirCond();return}
+    if(!m.automatico && ['tache','revelar','cuenta','detener','respuestaPres','retirarRespuestaPres'].includes(m.a) && vencer())return;
     const nombre=m.automatico?'tiempo agotado':corregibles.get(m.a);
     const antes=nombre && G.fase!=='dr' ? JSON.stringify(G) : null;
     if(m.a==='deshacer'){
@@ -2128,7 +2149,21 @@ function iniciarTV(solicitada,presencial=false){
         prepararDuelo();leerPregunta(true);
         break; }
       case 'leer': { if (G.fase==='dr') hablar('¡Dinero Rápido!'); else leerPregunta(); break; }
-      case 'detener': G.cuenta=null;break;
+      case 'detener': {
+        if(G.presencial&&G.cuenta&&enRespuesta()&&!G.dice){G.demora=Math.max(0,G.totalMs-(G.cuenta-Date.now()));G.autor=G.quien}
+        G.cuenta=null;break; }
+      case 'respuestaPres': {
+        if(!G.presencial||!enRespuesta())return;
+        const texto=limpio(m.texto,60);if(!texto)return;
+        const eq=G.fase==='enf_resp'?G.enf?.contesta:G.fase==='robo'?1-G.turno:G.turno;
+        if(eq!==0&&eq!==1)return;
+        if(G.cuenta)G.demora=Math.max(0,G.totalMs-(G.cuenta-Date.now()));
+        G.autor=G.quien;G.cuenta=null;G.dice={eq,nombre:nombreDe(G.quien)||G.equipos[eq].nombre,texto};revision++;sfx.tic();break;
+      }
+      case 'retirarRespuestaPres': {
+        if(!G.presencial||!enRespuesta()||!G.dice)return;
+        G.dice=null;revision++;break;
+      }
       case 'cuenta': { contar(false,true); sfx.tic(); break; }
       case 'final': { G.final = !G.final; if (G.final) { sfx.jingle(); confeti(500); const gan=G.campeon; hablar(`¡Felices fiestas! Los campeones son ${G.equipos[gan].nombre}`, {demora:2500}); } break; }
       case 'buzzManual': {
@@ -2797,6 +2832,70 @@ function iniciarMovil(rol, codigoIni){
   window.addEventListener('online',recuperar);
   window.addEventListener('pageshow',e=>{if(e.persisted)recuperar()});
 
+  let capturaPresUI=null;
+  function actualizarCapturaPres(){
+    const c=capturaPresUI;if(!c||!S)return;
+    if(!S.presencial||S.turnoId!==c.id||S.pausa||!['enf_resp','juego','robo'].includes(S.fase)){c.d.close();return}
+    if(c.enviada&&S.dice?.texto===c.enviada){c.d.close();return}
+    c.actualizar();
+  }
+  function abrirCapturaPres(){
+    if(!S?.presencial||!['enf_resp','juego','robo'].includes(S.fase)||S.pausa||!S.turnoId)return;
+    if(capturaPresUI?.d.open)return;
+    const id=S.turnoId,eq=S.fase==='robo'?1-S.turno:S.fase==='enf_resp'?S.enfContesta:S.turno;
+    const d=document.createElement('dialog');d.className='invitar captura-pres';
+    const inicial=S.dice?.texto||'';
+    d.innerHTML='<h2>Respuesta de '+esc(S.quien?.nombre||S.equipos[eq]?.nombre||'la familia')+'</h2><p>Registra lo que acaba de decir. El tablero sugiere una coincidencia; tú decides si cuenta.</p><label for="pres-dictado">Respuesta</label><textarea id="pres-dictado" maxlength="60" rows="3" placeholder="Escribe o dicta lo que respondió…">'+esc(inicial)+'</textarea><div class="captura-texto"><small>Máximo 60 caracteres</small><small class="captura-longitud"></small></div><p class="captura-estado" role="status"></p><div class="captura-acciones">'+(Reconocimiento?'<button type="button" class="btn oro voz-captura">🎙 Dictar respuesta</button>':'<p>También puedes usar el micrófono del teclado.</p>')+'<button class="btn gris captura-detener" type="button" hidden>Detener reloj</button><button type="button" class="btn verde captura-confirmar" disabled>Mostrar respuesta</button><button type="button" class="btn gris captura-cerrar">Cerrar sin registrar</button></div>';
+    document.body.append(d);
+    const tx=d.querySelector('textarea'),mic=d.querySelector('.voz-captura'),confirmar=d.querySelector('.captura-confirmar'),estado=d.querySelector('.captura-estado'),detener=d.querySelector('.captura-detener');
+    let escucha=null,esperando=null,cerrado=false;
+    const c=capturaPresUI={d,id,enviada:null,actualizar:()=>{
+      if(cerrado)return;
+      d.querySelector('.captura-longitud').textContent=tx.value.length+'/60';
+      detener.hidden=!S.cuenta;
+      if(!S.cuenta&&estado.textContent==='Deteniendo el reloj…')estado.textContent='Reloj detenido. Ya puedes registrar la respuesta.';
+      confirmar.disabled=!!S.cuenta||!limpio(tx.value,60)||!!c.enviada||!!escucha;
+      if(mic)mic.disabled=!!S.cuenta||!!c.enviada;
+    }};
+    function pararMicro(){
+      const r=escucha;escucha=null;
+      try{r?.abort()}catch{}
+      if(mic){mic.classList.remove('escuchando');mic.textContent='🎙 Dictar respuesta'}
+    }
+    d.addEventListener('close',()=>{cerrado=true;clearTimeout(esperando);pararMicro();if(capturaPresUI===c)capturaPresUI=null;window.removeEventListener('pagehide',cerrar);d.remove()},{once:true});
+    function cerrar(){if(d.open)d.close()}
+    window.addEventListener('pagehide',cerrar,{once:true});
+    d.querySelector('.captura-cerrar').onclick=cerrar;
+    detener.onclick=()=>{
+      if(S.turnoId!==id)return cerrar();
+      estado.textContent=enviar({t:'acc',a:'detener',turnoId:id,revision:S.revision})?'Deteniendo el reloj…':'Sin conexión al tablero. Reintenta.';
+    };
+    tx.oninput=c.actualizar;
+    if(mic)mic.onclick=()=>{
+      if(escucha){try{escucha.stop()}catch{}return}
+      if(S.cuenta||c.enviada||S.turnoId!==id)return;
+      try{
+        const r=escucha=new Reconocimiento();r.lang='es-MX';r.interimResults=true;r.continuous=false;
+        const vigente=()=>!cerrado&&escucha===r&&S.turnoId===id;
+        mic.classList.add('escuchando');mic.textContent='■ Terminar dictado';estado.textContent='Escuchando…';
+        c.actualizar();
+        r.onresult=e=>{if(!vigente())return;const res=e.results[e.resultIndex||0];if(res?.[0])tx.value=limpio(res[0].transcript,60);c.actualizar()};
+        r.onerror=e=>{if(!vigente())return;pararMicro();estado.textContent=e.error==='not-allowed'?'Permite el micrófono o escribe la respuesta.':'No se pudo dictar. Escribe o vuelve a intentar.';c.actualizar()};
+        r.onend=()=>{if(!vigente())return;pararMicro();estado.textContent='Revisa el texto y toca Mostrar respuesta.';c.actualizar()};
+        r.start();
+      }catch(e){pararMicro();estado.textContent='No se pudo iniciar el micrófono. También puedes escribir.';c.actualizar()}
+    };
+    confirmar.onclick=()=>{
+      const texto=limpio(tx.value,60);
+      if(!texto||S.turnoId!==id||S.cuenta||c.enviada||escucha)return;
+      if(!enviar({t:'acc',a:'respuestaPres',texto,turnoId:id,revision:S.revision})){estado.textContent='Sin conexión. Intenta nuevamente.';return}
+      c.enviada=texto;estado.textContent='Enviando al tablero…';c.actualizar();
+      esperando=setTimeout(()=>{if(!cerrado){c.enviada=null;estado.textContent='No se recibió confirmación. Verifica la conexión y reintenta.';c.actualizar()}},3000)
+    };
+    d.showModal();c.actualizar();
+    if(S.cuenta)detener.click();else estado.textContent=inicial?'Corrige el texto antes de mostrarlo.':'Reloj detenido. Ya puedes registrar la respuesta.';
+  }
+
   function recibir(m){
     if (!m||typeof m!=='object') return;
     if (m.t==='pinmal') { clearTimeout(reintento); try{conn.close();}catch(e){} conn=null; pin=''; store.set('cn-pin-c:'+codigo,''); registro(); $('#r-err').textContent='PIN incorrecto'; return; }
@@ -2820,6 +2919,7 @@ function iniciarMovil(rol, codigoIni){
     const firma=st=>JSON.stringify({...st,msCuenta:0,dr:st.dr?{...st.dr,restante:st.dr.restante==null?null:1}:null});
     const igual=antes&&mismaConn&&firma(antes)===firma(m);
     S = m; recibido = Date.now();
+    if(rol==='conductor')actualizarCapturaPres();
     if(igual){if(pendiente)reenviarTexto();return}
     const nav=document.querySelector('.nav-inicio');
     if(!nav.querySelector('.controles-partida')){
@@ -3104,7 +3204,7 @@ function iniciarMovil(rol, codigoIni){
     const el=$('#segundos');
     if(!el)return;
     const seg=Math.max(0,Math.ceil(((S.msCuenta||0)-(Date.now()-recibido))/1000));
-    el.textContent=seg ? seg+' s · Reiniciar' : 'Contar '+(S.opciones?.seg||15)+' s';
+    el.textContent=S.dice?'Respuesta registrada':seg ? seg+' s · Reiniciar' : 'Contar '+(S.opciones?.seg||15)+' s';
     el.classList.toggle('urgente',seg>0 && seg<=3);
     el.style.setProperty('--tiempo',Math.min(100,100*seg/(S.opciones?.seg||15))+'%');
   }
@@ -3161,14 +3261,15 @@ function iniciarMovil(rol, codigoIni){
       <div class="marcador"><div class="a">${fam(0)}<b>${s.equipos[0].pts}</b></div><div class="b">${fam(1)}<b>${s.equipos[1].pts}</b></div></div>
       ${s.qi>=0 && s.fase!=='lobby' ? preguntaMovil(s) : ''}
       <div class="c-fase">${califica&&s.dice?(s.fase==='robo'?'Robo · Una oportunidad':'Revisa la respuesta') : fase}</div>
-      ${s.dice && califica ? `<div class="c-dice" role="status"><small>${esc(s.dice.nombre)} · ${fam(s.dice.eq)}</small><strong>${esc(s.dice.texto)}</strong>${s.sug>=0?`<span>${esc(s.motivo)}</span>${!s.revel[s.sug]?'<button type="button" id="aceptar-sugerencia">Revelar #'+(s.sug+1)+' · '+esc(s.respuestas[s.sug].txt)+'</button>':''}`:''}</div>` : ''}
+      ${s.dice && califica ? `<div class="c-dice" role="status"><small>${esc(s.dice.nombre)} · ${fam(s.dice.eq)}</small><strong>${esc(s.dice.texto)}</strong>${s.sug>=0?`<span>${esc(s.motivo)}</span>${!s.revel[s.sug]?'<button type="button" id="aceptar-sugerencia">Revelar #'+(s.sug+1)+' · '+esc(s.respuestas[s.sug].txt)+'</button>':''}`:''}${s.presencial?'<div class="c-editar-texto"><button type="button" id="capturar-pres">✎ Editar texto</button><button type="button" id="retirar-pres">Quitar texto</button></div>':''}</div>` : ''}
       ${s.deshacer?`<button class="volver" data-a="deshacer">↶ Deshacer ${esc(s.deshacer)}</button>`:''}
       ${['lobby','fin'].includes(s.fase)?`<button id="c-temas" class="btn oro">Categorías · ${esc(resumenTemas(s.temas))}</button>`:''}
       ${accionArriba?botones:''}
+      ${califica&&s.presencial&&!s.dice?`<div class="c-captura"><p><b>¿Ya respondió?</b>Captura lo que dijo o elige directamente una respuesta.</p><button class="btn oro" id="capturar-pres">🎙 Registrar</button></div>`:''}
       ${califica ? `<div class="c-resp">${resp}</div>
         <div class="pie-mando">
         <button class="btn" data-a="tache">✕ No está en el tablero</button>
-        <div class="fila-btn"><button class="btn gris" id="segundos" data-a="cuenta">Contar</button>${s.cuenta?'<button class="btn gris" data-a="detener">'+(s.presencial?'Ya respondió':'Detener')+'</button>':''}<button class="btn gris" data-a="leer">Leer pregunta</button></div></div>`
+        <div class="fila-btn"><button class="btn gris" id="segundos" data-a="cuenta" ${s.dice?'disabled':''}>Contar</button>${s.cuenta?'<button class="btn gris" data-a="detener">'+(s.presencial?'Ya respondió':'Detener')+'</button>':''}<button class="btn gris" data-a="leer">Leer pregunta</button></div></div>`
       : enJuego ? `<div class="c-sec">${s.fase==='fin'?'Toca para voltear las que faltaron':'Respuestas (solo tú las ves)'}</div><div class="c-resp">${resp}</div>
         ${s.fase==='enf' ? `<button class="btn gris" data-a="leer">🗣️ Leer pregunta</button>` : ''}` : ''}
       ${accionArriba?'':botones}
@@ -3186,6 +3287,8 @@ function iniciarMovil(rol, codigoIni){
       if(s.fase==='lobby')actualizarRegistro(s);else if(registroPres?.d.open)registroPres.d.close();
       if($('#c-roster'))$('#c-roster').onclick=()=>abrirRegistro(s,m=>acc(m.a,m),fotoConductor,()=>!!clavePrivada,soloLocal?k=>{try{return JSON.parse(store.get('tv:'+codigo+':fotos')||'{}')[k]}catch{return null}}:null);
     }
+    if($('#capturar-pres'))$('#capturar-pres').onclick=abrirCapturaPres;
+    if($('#retirar-pres'))$('#retirar-pres').onclick=()=>acc('retirarRespuestaPres',{turnoId:s.turnoId});
     const aceptar=$('#aceptar-sugerencia');
     if(aceptar)aceptar.onclick=()=>{if(S?.revision===s.revision&&S.sug===s.sug)acc('revelar',{i:s.sug})};
     pintarCuenta();
