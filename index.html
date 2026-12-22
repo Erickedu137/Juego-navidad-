@@ -198,10 +198,19 @@ const NOMBRES_FAMILIAS = ["Familia Nochebuena", "Familia Rodolfo"];
   .herr{display:flex;gap:.6vw}
   .herr button{background:rgba(255,255,255,.08);border-radius:1vh;padding:.8vh 1vw;font-size:1.8vh;font-weight:700}
 
-  /* X gigantes */
-  #taches{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;gap:3vw;pointer-events:none}
-  #taches span{font-size:34vh;font-weight:900;color:#ff2a2a;text-shadow:0 0 40px rgba(255,0,0,.7),0 8px 0 #5c0714;animation:tache 1.3s ease-out forwards;font-family:Arial Black,Arial,sans-serif}
-  @keyframes tache{0%{transform:scale(2.4);opacity:0}15%{transform:scale(1);opacity:1}80%{opacity:1}100%{opacity:0}}
+  /* Eventos del tablero: el tache se muestra en grande antes de marcar el recuadro. */
+  #taches{position:fixed;inset:0;z-index:65;display:flex;align-items:center;justify-content:center;gap:clamp(4px,2.4vw,32px);pointer-events:none}
+  #taches:not(:empty){background:radial-gradient(ellipse at center,#240c1bd9,#06172b59 66%,transparent 90%)}
+  #taches span{font-size:min(48vh,26vw);font-weight:1000;color:#ff354f;-webkit-text-stroke:clamp(2px,.55vh,6px) #fff1d3;line-height:1;text-shadow:0 5px 0 #9b1530,0 0 32px #fb2549;animation:tache 1.25s ease-out forwards;font-family:Arial Black,Arial,sans-serif}
+  #taches[data-cantidad="1"] span{font-size:min(62vh,60vw)}
+  @keyframes tache{0%{transform:scale(.65);opacity:0}14%{transform:scale(1.07);opacity:1}24%,78%{transform:scale(1);opacity:1}100%{transform:scale(.72);opacity:0}}
+  #reloj-grande{position:fixed;right:clamp(12px,2.5vw,40px);bottom:clamp(16px,3vh,42px);z-index:55;display:grid;place-items:center;align-content:center;gap:2px;width:clamp(126px,min(32vh,29vw),300px);aspect-ratio:1;border-radius:50%;border:clamp(3px,.65vh,7px) solid #ffd16d;background:radial-gradient(circle,#213c51,#061525 76%);box-shadow:0 0 0 4px #091d30aa,0 0 38px #ffc95b70,0 9px 26px #0009;color:#fff4d4;pointer-events:none;font-variant-numeric:tabular-nums}
+  #reloj-grande[hidden]{display:none!important}
+  #reloj-grande b{font-size:clamp(62px,min(19vh,16vw),174px);line-height:.9;font-weight:1000;letter-spacing:-.065em}
+  #reloj-grande small{font-size:clamp(11px,2.1vh,21px);font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+  #reloj-grande.urgente{background:radial-gradient(circle,#b92640,#550a23 76%);border-color:#ff9a8b;box-shadow:0 0 0 4px #481124aa,0 0 38px #ff395e88,0 9px 26px #0009;color:#fff8ea}
+  @media(prefers-reduced-motion:reduce){#taches span{animation:none}}
+  .presentador-movil:not(.presentador-vista) #reloj-grande{display:none!important}
 
   /* Lobby y overlays de TV */
   .velo{position:fixed;inset:0;z-index:40;background:rgba(6,14,28,.92);display:flex;align-items:safe center;justify-content:center;padding:3vh 4vw;overflow:auto}
@@ -382,7 +391,7 @@ const NOMBRES_FAMILIAS = ["Familia Nochebuena", "Familia Rodolfo"];
     .herr button{font-size:20px;padding:8px 14px;border-radius:12px}
     .unete{font-size:14px;flex:1}
     .unete b{font-size:22px}
-    #taches span{font-size:42vw}
+    #taches span{font-size:min(27vw,48vh)}
     #cuenta{width:86px;height:86px;font-size:44px;bottom:16px;right:16px}
     #cuenta::before{inset:7px}
 
@@ -991,7 +1000,8 @@ body{--eq0-fondo:#97203e;--eq0-sombra:#490f28;--eq0-borde:#cc5267;--eq1-fondo:#0
 .tach-caja{display:grid;place-items:center;background:linear-gradient(135deg,#0a192b,#071323);width:clamp(38px,7vh,82px);height:clamp(38px,7vh,82px);border:2px solid #7b6849;box-shadow:inset 0 0 0 2px #1d3044;border-radius:clamp(6px,1vh,11px);font-family:Arial,sans-serif;font-weight:900;font-size:clamp(31px,5.9vh,70px);line-height:1;color:#fef1d5}
 .tach-caja.apagada{opacity:.32}
 .tach-caja.encendida{background:radial-gradient(ellipse at center,#c32743,#750e28);color:#fff1d8;border-color:#ff927f;box-shadow:inset 0 0 0 2px #f74a5b55,0 0 14px #ff365966;text-shadow:0 2px #4b0617}
-.tach-caja.golpe{animation:golpe-casilla .48s ease-out}
+.tach-caja.golpe{animation:golpe-casilla .42s ease-out}
+body.tache-en-curso .tach-caja.golpe{animation:none;background:linear-gradient(135deg,#0a192b,#071323);color:transparent;border-color:#7b6849;box-shadow:inset 0 0 0 2px #1d3044;text-shadow:none}
 @keyframes golpe-casilla{0%{transform:scale(.78);filter:brightness(2)}55%{transform:scale(1.07);filter:brightness(1.35)}100%{transform:none;filter:none}}
 .taches-panel.riesgo-taches{border-color:#ffd270;background:linear-gradient(110deg,#221c24,#584020,#211c2a)}
 .taches-panel.robo-taches{border-color:#ee6176;background:linear-gradient(115deg,#4c0b22,#72102f,#24152a)}
@@ -1192,6 +1202,8 @@ body{--eq0-fondo:#97203e;--eq0-sombra:#490f28;--eq0-borde:#cc5267;--eq1-fondo:#0
 <div id="velo-editor" class="velo oculto"></div>
 <canvas id="confeti"></canvas>
 
+<div id="reloj-grande" role="timer" aria-label="Tiempo restante" hidden><small>¡Tiempo!</small><b></b><small>Segundos</small></div>
+
 <!-- ============ CELULAR (jugador / conductor) ============ -->
 <section id="movil" class="capa oculto"><nav class="nav-inicio"><button type="button" class="volver-inicio" aria-label="Volver al inicio"><span aria-hidden="true">←</span> Inicio</button></nav><div class="movil-wrap" id="mw"></div></section>
 
@@ -1221,6 +1233,27 @@ function caraACara(s){
  const lado=i=>'<div class="lado"><small>'+esc(s.equipos[i].nombre)+'</small><strong>'+esc(s.reps[i]||('Equipo '+(i?'B':'A')))+'</strong></div>';
  return '<div class="duelo">'+lado(0)+'<div class="pulso '+(!s.salida?'ya':'')+'">'+(s.salida===4?'VS':s.salida||'¡YA!')+'</div>'+lado(1)+'</div>';
 }
+function relojGrande(ms){
+  const el=$('#reloj-grande'),seg=Math.ceil((ms||0)/1000),mostrar=seg>0&&seg<=10;
+  el.hidden=!mostrar;
+  if(mostrar){el.querySelector('b').textContent=seg;el.classList.toggle('urgente',seg<=3)}
+}
+let ultimoTachePantalla=null,temporizadorTachePantalla=null;
+function limpiarTachePantalla(){
+  clearTimeout(temporizadorTachePantalla);
+  $('#taches').replaceChildren();document.body.classList.remove('tache-en-curso');
+}
+function animarTachePantalla(evento){
+  if(!evento){limpiarTachePantalla();return}
+  if(evento.id===ultimoTachePantalla)return;
+  ultimoTachePantalla=evento.id;limpiarTachePantalla();
+  const el=$('#taches'),n=Math.max(1,Math.min(3,evento.n||1));
+  el.dataset.cantidad=n;
+  el.setAttribute('aria-label',n===1?'Respuesta incorrecta':n+' taches');
+  for(let i=0;i<n;i++){const x=document.createElement('span');x.textContent='✕';el.append(x)}
+  document.body.classList.add('tache-en-curso');
+  temporizadorTachePantalla=setTimeout(limpiarTachePantalla,1250);
+}
 function htmlTaches(s){
   const max=s.limite===1?1:3,cantidad=Math.max(0,Math.min(max,s.taches||0));
   const evento=s.tacheVisual&&s.tacheVisual.qi===s.qi?s.tacheVisual:null;
@@ -1228,7 +1261,7 @@ function htmlTaches(s){
   const visibles=cara?1:cantidad;
   const etiqueta=cara?'Cara a cara':evento?.tipo==='robo'?'Robo fallido':s.fase==='robo'?'¡Robo de puntos!':s.subita?'Muerte súbita':'Taches de ronda';
   const nota=cara?'Respuesta incorrecta':evento?.tipo==='robo'?'No acertaron':s.fase==='robo'?'Otra familia responde':cantidad+' de '+max;
-  return '<div class="tach-label"><b>'+etiqueta+'</b><small>'+nota+'</small></div><div class="tach-cajas" role="img" aria-label="'+(cara?'Respuesta incorrecta en cara a cara':cantidad+' de '+max+' taches')+'">'+[0,1,2].map(i=>'<div class="tach-caja '+(i>=max?'apagada ':'')+(i<visibles?'encendida ':'')+(evento&&i===visibles-1?'golpe':'')+'" aria-hidden="true">'+(i<visibles?'✕':'')+'</div>').join('')+'</div>';
+  return '<div class="tach-label"><b>'+etiqueta+'</b><small>'+nota+'</small></div><div class="tach-cajas" role="img" aria-label="'+(cara?'Respuesta incorrecta en cara a cara':cantidad+' de '+max+' taches')+'">'+[0,1,2].map(i=>'<div class="tach-caja '+(i>=max?'apagada ':'')+(i<visibles?'encendida ':'')+(evento&&['cara','ronda'].includes(evento.tipo)&&i===visibles-1?'golpe':'')+'" aria-hidden="true">'+(i<visibles?'✕':'')+'</div>').join('')+'</div>';
 }
 function momento(s){
  const robo=s.fase==='robo', equipo=esc(s.equipos[1-s.turno].nombre);
@@ -2303,11 +2336,11 @@ function iniciarTV(solicitada,presencial=false,presentador=false){
     el.innerHTML=htmlTaches({...p,tacheVisual:evento});
   }
   function mostrarTaches(n){
-    const t=$('#taches');clearTimeout(mostrarTaches.t);t.innerHTML='';golpeVisual=null;
-    if(!n){pintarTachesTV();return}
-    if(G.fase==='dr'){t.innerHTML='<span>✕</span>';mostrarTaches.t=setTimeout(()=>t.innerHTML='',1400);return}
-    const ev=golpeVisual={id:azar(),qi:G.qi,tipo:G.fase==='enf_resp'?'cara':G.fase==='robo'?'robo':'ronda'};
-    mostrarTaches.t=setTimeout(()=>{if(golpeVisual!==ev)return;golpeVisual=null;pintarTachesTV();visores.forEach(enviarVisor)},1400);
+    clearTimeout(mostrarTaches.t);golpeVisual=null;
+    if(!n){limpiarTachePantalla();pintarTachesTV();return}
+    const ev=golpeVisual={id:azar(),qi:G.qi,n,tipo:G.fase==='dr'?'dr':G.fase==='enf_resp'?'cara':G.fase==='robo'?'robo':'ronda'};
+    animarTachePantalla(ev);
+    mostrarTaches.t=setTimeout(()=>{if(golpeVisual!==ev)return;golpeVisual=null;pintarTachesTV();visores.forEach(enviarVisor)},1700);
   }
   function premiar(eq){
     G.equipos[eq].pts += G.banco; G.ganoRonda = eq; G.fase='fin'; G.dice=null; G.cuenta=null; G.quien=null;
@@ -2590,6 +2623,13 @@ function iniciarTV(solicitada,presencial=false,presentador=false){
     pintarDR();
   }, 200);
 
+  // La ampliación del reloj usa el mismo vencimiento que el juego (también Dinero Rápido).
+  function actualizarRelojGrandeTV(){
+    const activo=!G.pausa&&!G.final&&!verQR&&(G.fase==='dr'?G.dr?.timer:enRespuesta()?G.cuenta:null);
+    relojGrande(activo?activo-Date.now():0);
+  }
+  setInterval(actualizarRelojGrandeTV,100);
+
   // conteo para responder
   let ultCuenta = null;
   setInterval(() => {
@@ -2709,6 +2749,8 @@ function iniciarTV(solicitada,presencial=false,presentador=false){
     pintarFinal();
     pintarFotos();
     pintarTurnoPres();pintarTachesTV(P);
+    if(G.pausa||G.final||G.fase==='lobby'||golpeVisual?.qi!==G.qi)limpiarTachePantalla();
+    actualizarRelojGrandeTV();
   }
 
   function pintarFinal(){
@@ -3162,7 +3204,12 @@ function iniciarMovil(rol, codigoIni){
     mw.classList.add('visor');
     mw.innerHTML='<div class="msg">Abriendo tablero…</div><div id="ec"></div>';
     conectar();
-    setInterval(()=>{const t=$('#tiempo-remoto');if(t&&S){const ms=S.fase==='dr'?S.dr?.restante:S.msCuenta;t.textContent=ms>0?Math.max(0,Math.ceil((ms-Date.now()+recibido)/1000))+' s':S.fase==='dr'&&S.dr?.agotado?'0 s':''}},100);
+    setInterval(()=>{
+      const t=$('#tiempo-remoto'),ms=S&&!S.pausa&&!S.final?(S.fase==='dr'?S.dr?.restante:['enf_resp','juego','robo'].includes(S.fase)?S.msCuenta:0):0;
+      const queda=ms>0?Math.max(0,ms-Date.now()+recibido):0;
+      if(t)t.textContent=ms>0?Math.ceil(queda/1000)+' s':S?.fase==='dr'&&S.dr?.agotado?'0 s':'';
+      relojGrande(queda);
+    },100);
   }else registro();
   if (codigo && rol==='jugador' && nombre && sessionStorage.getItem('jugando')===codigo) $('#r-ok').click();
   else if (codigo && rol==='jugador') conectar(); // se conecta desde ya para mostrar cómo se llama cada familia
@@ -3335,6 +3382,7 @@ function iniciarMovil(rol, codigoIni){
     }
     if($('#pausa-m'))$('#pausa-m').hidden=['fin','lobby'].includes(S.fase)||S.final;
     verPausa(S.pausa,rol==='conductor'?()=>acc('continuar'):null,()=>resultados(S));
+    if(rol==='visor')animarTachePantalla(S.pausa||S.final||S.fase==='lobby'?null:S.tacheVisual?.qi===S.qi?S.tacheVisual:null);
     if(S.pausa){cancelarMicro();vibrar(0);return}
 
     if (rol==='jugador') {
