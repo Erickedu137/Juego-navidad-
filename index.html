@@ -1366,6 +1366,98 @@ body.tache-en-curso .tach-caja.golpe{animation:none;background:linear-gradient(1
 .sesion-eliminar{border:1px solid #d78d8d!important;color:#ffc0bc!important;background:#562733!important}
 @media(max-width:430px){.centro-dialog{padding:14px}.centro-dialog .centro-cats{grid-template-columns:1fr}.banco-top button{min-width:120px}.centro-dialog .cfg-cols{gap:5px}.pq-filas>div{grid-template-columns:18px minmax(0,1fr) 64px}}
 
+
+/* ===== inicio simple, crear partida y tablero en el celular ===== */
+.menu-fiesta .btn small{display:block;font-size:13px;font-weight:700;opacity:.85;margin-top:3px}
+.menu-fiesta .btn>span:last-child{text-align:left}
+#btn-nueva{color:#38200d;background:linear-gradient(#ffe6a0,#ffbb41);border-color:#ffedb0;box-shadow:0 4px #a95a10}
+#btn-entrar{background:linear-gradient(#038774,#006456);border-color:#45c8af;box-shadow:0 4px #003b37}
+#reanudar{width:100%;font-size:16px!important;padding:12px!important}
+.inicio-mas{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px}
+#inicio .inicio-mas button{background:none;border:0;box-shadow:none;min-width:0;min-height:44px;padding:8px 12px;color:#d9edf3;font-size:15px;font-weight:800;text-decoration:underline;text-underline-offset:4px;display:inline-block}
+.crear-partida{width:min(94vw,520px)}
+.crear-partida form,.crear-partida fieldset{display:grid;gap:9px;border:0;padding:0;margin:0;min-width:0}
+.crear-partida form{gap:16px}
+.crear-partida legend{font-weight:900;font-size:18px;padding:0 0 9px;color:#ffe19a}
+.forma{display:grid!important;grid-template-columns:auto auto 1fr;align-items:center;gap:12px;padding:11px 13px;border:2px solid #4c7590;border-radius:14px;background:#0f3450;cursor:pointer;text-align:left;margin:0}
+.forma:has(input:checked){border-color:#ffd36e;background:#1b4c63}
+.forma:has(input:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.forma input{width:21px;height:21px;margin:0;accent-color:#ffc64d}
+.forma-i{font-size:25px;line-height:1}
+.forma b{display:block;font-size:17px;color:#fff}.forma small{display:block;font-size:13.5px;color:#c9dfe8;font-weight:600}
+.forma-res{margin:0;padding:11px 13px;border-radius:12px;background:#ffecbd;color:#23344a;font-weight:700;font-size:15px;line-height:1.4;text-align:left}
+.forma-cfg{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:1px solid #5b8399;border-radius:12px;padding:10px;color:#fff;font-weight:800;font-size:15px}
+.forma-cfg small{color:#c4dce4;font-weight:600;font-size:13px}
+.entrar{gap:11px!important}.entrar input{font-size:30px!important;font-weight:900;letter-spacing:7px;text-align:center;text-transform:uppercase}
+.entrar input::placeholder{opacity:.3}.entrar .err{margin:0}
+.inv-qr{display:flex;justify-content:center;background:#fff8ec;border-radius:16px;padding:14px;width:fit-content;margin:0 auto}
+.inv-qr img,.inv-qr canvas{width:min(56vw,250px)!important;height:auto!important}
+.crear-partida .tv-codigo{text-align:center}
+.inv-n{text-align:center;font-weight:900;color:#8ff0cf}
+.crear-partida>.btn{width:100%;margin-top:9px}
+.enlace{background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:4px;font-weight:700;font-size:15px;padding:12px;width:100%}
+.inv-nota{font-size:13.5px;opacity:.85;text-align:center;margin:0}
+.presentador-barra{grid-template-columns:auto minmax(0,1fr) auto auto;grid-auto-flow:column;grid-auto-columns:auto}
+.presentador-barra>div b,.presentador-barra>div small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab-cel{display:grid;gap:9px;padding:11px;border-radius:18px;background:#071f36;border:2px solid #d9a84d;text-align:left}
+.tab-cel header{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:17px;color:#ffe19a}
+.tab-cel header b{overflow-wrap:anywhere}
+.tab-cel header button{background:#ffffff14;border:1px solid #5b8399;border-radius:10px;color:#fff;font-weight:800;font-size:13px;min-height:38px;padding:6px 10px;flex:none}
+.tab-cel .publicas.panel-vertical{grid-template-columns:minmax(0,1fr);gap:4px}
+.tab-cel .publicas.panel-vertical>div{display:grid;grid-template-columns:44px minmax(0,1fr) 52px;min-height:42px;padding:0;overflow:hidden;font-size:17px;border-radius:9px;text-align:left}
+.tab-cel .publicas.panel-vertical>div small{display:grid;place-items:center;align-self:stretch;background:#f0c46c;color:#34230f;font-weight:900;font-size:14px;white-space:nowrap}
+.tab-cel .publicas.panel-vertical>div span{padding:6px 10px;overflow-wrap:anywhere}
+.tab-cel .publicas.panel-vertical>div b{display:grid;place-items:center;align-self:stretch;background:#10243b;color:#fffbdc}
+.tab-cel .publicas.panel-vertical>div.vista b{background:#981934;color:#fff}
+.tab-cel .recien{animation:recien .7s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes recien{0%{transform:rotateX(-90deg);filter:brightness(2)}100%{transform:none}}
+.tab-dice{margin:0;padding:9px 12px;border-radius:12px;background:#fff3d1;color:#1c2f45;font-weight:900;font-size:18px;overflow-wrap:anywhere}
+.tab-dice small{display:block;font-size:13px;font-weight:700;opacity:.75}
+.tab-dr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tab-dr b{display:block;text-align:center;padding-bottom:5px;overflow-wrap:anywhere}.tab-dr b.activo{color:#ffd36e}
+.tab-dr p{display:grid;grid-template-columns:minmax(0,1fr) 34px;margin:0 0 4px;min-height:40px;border-radius:8px;overflow:hidden;background:#16416e;font-weight:800;font-size:14px;align-items:center}
+.tab-dr p span{padding:3px 7px;overflow-wrap:anywhere}.tab-dr p i{font-style:normal;text-align:center}
+.tab-dr p.vista{background:#ffecbd;color:#142743}
+.con-tablero .fallos-m{display:none}
+@media(prefers-reduced-motion:reduce){.tab-cel .recien{animation:none}}
+
+.crear-partida .forma-res{color:#23344a!important;opacity:1;margin:0!important}
+.crear-partida form.formas{gap:11px}
+.crear-partida .forma{margin:0!important;padding:8px 12px}
+.crear-partida fieldset{gap:6px}.crear-partida legend{padding-bottom:6px;margin:0;font-size:17px}
+.formas>[type=submit]{position:sticky;bottom:0;margin:0;z-index:2}
+.crear-partida .forma-cfg{margin:0;padding:7px;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:2px 8px}
+#inicio .inicio-mas #config-inicio{background:none!important;border:0!important;box-shadow:none!important;min-width:0!important;padding:8px 12px!important;font-size:15px!important;color:#d9edf3!important;width:auto}
+.presentador-barra{display:flex!important;align-items:center}
+.presentador-barra>div{flex:1;min-width:0}.presentador-barra>*{order:0!important;width:auto!important;grid-column:auto!important;margin:0!important}
+.presentador-barra>button{flex:none;min-height:42px}
+.control-integrado .barra>span:not(.estado-con){display:none}
+.control-integrado .barra .estado-con:not(.error){margin-left:auto}
+@media(max-width:600px){
+ .presentador-vista #tv{gap:7px;padding-top:8px}
+ .presentador-vista #tv .tv-top{gap:6px 8px}
+ .presentador-vista #tv .banco{display:flex;align-items:center;justify-content:center;gap:10px}
+ .presentador-vista #tv .banco .bv{font-size:30px;padding:2px 18px}
+ .presentador-vista #tv .fam{flex-direction:row;justify-content:space-between;padding:6px 10px;gap:6px}
+ .presentador-vista #tv .fam .fn{font-size:15px!important;text-align:left}.presentador-vista #tv .fam .fp{font-size:22px;padding:1px 9px}
+ .presentador-vista #tv .preg{font-size:18px;padding:4px 8px}
+ .presentador-vista #tv #turno-pres{padding:6px 10px;min-height:0}
+ .presentador-vista #tv #turno-pres .pres-avatar{width:46px;height:46px;font-size:19px}
+ .presentador-vista #tv #turno-pres strong{font-size:20px}
+ .presentador-vista #tv #tablero{grid-auto-rows:42px;grid-template-rows:none!important;flex:none}
+ .presentador-vista #tv #tablero .casilla .frente span,.presentador-vista #tv #tablero .casilla .atras span:first-child{white-space:nowrap}
+ .presentador-vista #tv .tv-bottom .herr,.presentador-vista #tv .tv-bottom .unete{display:none}
+ .visor-pres h2,.visor h2{font-size:20px!important;margin:4px 0}
+ .visor-pres .turno-persona{padding:7px 11px}.visor-pres .turno-persona .pres-avatar{width:50px;height:50px;font-size:19px}
+ .visor-pres .turno-persona strong{font-size:21px!important}
+}
+
+.presentador-vista .presentador-barra{display:none!important}
+.presentador-vista #tv #tablero .casilla .atras>:first-child{white-space:nowrap;font-size:15px;letter-spacing:-1px}
+.inicio-mas{flex-wrap:nowrap!important}
+#inicio .inicio-mas button,#inicio .inicio-mas #config-inicio{font-size:14px!important;padding:8px 7px!important;white-space:nowrap;margin:0}
+.formas>[type=submit]{box-shadow:0 24px 0 8px #122c42!important;bottom:4px}
+@media(max-height:730px){.formas fieldset:nth-of-type(2){grid-template-columns:1fr 1fr}.formas fieldset:nth-of-type(2) legend{grid-column:1/-1}.formas fieldset:nth-of-type(2) .forma{grid-template-columns:auto 1fr;gap:8px}.formas fieldset:nth-of-type(2) .forma-i{display:none}.forma small{font-size:12.5px}.forma-res{font-size:13.5px!important;padding:8px 11px}}
 </style>
 </head>
 <body>
@@ -1407,10 +1499,10 @@ body.tache-en-curso .tach-caja.golpe{animation:none;background:linear-gradient(1
 </g>
 <g fill="#ffda70"><path id="spark" d="M131 139l5 16 17 1-14 10 5 17-13-10-14 10 5-17-14-10 17-1Z"/><use href="#spark" x="398"/></g></svg></h1>
   <p>Dos familias. Una meta de 300 puntos.</p>
-  <div class="menu-fiesta"><button class="btn oro" id="btn-presencial"><span aria-hidden="true">🎉</span><span>Jugar en persona<small>El tablero se abre en esta pantalla</small></span></button><button class="btn verde" id="btn-presentar">🎤 Presentar desde mi celular<small>Conecta otra pantalla para el tablero</small></button><button class="btn oro" id="btn-crear" title="Mantén abierta esta pantalla durante la partida"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Crear sala en línea</button>
-  <button class="btn verde" id="btn-unirme"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Jugar con código</button>
-  <div class="accesos-mando"><button class="btn gris" id="btn-ver">📺 Ver tablero</button><button class="btn gris" id="btn-conductor">🎤 Soy conductor</button></div></div>
-  <button type="button" id="config-inicio"><span>⚙ Configurar juego y preguntas</span><small id="cfg-resumen"></small></button><button class="btn gris oculto" id="reanudar"></button><button type="button" class="hist-inicio" id="sesiones-inicio">Mis sesiones / crear otra</button><button type="button" class="hist-inicio" id="historial-inicio">Historial de partidas</button>
+  <div class="menu-fiesta"><button class="btn oro" id="btn-nueva"><span aria-hidden="true">🎉</span><span>Crear partida<small>Con TV o solo con celulares</small></span></button>
+  <button class="btn verde" id="btn-entrar"><span aria-hidden="true">📱</span><span>Entrar con código<small>Para jugar, ver el tablero o conducir</small></span></button>
+  <button class="btn gris oculto" id="reanudar"></button></div>
+  <nav class="inicio-mas"><button type="button" id="config-inicio">⚙ Preguntas y ajustes</button><button type="button" id="sesiones-inicio">Mis partidas</button><button type="button" id="historial-inicio">Historial</button></nav>
 </section>
 
 <!-- ============ PANTALLA TV ============ -->
@@ -1783,7 +1875,7 @@ class RedPeer extends Emisor {
       this.emit('connection', n); setTimeout(()=>n.emit('open'), 0); return;
     }
     if (!c) { if (m.k==='d' || m.k==='p') this._pub(m.f, {k:'x', cid:m.cid},local); return; }
-    c.ultimo = Date.now();
+    c.ultimo = Date.now(); if(!local)this.rx=c.ultimo;
     if (m.k==='a') { if (!c.open && !c.cerrada) { c.open=true; clearTimeout(c._t); clearInterval(c._iv); c.emit('open'); [0,250,600].forEach(t=>setTimeout(()=>this._ping(c),t)); } }
     else if (m.k==='d') c._recibe(m);
     else if (m.k==='k') c.pend = c.pend.filter(x=>x.s>m.s);
@@ -2041,7 +2133,8 @@ function resultados(s){
 function formatoSalaURL(codigo,modo){
  const p=new URLSearchParams({pantalla:codigo});
  if(modo==='presencial')p.set('presencial','1');
- if(modo==='presentador')p.set('presentador','1');
+ if(['presentador','movil','movil-voz','tv-cel'].includes(modo))p.set('presentador','1');
+ if(modo==='movil'||modo==='tv-cel')p.set('celulares','1');
  return location.pathname+'?'+p;
 }
 function salasGuardadas(){
@@ -2051,7 +2144,8 @@ function salasGuardadas(){
    const k=localStorage.key(i),m=k?.match(/^tv:([A-Z0-9]{4,6}):pin$/);if(!m)continue;
    const codigo=m[1],pref='tv:'+codigo+':';let g=null;
    try{g=JSON.parse(store.get(pref+'juego')||'null')}catch{}
-   const modo=store.get(pref+'presentador')==='1'?'presentador':g?.presencial||store.get(pref+'presencial')==='1'?'presencial':'linea';
+   const sin=store.get(pref+'sintv')==='1',voz=g?.presencial??store.get(pref+'presencial')==='1';
+   const modo=store.get(pref+'presentador')==='1'?(voz?(sin?'movil-voz':'presentador'):(sin?'movil':'tv-cel')):g?.presencial||store.get(pref+'presencial')==='1'?'presencial':'linea';
    salas.push({codigo,modo,g,etiqueta:store.get(pref+'etiqueta')||'Sala '+codigo,actualizada:+store.get(pref+'actualizada')||0});
   }
  }catch{}
@@ -2059,7 +2153,7 @@ function salasGuardadas(){
 }
 function gestionarSesiones(actual=null){
  const d=document.createElement('dialog');d.className='invitar sesiones-dialog';document.body.append(d);
- d.innerHTML='<h2>Mis sesiones</h2><p>Crea partidas independientes con códigos y marcadores separados. Deja abierta la pestaña anfitriona de cada sala mientras se juega.</p><form class="sesiones-form"><label>Nombre de la sesión (opcional)<input name="etiqueta" maxlength="32" placeholder="Ej. Navidad en casa"></label><label>Modo de juego<select name="modo"><option value="linea">En línea · jugadores con celular</option><option value="presencial">Presencial · TV anfitriona</option><option value="presentador">Presencial · presentar desde el celular</option></select></label><button class="btn verde" type="submit">Crear otra sesión</button></form><div class="sesion-estado" role="status"></div><h3>Sesiones de este dispositivo</h3><div class="sesion-lista"></div><button class="btn gris sesion-cerrar">Cerrar</button>';
+ d.innerHTML='<h2>Mis partidas</h2><p>Crea partidas independientes con códigos y marcadores separados. Deja abierta la pestaña anfitriona de cada sala mientras se juega.</p><form class="sesiones-form"><label>Nombre de la sesión (opcional)<input name="etiqueta" maxlength="32" placeholder="Ej. Navidad en casa"></label><label>Modo de juego<select name="modo"><option value="movil">Sin TV · todos con celular</option><option value="movil-voz">Sin TV · contestan en voz alta</option><option value="linea">Tablero en esta pantalla · con celular</option><option value="presencial">Tablero en esta pantalla · en voz alta</option><option value="tv-cel">TV aparte · con celular</option><option value="presentador">TV aparte · en voz alta</option></select></label><button class="btn verde" type="submit">Crear otra sesión</button></form><div class="sesion-estado" role="status"></div><h3>Sesiones de este dispositivo</h3><div class="sesion-lista"></div><button class="btn gris sesion-cerrar">Cerrar</button>';
  const estado=d.querySelector('.sesion-estado');
  function abrir(url){const w=window.open(url,'_blank');if(w){try{w.opener=null}catch{}return true}estado.textContent='No se abrió la pestaña. Permite ventanas emergentes o usa el enlace de la sala en la lista.';return false}
  function render(){
@@ -2068,7 +2162,7 @@ function gestionarSesiones(actual=null){
   if(!salas.length){cont.textContent='Aún no hay sesiones guardadas.';return}
   for(const x of salas){
    const el=document.createElement('article');el.className='sesion-item';
-   const tipo=x.modo==='linea'?'En línea':x.modo==='presentador'?'Presentador móvil':'Presencial';
+   const tipo={linea:'Esta pantalla · con celular',presencial:'Esta pantalla · en voz alta',presentador:'TV aparte · en voz alta','tv-cel':'TV aparte · con celular',movil:'Sin TV · con celular','movil-voz':'Sin TV · en voz alta'}[x.modo];
    const marcador=x.g?.equipos?.map(e=>esc(e.nombre)+' '+e.pts).join(' · ')||'Sin comenzar';
    const url=formatoSalaURL(x.codigo,x.modo),ver=location.pathname+'?ver='+x.codigo+(store.get('tv:'+x.codigo+':clave-vista')?'#pantalla='+store.get('tv:'+x.codigo+':clave-vista'):'');
    el.innerHTML='<header><strong>'+esc(x.etiqueta)+'</strong><small>'+esc(x.codigo)+'</small></header><small>'+tipo+' · '+(x.codigo===actual?'Esta sala':x.g?.campeon!=null?'Campeón definido':x.g?.fase==='lobby'||!x.g?'Sala de espera':'Partida guardada')+'</small><p>'+marcador+'</p><div class="fila-btn"><button type="button" class="btn oro sesion-abrir">'+(x.codigo===actual?'Volver al juego':'Abrir sesión')+'</button><button type="button" class="btn gris sesion-ver">Ver tablero</button><button type="button" class="btn gris sesion-ren">Nombre</button><button type="button" class="btn gris sesion-eliminar" '+(x.codigo===actual?'disabled':'')+'>Eliminar</button></div>';
@@ -2087,7 +2181,7 @@ function gestionarSesiones(actual=null){
  }
  d.querySelector('form').onsubmit=e=>{
   e.preventDefault();const f=new FormData(e.currentTarget),modo=String(f.get('modo')),codigo=codigoNuevo(),pref='tv:'+codigo+':';
-  store.set(pref+'pin',pinNuevo());store.set(pref+'etiqueta',limpio(f.get('etiqueta'),32)||'Sala '+codigo);store.set(pref+'presentador',modo==='presentador'?'1':'0');store.set(pref+'presencial',modo==='linea'?'0':'1');store.set(pref+'actualizada',String(Date.now()));
+  store.set(pref+'pin',pinNuevo());store.set(pref+'etiqueta',limpio(f.get('etiqueta'),32)||'Sala '+codigo);store.set(pref+'presentador',['linea','presencial'].includes(modo)?'0':'1');store.set(pref+'sintv',modo.startsWith('movil')?'1':'0');store.set(pref+'presencial',['linea','movil','tv-cel'].includes(modo)?'0':'1');store.set(pref+'actualizada',String(Date.now()));
   if(store.get(pref+'pin')){render();estado.textContent='Sesión '+codigo+' creada. Comparte su código con los participantes.';abrir(formatoSalaURL(codigo,modo));e.currentTarget.reset()}
   else abrir(formatoSalaURL('nueva',modo));
  };
@@ -2274,24 +2368,46 @@ else if(params.has('recibir'))paginaRecibir();
 else if(verURL)iniciarMovil('visor',verURL);
 else if (condURL) iniciarMovil('conductor', condURL);
 else if (salaURL) iniciarMovil('jugador', salaURL);
-else if(params.has('pantalla'))iniciarTV(params.get('pantalla'),params.get('presencial')==='1'||params.get('presentador')==='1',params.get('presentador')==='1');
+else if(params.has('pantalla'))iniciarTV(params.get('pantalla'),params.get('presencial')==='1'||params.get('presentador')==='1'&&!params.has('celulares'),params.get('presentador')==='1');
 else{
   $('#inicio').classList.remove('oculto');
   const anterior=store.get('cn-codigo');
-  if(anterior){const b=$('#reanudar');b.classList.remove('oculto');b.textContent='Retomar sala '+anterior;b.onclick=()=>location.href=formatoSalaURL(anterior,salasGuardadas().find(x=>x.codigo===anterior)?.modo||'linea')}
+  if(anterior){const b=$('#reanudar');b.classList.remove('oculto');b.textContent='↩ Seguir con la sala '+anterior;b.onclick=()=>location.href=formatoSalaURL(anterior,salasGuardadas().find(x=>x.codigo===anterior)?.modo||'linea')}
 }
 $('#config-inicio').onclick=configurarInicio;if(!params.has('aportar'))actualizarResumenInicio();$('#historial-inicio').onclick=()=>verHistorial();$('#sesiones-inicio').onclick=()=>gestionarSesiones();
-$('#btn-presencial').onclick=()=>{$('#inicio').classList.add('oculto');iniciarTV('nueva',true)};
-$('#btn-crear').onclick=()=>{ $('#inicio').classList.add('oculto');iniciarTV('nueva') };
-$('#btn-ver').onclick=()=>{
-  const d=document.createElement('dialog');d.className='invitar';document.body.append(d);
-  d.innerHTML='<h2>Ver el tablero en esta pantalla</h2><p>Escribe el código que aparece en el celular del presentador.</p><form><label>Código de sala <input name="codigo" maxlength="6" autocomplete="off" autocapitalize="characters" required pattern="[A-Za-z0-9]{4,6}" placeholder="Ej. AB12CD"></label><button class="btn verde" type="submit">Conectar pantalla</button><button class="btn gris" type="button">Cancelar</button></form>';
-  d.querySelector('form').onsubmit=e=>{e.preventDefault();const c=d.querySelector('input').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length>=4)location.search='?ver='+c+'&tv=1'};
-  d.querySelector('button[type=button]').onclick=()=>d.close();d.onclose=()=>d.remove();d.showModal();
+/* Crear partida: dos preguntas y listo. ver = dónde está el tablero, resp = cómo contestan. */
+const FORMAS={
+  'aqui+cel':['Deja esta pantalla a la vista. Los jugadores escanean el QR y presionan el botón en su celular. El conductor se conecta con el suyo.',()=>iniciarTV('nueva')],
+  'aqui+voz':['Deja esta pantalla a la vista. Los jugadores contestan en voz alta y el conductor marca las respuestas desde su celular.',()=>iniciarTV('nueva',true)],
+  'otra+cel':['Tú conduces desde este celular y mandas el tablero a la TV. Los jugadores usan el suyo para presionar el botón y contestar.',()=>iniciarTV('nueva',false,true)],
+  'otra+voz':['Tú conduces desde este celular y mandas el tablero a la TV. Los jugadores contestan en voz alta, sin celular.',()=>iniciarTV('nueva',true,true)],
+  'cel+cel':['Tú conduces desde este celular. Cada jugador ve el tablero, presiona el botón y contesta en el suyo.',()=>iniciarTV('nueva',false,true,true)],
+  'cel+voz':['Tú conduces desde este celular. Los jugadores contestan en voz alta, y quien quiera ve el tablero en su celular.',()=>iniciarTV('nueva',true,true,true)]
 };
-$('#btn-unirme').onclick = () => { $('#inicio').classList.add('oculto'); iniciarMovil('jugador',''); };
-$('#btn-conductor').onclick=()=>{ $('#inicio').classList.add('oculto'); iniciarMovil('conductor','') };
-$('#btn-presentar').onclick=()=>{ $('#inicio').classList.add('oculto'); iniciarTV('nueva',true,true) };
+function crearPartida(){
+  const previa=store.get('cn-forma'),[ver,resp]=(FORMAS[previa]?previa:matchMedia('(max-width:820px)').matches?'cel+cel':'aqui+cel').split('+');
+  const op=(grupo,valor,sel,icono,titulo,texto)=>'<label class="forma"><input type="radio" name="'+grupo+'" value="'+valor+'" '+(sel===valor?'checked':'')+'><span class="forma-i" aria-hidden="true">'+icono+'</span><span><b>'+titulo+'</b><small>'+texto+'</small></span></label>';
+  const d=dialogoInicio('Crear partida','<form class="formas"><fieldset><legend>1. ¿Dónde se verá el tablero?</legend>'+
+    op('ver','cel',ver,'📱','En los celulares','No tengo TV')+op('ver','aqui',ver,'🖥️','En esta pantalla','Esta es la TV, compu o proyector')+op('ver','otra',ver,'📺','En una TV aparte','Yo conduzco desde aquí')+
+    '</fieldset><fieldset><legend>2. ¿Cómo van a contestar?</legend>'+
+    op('resp','cel',resp,'🔴','Con su celular','Botón y respuesta en su pantalla')+op('resp','voz',resp,'🙋','En voz alta','Sin celular para jugar')+
+    '</fieldset><p class="forma-res" role="status"></p><button type="button" class="forma-cfg"><span>⚙ Preguntas y ajustes</span><small id="cfg-resumen"></small></button><button class="btn oro" type="submit">Crear partida</button></form>','crear-partida');
+  const f=d.querySelector('form'),clave=()=>f.elements.ver.value+'+'+f.elements.resp.value,pinta=()=>{d.querySelector('.forma-res').textContent=FORMAS[clave()][0]};
+  f.onchange=pinta;pinta();actualizarResumenInicio();
+  d.querySelector('.forma-cfg').onclick=configurarInicio;
+  f.onsubmit=e=>{e.preventDefault();const k=clave();store.set('cn-forma',k);d.close();$('#inicio').classList.add('oculto');FORMAS[k][1]()};
+}
+function entrarConCodigo(){
+  const d=dialogoInicio('Entrar con código','<form class="entrar"><label>Código de la sala<input name="codigo" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AB12CD"></label><p class="err" role="alert"></p><button class="btn oro" name="que" value="jugador">🎮 Jugar</button><button class="btn verde" name="que" value="ver">👀 Solo ver el tablero</button><button class="btn gris" name="que" value="conductor">🎤 Soy el conductor (tengo el PIN)</button></form>','crear-partida');
+  d.querySelector('form').onsubmit=e=>{e.preventDefault();
+    const c=e.target.codigo.value.toUpperCase().replace(/[^A-Z0-9]/g,''),que=e.submitter?.value||'jugador';
+    if(c.length<4){d.querySelector('.err').textContent='Escribe el código que aparece en la TV o que te mandó el conductor.';e.target.codigo.focus();return}
+    if(que==='ver'){location.search='?ver='+c;return}
+    d.close();$('#inicio').classList.add('oculto');iniciarMovil(que,c);
+  };
+  d.querySelector('input').focus();
+}
+$('#btn-nueva').onclick=crearPartida;$('#btn-entrar').onclick=entrarConCodigo;
 
 /* =====================================================================
    PANTALLA (anfitrión: guarda el estado del juego)
@@ -2303,7 +2419,7 @@ function conectarInicio(salir){
     location.replace(location.pathname);
   });
 }
-async function iniciarTV(solicitada,presencial=false,presentador=false){
+async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=null){
   const previa=store.get('cn-codigo'),local=solicitada||previa;
   const valida=local&&/^[A-Z0-9]{4,6}$/.test(local);
   const antigua=valida&&local===previa&&!store.get('tv:'+local+':pin')&&store.get('cn-pin');
@@ -2324,7 +2440,8 @@ async function iniciarTV(solicitada,presencial=false,presentador=false){
   if(antigua)for(const k of ['pin','juego','jug']){const v=store.get('cn-'+k);if(v)store.set(llave(k),v)}
   let pin=store.get(llave('pin'))||pinNuevo();
   store.set(llave('pin'),pin);
-  history.replaceState(null,'',location.pathname+'?pantalla='+codigo+(presentador?'&presentador=1':''));
+  history.replaceState(null,'',location.pathname+'?pantalla='+codigo+(presentador?'&presentador=1'+(presencial?'':'&celulares=1'):''));
+  if(sinTV==null)sinTV=store.get(llave('sintv'))==='1';store.set(llave('sintv'),sinTV?'1':'0');
   store.set(llave('presentador'),presentador?'1':'0');store.set(llave('presencial'),presencial?'1':'0');
   $('#tv').classList.remove('oculto');
   const salaNueva=!store.get(llave('juego')),configNueva=salaNueva?preferenciasInicio():null;
@@ -2530,12 +2647,12 @@ async function iniciarTV(solicitada,presencial=false,presentador=false){
   function desconectado(pid){
     if(pid===G.quien&&enRespuesta()&&!G.dice&&G.cuenta)pausar(pid);
     if(!G.pausa)actualizarCapitan();
-    pintar();difundir();
+    pintar();difundir();actualizarVinculos();
   }
   const historial=[];
   let revision=0;
   const G = {
-    partidaId:azar(),presencial:!!presencial,relojManual:!!(presencial&&configNueva?.relojManual),stats:[],autor:null,demora:null,pausa:null,
+    partidaId:azar(),presencial:!!presencial,tableroCel:!!sinTV,relojManual:!!(presencial&&configNueva?.relojManual),stats:[],autor:null,demora:null,pausa:null,
     equipos: (configNueva?.nombres||NOMBRES_FAMILIAS).map((n,i) => ({nombre:n, pts:0,color:configNueva?.colores[i]??i})),
     temas:configNueva?.temas||['Navidad'],mezcla:!!configNueva?.mezcla,
     fase: 'lobby',    // lobby | enf | enf_resp | decide | juego | robo | fin | dr
@@ -2601,7 +2718,7 @@ async function iniciarTV(solicitada,presencial=false,presentador=false){
     $('#cod-mini').textContent = codigo;
     estadoCon('Conectando…');
     if (peer) { try{ peer.destroy(); }catch(e){} }
-    peer = new RedPeer(PREFIJO + codigo,G.presencial?{local:codigo}:{});
+    peer = new RedPeer(PREFIJO + codigo,G.presencial||presentador?{local:codigo}:{});
     peer.on('open', () => { intentos=0; estadoCon(G.presencial?'Control local disponible':'✅ Sala lista'); });
     peer.on('red',ok=>{if(!G.presencial)estadoCon(ok?'✅ Sala lista':'⚠️ Sin internet, reconectando…',!ok)});
     peer.on('connection', manejarConn);
@@ -2624,7 +2741,35 @@ async function iniciarTV(solicitada,presencial=false,presentador=false){
   const linkLocal=()=>location.origin+location.pathname+'?conductor='+codigo+'&local=1';
   const abrirLocal=()=>{const w=window.open(linkLocal(),'control-'+codigo,'popup,width=480,height=860');if(!w)alert('Permite ventanas emergentes o abre esta dirección en otra pestaña: '+linkLocal());};
 
+  // El celular que conduce guarda la partida: si se cambia de app, el juego se pausa y al volver se reconecta.
+  if(presentador){
+    let salio=0;
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden){salio=Date.now();if(G.cuenta||G.dr?.timer)pausar();return}
+      const fuera=Date.now()-salio;
+      if(salio&&fuera>4000)setTimeout(()=>{if(!document.hidden&&(!peer.clientes.some(c=>c.connected)||Date.now()-(peer.rx||0)>3500))conectar()},2600);
+      salio=0;
+    });
+  }
+  let panelInvitar=null;
+  function invitarSala(){
+    if(panelInvitar?.open)return;
+    const url=G.presencial?linkVista().replace('&tv=1',''):linkJugador(),texto=G.presencial?'Mira el tablero de 100 Navideños Dijeron. Sala '+codigo+':':'¡Juega 100 Navideños Dijeron! Sala '+codigo+':';
+    const d=dialogoInicio(G.presencial?'Que todos vean el tablero':'Invita a los jugadores','<p>'+(G.presencial?'Quien quiera ver el tablero escanea este código con su celular.':'Escanean este código, ponen su nombre y eligen su familia.')+'</p><div class="inv-qr"></div><div class="tv-codigo">'+esc(codigo)+'</div><p class="inv-n" role="status"></p><button type="button" class="btn verde inv-env">Compartir enlace</button><button type="button" class="btn oro inv-ok">Listo, ir al control</button><button type="button" class="enlace inv-tv">📺 También quiero mostrarlo en una TV</button><p class="inv-nota">Deja esta página abierta mientras juegan: tu celular lleva la partida.</p>','crear-partida');
+    panelInvitar=d;d.addEventListener('close',()=>{if(panelInvitar===d)panelInvitar=null});
+    try{new QRCode(d.querySelector('.inv-qr'),{text:url,width:460,height:460,colorDark:'#0b1a2e',colorLight:'#fff8ec',correctLevel:QRCode.CorrectLevel.M})}catch{d.querySelector('.inv-qr').textContent=url}
+    d.querySelector('.inv-env').onclick=async()=>{
+      if(navigator.share){try{await navigator.share({text:texto,url})}catch{}}
+      else window.open('https://wa.me/?text='+encodeURIComponent(texto+' '+url),'_blank','noopener');
+    };
+    d.querySelector('.inv-ok').onclick=()=>d.close();
+    d.querySelector('.inv-tv').onclick=()=>{d.close();abrirPantallaTV()};
+    actualizarVinculos();
+  }
   function actualizarVinculos(){
+    {const g=[...jugadores.values()].filter(j=>j.online&&!j.manual).length,m=[...visores].filter(c=>c.open).length,cuantos=G.presencial?m:g,que=G.presencial?(m===1?'celular viendo':'celulares viendo'):(g===1?'jugador dentro':'jugadores dentro');
+      if(panelInvitar?.open)panelInvitar.querySelector('.inv-n').textContent=cuantos?'✓ '+cuantos+' '+que:'Esperando a que entren…';
+      const e=$('#estado-sala');if(e)e.textContent=conMal?'Sin internet':cuantos+' '+que}
     const n=[...conductores].filter(c=>c.open).length,v=[...visores].filter(c=>c.open).length;
     const el=$('#conductor-estado');if(el){el.textContent=n?'✓ Celular del conductor conectado':'Aún no se ha conectado el conductor';el.classList.toggle('conectado',!!n)}
     const estado=$('#estado-pantalla');if(estado)estado.textContent=(v?v+' pantalla'+(v===1?'':'s')+' conectada'+(v===1?'':'s'):'TV sin conectar')+(solicitudesTV.size?' · Solicitud de fotos':'');
@@ -2681,14 +2826,16 @@ async function iniciarTV(solicitada,presencial=false,presentador=false){
   function montarPresentador(){
     if(barraPresentador)return;
     const wrap=document.createElement('div');wrap.id='presentador-app';
-    wrap.innerHTML='<div class="presentador-barra"><button type="button" class="volver-inicio">← Inicio</button><div><b>Presentador</b><small id="estado-pantalla">TV sin conectar</small></div><button type="button" class="btn oro" id="pres-conectar-tv">📺 Conectar TV</button><button type="button" class="btn gris" id="pres-ver-local">Ver tablero</button></div><iframe title="Control privado del presentador" allow="camera; microphone; clipboard-write; fullscreen" id="presentador-control"></iframe><div id="presentador-regresar" hidden><button type="button" class="btn oro">Volver al control privado</button></div>';
+    wrap.innerHTML='<div class="presentador-barra"><button type="button" class="volver-inicio" aria-label="Volver al inicio">←</button><div><b>Sala '+esc(codigo)+'</b><small id="'+(sinTV?'estado-sala':'estado-pantalla')+'"></small></div><button type="button" class="btn oro" id="pres-conectar-tv">'+(sinTV?'👥 Invitar':'📺 Conectar TV')+'</button>'+(!sinTV&&!G.presencial?'<button type="button" class="btn oro" id="pres-invitar">👥 Invitar</button>':'')+'<button type="button" class="btn gris" id="pres-ver-local">Tablero</button></div><iframe title="Control privado del conductor" allow="camera; microphone; clipboard-write; fullscreen" id="presentador-control"></iframe><div id="presentador-regresar" hidden><button type="button" class="btn oro">↩ Volver al control</button></div>';
     document.body.classList.add('presentador-movil');document.body.append(wrap);barraPresentador=wrap;
     wrap.querySelector('#presentador-control').src=linkLocal()+'&integrado=1';
-    wrap.querySelector('#pres-conectar-tv').onclick=abrirPantallaTV;
+    wrap.querySelector('#pres-conectar-tv').onclick=sinTV?invitarSala:abrirPantallaTV;
+    if($('#pres-invitar'))$('#pres-invitar').onclick=invitarSala;
     const volver=()=>{document.body.classList.remove('presentador-vista');wrap.querySelector('#presentador-regresar').hidden=true};
-    wrap.querySelector('#pres-ver-local').onclick=()=>{if(confirm('Esta vista es pública. Si duplicas toda tu pantalla, deja de duplicarla antes de regresar al control privado.')){document.body.classList.add('presentador-vista');wrap.querySelector('#presentador-regresar').hidden=false}};
+    wrap.querySelector('#pres-ver-local').onclick=()=>{if(sinTV||confirm('Esta vista es pública. Si duplicas toda tu pantalla, deja de duplicarla antes de regresar al control privado.')){document.body.classList.add('presentador-vista');wrap.querySelector('#presentador-regresar').hidden=false}};
     wrap.querySelector('#presentador-regresar button').onclick=volver;
     actualizarVinculos();
+    if(sinTV&&G.fase==='lobby'&&![...jugadores.values()].some(j=>!j.manual)&&G.qi<0)invitarSala();
   }
 
   function manejarConn(conn){
@@ -2735,7 +2882,7 @@ async function iniciarTV(solicitada,presencial=false,presentador=false){
         if(antigua&&antigua!==conn)try{antigua.close()}catch{}
         if(G.pausa?.id===pid){continuar();return}
         if(!G.pausa)actualizarCapitan();
-        guardar(); pintar(); difundir();
+        guardar(); pintar(); difundir();actualizarVinculos();
         return;
       }
       if(!pid||jugadores.get(pid)?.conn!==conn)return;
@@ -2820,7 +2967,7 @@ async function iniciarTV(solicitada,presencial=false,presentador=false){
     const rn = G.reps.map(p => p && jugadores.has(p) ? jugadores.get(p).nombre : null);
     const ln = [0,1].map(eq => { const p=G.lideres[eq]; return p && jugadores.has(p) && jugadores.get(p).eq===eq ? jugadores.get(p).nombre : null; });
     return {
-      t:'estado', final:!!G.final, intro:G.fase==='lobby'?intro:null, presencial:!!G.presencial,relojManual:!!G.relojManual, pausa:G.pausa?{ms:G.pausa.ms,dr:G.pausa.dr,motivo:G.pausa.id?'Esperando a '+(nombreDe(G.pausa.id)||'un jugador')+' para recuperar su turno.':''}:null,registros:registros(), subita:!!G.subita,limite:limite(),tituloRonda:tituloRonda(),definicion:G.terminadas>=5&&G.campeon===null, categoria:q?tema(q):'', duelo, salida:G.fase==='enf'?salida:0, espera:espera(), equipos:G.equipos, fase:G.fase, qi:G.qi, totalQ:PREGUNTAS.length, pregunta:q?q.p:'',
+      t:'estado', tableroCel:!!G.tableroCel, final:!!G.final, intro:G.fase==='lobby'?intro:null, presencial:!!G.presencial,relojManual:!!G.relojManual, pausa:G.pausa?{ms:G.pausa.ms,dr:G.pausa.dr,motivo:G.pausa.id?'Esperando a '+(nombreDe(G.pausa.id)||'un jugador')+' para recuperar su turno.':''}:null,registros:registros(), subita:!!G.subita,limite:limite(),tituloRonda:tituloRonda(),definicion:G.terminadas>=5&&G.campeon===null, categoria:q?tema(q):'', duelo, salida:G.fase==='enf'?salida:0, espera:espera(), equipos:G.equipos, fase:G.fase, qi:G.qi, totalQ:PREGUNTAS.length, pregunta:q?q.p:'',
       n: q ? q.r.length : 0, revel: q ? q.r.map((r,i)=>G.revel[i]?{txt:r[0],pts:r[1],top:r[1]===Math.max(...q.r.map(x=>x[1])),sinAcierto:G.revel[i]===2}:null) : [],
       taches:G.taches, banco:G.banco, mult:G.mult, buzz:G.buzz?{eq:G.buzz.eq,nombre:G.buzz.nombre}:null,
       reps:rn, control:G.control, turno:G.turno, dice:G.dice, ganoRonda:G.ganoRonda, campeon:G.campeon,
@@ -2898,6 +3045,7 @@ async function iniciarTV(solicitada,presencial=false,presentador=false){
     const j=jugadores.get(pid); if (!j||!j.conn||!j.conn.open) return;
     const s = publico(); s.rol='jugador';
     s.listo=!!s.espera&&G.preparar.ids.includes(pid);
+    if(G.tableroCel)s.tacheVisual=golpeVisual?.qi===G.qi?golpeVisual:null;
     s.yo = {nombre:j.nombre, eq:j.eq};s.fotoPropia=!!fotos()[refFoto(pid)];
     s.soyRep = G.reps.includes(pid);
     s.soyLider = G.lideres[j.eq]===pid;
@@ -3116,6 +3264,7 @@ async function iniciarTV(solicitada,presencial=false,presentador=false){
         break;
       }
       case 'mezclar': if(G.fase==='lobby') G.mezcla=!G.mezcla; break;
+      case 'tableroCel': G.tableroCel=!G.tableroCel; revision++; break;
       case 'siguiente': {
         if(intro)terminarPresentacion(true);
         const libres=disponibles();if(m.qi!=null&&!libres.includes(m.qi))return;
@@ -4022,6 +4171,11 @@ function iniciarMovil(rol, codigoIni){
     if(S.cuenta)detener.click();else estado.textContent=inicial?'Corrige el texto antes de mostrarlo.':'Reloj detenido. Ya puedes registrar la respuesta.';
   }
 
+  function avisoVozAlta(){
+    const t=mw.querySelector('.tarjeta');if(!t)return;
+    t.innerHTML='<div class="msg">Aquí se contesta en voz alta</div><div class="sub">El conductor te anota en tu familia. En tu celular puedes seguir el tablero.</div><button class="btn oro">👀 Ver el tablero</button>';
+    t.querySelector('button').onclick=()=>{location.href=location.pathname+'?ver='+codigo};
+  }
   function recibir(m){
     if (!m||typeof m!=='object') return;
     if(rol==='jugador'&&m.t==='fotoJugadorClave'){responderClaveFotoJugador(m);return}
@@ -4038,8 +4192,8 @@ function iniciarMovil(rol, codigoIni){
       if(m.t==='ideas'&&S.meToca&&Array.isArray(m.lista)){S.ideas=m.lista;pintarIdeas();return}
       if(m.t==='recibida'&&$('#idea-estado')){$('#idea-estado').textContent='✓ Sugerencia enviada';return}
     }
-    if(m.t==='info'){nomFams=m.fams;if(!dentro)mw.querySelectorAll('.elige [data-eq]').forEach(b=>b.textContent=nomFams[+b.dataset.eq]);if(m.presencial&&$('#r-err'))$('#r-err').textContent='Esta sala es presencial. Pide al conductor que te registre.';return}
-    if(m.t==='solo-presencial'){dentro=false;clearTimeout(reintento);conn?.close();clearTimeout(reintento);conn=null;registro();$('#r-err').textContent='Esta sala es presencial. Pide al conductor que te registre.';return}
+    if(m.t==='info'){nomFams=m.fams;if(!dentro)mw.querySelectorAll('.elige [data-eq]').forEach(b=>b.textContent=nomFams[+b.dataset.eq]);if(m.presencial)avisoVozAlta();return}
+    if(m.t==='solo-presencial'){dentro=false;clearTimeout(reintento);conn?.close();clearTimeout(reintento);conn=null;registro();avisoVozAlta();return}
     if(m.t==='fotoEstado'&&rol==='conductor'){const el=$('#pres-foto-aviso');if(el)el.textContent=m.ok?'Foto guardada en el tablero.':(m.error||'No se pudo guardar la foto.');return}
     if (m.t!=='estado') return;
     const antes = S;
@@ -4065,7 +4219,7 @@ function iniciarMovil(rol, codigoIni){
     }
     if($('#pausa-m'))$('#pausa-m').hidden=['fin','lobby'].includes(S.fase)||S.final;
     verPausa(S.pausa,rol==='conductor'?()=>acc('continuar'):null,()=>resultados(S));
-    if(rol==='visor')animarTachePantalla(S.pausa||S.final||S.fase==='lobby'?null:S.tacheVisual?.qi===S.qi?S.tacheVisual:null);
+    if(rol==='visor'||rol==='jugador'&&S.tableroCel)animarTachePantalla(S.pausa||S.final||S.fase==='lobby'?null:S.tacheVisual?.qi===S.qi?S.tacheVisual:null);
     if(S.pausa){cancelarMicro();vibrar(0);return}
 
     if (rol==='jugador') {
@@ -4081,6 +4235,7 @@ function iniciarMovil(rol, codigoIni){
         return;
       }
     }
+    if(rol==='jugador'&&S.tableroCel)narrar(antes);
     rol==='conductor' ? pintarCond() : pintarJug();
     if(pendiente)reenviarTexto();
     if(rol==='conductor' && S.dice && (S.dice.texto!==antes?.dice?.texto || S.dice.nombre!==antes?.dice?.nombre) && !document.querySelector('dialog[open]'))mw.querySelector('.c-dice')?.scrollIntoView({block:'center'});
@@ -4148,6 +4303,10 @@ function iniciarMovil(rol, codigoIni){
     $('#audio-local').onclick=()=>{vozLocal=!vozLocal;window.speechSynthesis?.cancel();if(vozLocal)hablar('¡Bienvenidos a la sala!',{prueba:''});verTablero(s)};
     $('#visor-full').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.()}catch{}};
     if($('#visor-vincular'))$('#visor-vincular').onclick=vincularPantalla;
+    narrar(antes);
+  }
+  function narrar(antes){
+    const s=S;
     if(antes&&s.intro&&(s.intro.id!==antes.intro?.id||s.intro.paso!==antes.intro?.paso)){
       if(vozLocal)hablar(introTexto(s,s.intro.paso),{prueba:''});confeti(65);
     }
@@ -4160,6 +4319,21 @@ function iniciarMovil(rol, codigoIni){
       const i=s.revel.findIndex((r,k)=>r&&!antes.revel[k]);
       if(i>=0&&antes.qi===s.qi){const r=s.revel[i];hablar((r.sinAcierto?'Respuesta que faltó. ':'')+'Respuesta número '+(i+1)+'. '+r.txt+'. '+(r.top?'¡La más popular! ':'')+r.pts*s.mult+' puntos.'+(r.sinAcierto?' No suma al marcador.':''),{prueba:''})}
     }
+  }
+  // Tablero dentro del celular del jugador, para cuando no hay TV.
+  let revelPrevio={qi:null,n:[]};
+  function tableroJugador(s){
+    if(s.final||s.fase==='lobby')return '';
+    if(s.fase==='dr')return s.dr?'<section class="tab-cel"><header><b>Dinero Rápido</b><span>'+s.dr.total+' / '+s.dr.meta+'</span></header><div class="tab-dr">'+s.dr.filas.map((l,i)=>'<div><b class="'+(s.dr.j-1===i?'activo':'')+'">'+esc(s.dr.nombres[i])+'</b>'+l.map(r=>'<p class="'+(r?.txt?'vista':'')+'"><span>'+(r?.txt?esc(r.txt):'')+'</span><i>'+(r?.txt?r.pts:'—')+'</i></p>').join('')+'</div>').join('')+'</div></section>':'';
+    if(s.fase==='enf')return s.soyRep?'':'<section class="tab-cel">'+caraACara(s)+'</section>';
+    const eq=s.fase==='robo'?1-s.turno:s.fase==='enf_resp'?s.enfContesta:s.fase==='juego'?s.turno:s.fase==='decide'?s.control:null;
+    const quien=s.fase==='fin'?'Respuestas':s.fase==='decide'?'Decide '+s.equipos[eq].nombre:(s.fase==='robo'?'Roba ':'Contesta ')+(s.quien?.nombre||s.equipos[eq]?.nombre||'');
+    const nuevas=revelPrevio.qi===s.qi?s.revel.map((r,i)=>!!r&&!revelPrevio.n[i]):[];
+    revelPrevio={qi:s.qi,n:s.revel.map(Boolean)};
+    let k=-1;const filas=filasPublicas(s).replace(/<div class="(vista[^"]*|)"><small>/g,(m,c)=>{k++;return nuevas[k]?'<div class="'+c+' recien"><small>':m});
+    return '<section class="tab-cel"><header><b>'+esc(quien)+'</b><button type="button" id="voz-cel" aria-pressed="'+vozLocal+'">'+(vozLocal?'🔊 Voz':'🔇 Voz')+'</button></header>'+
+      (s.dice&&['enf_resp','juego','robo'].includes(s.fase)?'<p class="tab-dice">“'+esc(s.dice.texto)+'”<small>'+esc(s.dice.nombre)+'</small></p>':'')+filas+
+      (s.fase==='fin'?'':'<div class="taches-panel">'+htmlTaches(s)+'</div>')+'</section>';
   }
   function pintarJug(){
     const s=S; if(!s) return;
@@ -4193,13 +4367,14 @@ function iniciarMovil(rol, codigoIni){
           <div class="sub">Espera a que el conductor empiece el juego.</div>`; break; }
       case 'enf':
         if (s.soyRep) cuerpo = `<div class="msg">¡Te toca el cara a cara!</div><div class="sub">Contra ${esc(enfRival||'la otra familia')} · Pulsa cuando diga ¡YA!</div><button id="buzzer" ${s.puedeBuzz?'':'disabled'}>${s.salida===4?'Espera':s.salida||'¡YA!'}</button>`;
+        else if(s.tableroCel)cuerpo='<div class="msg">Cara a cara</div>';
         else cuerpo = `<div class="msg">Cara a cara</div><div class="sub">${esc(s.reps[0]||fam(0))} vs ${esc(s.reps[1]||fam(1))}</div><div class="sub"> ${s.salida===4?'Prepárense':s.salida||'¡YA!'}</div>`;
         break;
       case 'enf_resp': {
         const quien = s.quien ? esc(s.quien.nombre) : fam(s.enfContesta);
         if (s.meToca) cuerpo = `<div class="msg">Tu respuesta</div><div class="sub">${s.gane ? 'Presionaste primero. ' : 'Si tu respuesta es más alta que la de tu rival, tu familia gana el control. '}Usa el micrófono o escribe.</div>` + txtBox('Escribe tu respuesta (opcional)');
         else if (s.puedeTexto) cuerpo = `<div class="msg">🎤 Le toca a tu familia</div>` + txtBox('Respuesta (opcional)');
-        else cuerpo = `<div class="msg">🎤 Contesta ${quien}</div><div class="sub">${fam(s.enfContesta)} · mira la pantalla 👀</div>`;
+        else cuerpo = `<div class="msg">🎤 Contesta ${quien}</div><div class="sub">${fam(s.enfContesta)} ${s.tableroCel?'':' · mira la pantalla 👀'}</div>`;
         break; }
       case 'decide':
         if (yo.eq===s.control && s.mando) cuerpo = `<div class="msg">¡Ganaron el control!</div><div class="sub">${s.soyLider?'👑 Tú decides: ':''}¿Juegan esta pregunta o se la pasan a ${fam(1-s.control)}?</div>
@@ -4227,7 +4402,7 @@ function iniciarMovil(rol, codigoIni){
           ${s.listo?'':'<button class="btn verde" id="j-listo">¡Estoy listo!</button>'}
           <small>${s.espera.listos} de ${s.espera.total} listos · El conductor inicia la ronda</small></div>`:'<div class="sub">Espera al conductor.</div>'; break;
       case 'dr':
-        cuerpo = `<div class="msg">💰 ¡Dinero Rápido!</div><div class="sub">${s.dr?esc(s.dr.nombres[0])+' y '+esc(s.dr.nombres[1]):''} juegan por su familia. ¡Mira la pantalla!</div>`; break;
+        cuerpo = `<div class="msg">💰 ¡Dinero Rápido!</div><div class="sub">${s.dr?esc(s.dr.nombres[0])+' y '+esc(s.dr.nombres[1]):''} juegan por su familia.${s.tableroCel?'':' ¡Mira la pantalla!'}</div>`; break;
     }
     if(s.final&&s.campeon!=null)cuerpo=premiacionHTML(s);
     const cambio=turnoPintado!==s.turnoId;
@@ -4236,19 +4411,22 @@ function iniciarMovil(rol, codigoIni){
     const prev = !cambio && $('#j-txt') ? $('#j-txt').value : '';
     const activo = document.activeElement ? document.activeElement.id : '';
     const prevFam = activo==='j-fam' ? $('#j-fam').value : null;
+    const tab=s.tableroCel?tableroJugador(s):'',primero=!!tab&&!(s.meToca||s.puedeTexto||s.sugerir||s.fase==='enf'||s.fase==='fin'||s.fase==='decide'&&yo.eq===s.control&&s.mando);
+    mw.classList.toggle('con-tablero',!!tab);
     mw.innerHTML = `
       <div><span class="chip" style="background:var(--eq${yo.eq}-fondo)">${s.soyLider?'👑 ':''}${esc(yo.nombre)} · ${fam(yo.eq)}</span></div>
       <div class="marcador"><div class="a ${yo.eq===0?'yo':''}">${fam(0)}<b>${s.equipos[0].pts}</b></div><div class="b ${yo.eq===1?'yo':''}">${fam(1)}<b>${s.equipos[1].pts}</b></div></div>
       ${s.qi>=0 && s.fase!=='dr' && s.fase!=='lobby' ? preguntaMovil(s) : ''}
       ${s.msCuenta>0?`<div id="reloj-jugador" role="timer"><span>${s.puedeTexto?'¡Tu turno!':'Tiempo para responder'}</span><b></b></div>`:''}
       ${s.fase==='juego'&&s.taches===2?`${momento(s)}`:''}
-      ${cuerpo}
-      ${s.n&&s.fase!=='lobby'&&s.fase!=='dr'?`<details class="tarjeta" ${$('#ver-publicas')?.open?'open':''} id="ver-publicas"><summary>Tablero · ${s.banco} puntos</summary>${filasPublicas(s)}</details>`:''}
+      ${primero?tab+cuerpo:cuerpo+tab}
+      ${!s.tableroCel&&s.n&&s.fase!=='lobby'&&s.fase!=='dr'?`<details class="tarjeta" ${$('#ver-publicas')?.open?'open':''} id="ver-publicas"><summary>Tablero · ${s.banco} puntos</summary>${filasPublicas(s)}</details>`:''}
       ${s.ideas&&!s.dice?'<div id="ideas" aria-live="polite"></div>':''}
       <div class="estado-con"  id="ec"></div>`;
     con(conTxt, conMal);
     marcarTurno(s);
     relojJugador();actualizarFotoJugador();
+    if($('#voz-cel'))$('#voz-cel').onclick=()=>{vozLocal=!vozLocal;window.speechSynthesis?.cancel();if(vozLocal)hablar(s.pregunta,{prueba:''});pintarJug()};
     if(cambio&&s.puedeTexto)window.scrollTo(0,0);
     const listo=$('#j-listo');
     if(listo)listo.onclick=()=>{
@@ -4414,6 +4592,7 @@ function iniciarMovil(rol, codigoIni){
           <button class="btn verde" data-a="siguiente" ${s.siguiente?'':'disabled'}>▶ Empezar pregunta</button>
           <button class="btn gris" data-a="mezclar" aria-pressed="${!!s.mezcla}">Mezclar preguntas · ${s.mezcla?'Sí':'No'}</button>`;
         if(s.presencial)botones='<button class="btn oro" id="c-roster">Registrar / editar familias</button>'+s.famsC.map((l,e)=>'<div class="tarjeta grupo-m equipo-'+e+'"><strong>'+fam(e)+'</strong><small>'+ (l.map(j=>(j.lider?'👑 ':'')+esc(j.n)).join(' · ')||'Sin integrantes registrados')+'</small></div>').join('')+'<button class="btn verde" data-a="siguiente" '+(s.siguiente?'':'disabled')+'>▶ Empezar pregunta</button><button class="btn gris" data-a="mezclar">Mezclar preguntas · '+(s.mezcla?'Sí':'No')+'</button>';
+        botones+='<button class="btn gris" data-a="tableroCel" aria-pressed="'+!!s.tableroCel+'" '+(s.presencial?'hidden':'')+'>Tablero en los celulares · '+(s.tableroCel?'Sí':'No')+'</button>';
         botones='<button class="btn oro" data-a="'+(s.intro?'saltarPresentacion':'presentarFamilias')+'">'+(s.intro?'Saltar presentación':'🎉 Presentar familias')+'</button>'+botones;
         break;
       case 'enf': fase = `1️⃣ CARA A CARA — lee la pregunta en voz alta. Pasan <b>${esc(s.reps[0]||fam(0))}</b> y <b>${esc(s.reps[1]||fam(1))}</b>. ${s.presencial?'Pide que levanten la mano.':'Espera a que alguien presione el botón.'}`;
