@@ -821,6 +821,71 @@ body{--eq0-fondo:#97203e;--eq0-sombra:#490f28;--eq0-borde:#cc5267;--eq1-fondo:#0
 @media(max-width:760px){#tv .fam .foto-fam{width:45px;height:45px}}
 @media(max-height:650px){#inicio{gap:10px}#inicio h1{width:min(88vw,65vh,820px)}}
 @media(max-width:600px){#inicio .hist-inicio{min-height:40px}}
+#btn-presencial{background:linear-gradient(#ffe6a0,#ffbb41);color:#38200d;border-color:#ffedb0;box-shadow:0 4px #a95a10;font-size:clamp(18px,2.5vh,25px);padding:12px 15px}
+#btn-presencial small{display:block;font-size:12px;font-weight:700;color:#64401b;margin-top:4px}
+#btn-crear{color:#fff;background:linear-gradient(#214c6a,#143752);border-color:#6795a9;box-shadow:0 4px #051b31}
+#inicio{gap:clamp(8px,1.4vh,16px)}
+#inicio h1{width:min(90vw,68vh,700px)}
+.menu-fiesta{gap:10px}
+.presencial [hidden]{display:none!important}
+.pres-central{display:flex;flex-direction:column;gap:12px;justify-content:center;background:linear-gradient(155deg,#153a55,#07253b)!important;color:#fff8e7!important;box-shadow:0 0 0 2px #52768e!important}
+.pres-central .sello{font-size:12px;color:#ffe18e}
+.pres-central h2{font-size:clamp(24px,3.4vh,42px);line-height:1.05}
+.pres-central p{font-size:15px;line-height:1.35}
+.pres-central small{font-size:12px;opacity:.9;line-height:1.3}
+.pres-avatar{width:44px;height:44px;flex:none;border-radius:50%;object-fit:cover;border:2px solid #ffdb80;display:grid;place-items:center;overflow:hidden;background:#112d45;font-size:15px;color:#ffdf87;font-weight:900}
+.presencial .col-fam li[data-foto-id]{display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+.presencial .col-fam ul{max-height:38vh;overflow:auto}
+.presencial .col-fam li .pres-avatar{width:clamp(28px,5vh,58px);height:clamp(28px,5vh,58px)}
+.foto-duelo{justify-self:center;transform:skew(5deg)}
+.foto-duelo .pres-avatar{width:clamp(64px,17vh,174px);height:clamp(64px,17vh,174px);border:3px solid #ffdd7a}
+.foto-premio{display:flex;justify-content:center}
+.foto-premio .pres-avatar{width:clamp(65px,14vh,140px);height:clamp(65px,14vh,140px)}
+.turno-persona{display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(90deg,#0b2b40,#163b52);border:1px solid #668b9a;border-radius:16px;padding:5px 12px;min-width:0}
+.turno-persona.equipo-0{background:linear-gradient(90deg,var(--eq0-sombra),var(--eq0-fondo),var(--eq0-sombra))}
+.turno-persona.equipo-1{background:linear-gradient(90deg,var(--eq1-sombra),var(--eq1-fondo),var(--eq1-sombra))}
+.turno-persona .pres-avatar{width:clamp(45px,7vh,80px);height:clamp(45px,7vh,80px)}
+.turno-persona small{font-size:clamp(12px,1.6vh,18px);text-transform:uppercase;letter-spacing:.08em;font-weight:900;color:#ffe49b;display:block}
+.turno-persona strong{font-size:clamp(20px,4vh,44px);font-weight:1000;overflow-wrap:anywhere;line-height:1}
+.turno-persona>span:not(.pres-avatar){font-size:clamp(12px,2vh,24px);font-weight:800;opacity:.9;margin-left:1.5vw}
+.registro-pres{width:min(94vw,760px);max-height:92dvh;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:16px}
+.registro-pres:not([open]){display:none}
+.registro-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.registro-head h2{font-size:26px}
+.registro-head p{font-size:14px;opacity:.88}
+.registro-head>button{border-radius:100%;width:44px;height:44px;background:#284359;font-size:18px}
+#pres-grupos{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:12px}
+.registro-equipo{min-width:0;display:grid;gap:10px;border:1px solid #64839a;border-radius:18px;padding:12px}
+.registro-equipo.equipo-0{background:linear-gradient(140deg,var(--eq0-sombra),#071e34)}
+.registro-equipo.equipo-1{background:linear-gradient(140deg,var(--eq1-sombra),#071e34)}
+.equipo-header{display:flex;align-items:center;gap:10px;text-align:left;min-width:0}
+.equipo-header h3{font-size:20px;overflow-wrap:anywhere}
+.equipo-header small,.persona-nombre small{display:block;color:#ffe0a0;font-size:12px;font-weight:800}
+.foto-ed{display:flex;align-items:center;gap:5px;flex-direction:column;flex:none}
+.foto-ed>div{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;align-items:center}
+.foto-boton{display:inline-flex;align-items:center;justify-content:center;padding:7px 9px;background:#263f58;border:1px solid #678ba2;border-radius:9px;font-size:12px;color:white;font-weight:800;cursor:pointer;position:relative;overflow:hidden}
+.foto-boton input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.foto-boton.no-foto{opacity:.55}
+.mini-accion{background:#24415a;color:#fff1c8;border-radius:8px;min-height:34px;padding:6px 8px;font-size:12px;font-weight:800}
+.mini-accion:disabled{opacity:.5}
+.equipo-header .pres-avatar{width:64px;height:64px}
+.personas-pres{display:grid;gap:7px}
+.persona-fila{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 8px;padding:8px;border-radius:12px;background:#051b30b0;align-items:center}
+.persona-nombre{text-align:left;overflow-wrap:anywhere}
+.persona-mandos{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.registro-add{display:flex;gap:5px}
+.registro-add input{min-width:0;flex:1;font:inherit;font-size:14px;border-radius:10px;background:#fff8ea;color:#152b40;border:0;padding:10px}
+.registro-add button{min-width:max-content;background:#007b64;border-radius:10px;font-weight:900;font-size:14px;padding:10px;color:white}
+.sin-personas{font-size:13px;opacity:.8}
+.pres-pie{display:grid;gap:7px}
+.pres-pie label{display:flex;gap:8px;align-items:center;justify-content:flex-start;font-weight:800;font-size:15px}
+.pres-pie input[type=checkbox]{width:19px;height:19px;accent-color:#ffd16f}
+.pres-pie small,#pres-foto-aviso{font-size:13px;color:#ffe7ab}
+.registro-finalistas{display:grid;gap:12px}
+.registro-finalistas label{display:grid;gap:6px}
+.registro-finalistas input{font-size:17px;background:#fff8ea;color:#152b40;border:0;border-radius:10px;padding:12px}
+@media(max-width:600px){#pres-grupos{grid-template-columns:1fr}.registro-pres{padding:12px}.foto-duelo{transform:none}.foto-duelo .pres-avatar{width:62px;height:62px}.turno-persona>span:not(.pres-avatar){font-size:12px;max-width:27%}.turno-persona{gap:8px}}
+@media(max-height:650px){#inicio h1{width:min(84vw,55vh,600px)}}
 </style>
 </head>
 <body>
@@ -862,7 +927,7 @@ body{--eq0-fondo:#97203e;--eq0-sombra:#490f28;--eq0-borde:#cc5267;--eq1-fondo:#0
 </g>
 <g fill="#ffda70"><path id="spark" d="M131 139l5 16 17 1-14 10 5 17-13-10-14 10 5-17-14-10 17-1Z"/><use href="#spark" x="398"/></g></svg></h1>
   <p>Dos familias. Una meta de 300 puntos.</p>
-  <div class="menu-fiesta"><button class="btn oro" id="btn-crear" title="Mantén abierta esta pantalla durante la partida"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Crear sala en línea</button>
+  <div class="menu-fiesta"><button class="btn oro" id="btn-presencial"><span aria-hidden="true">🎉</span><span>Jugar en persona<small>Sin celular para los jugadores</small></span></button><button class="btn oro" id="btn-crear" title="Mantén abierta esta pantalla durante la partida"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Crear sala en línea</button>
   <button class="btn verde" id="btn-unirme"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Jugar con código</button>
   <button class="btn gris" id="btn-ver"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Ver tablero con código</button></div>
   <button class="btn gris oculto" id="reanudar"></button><button type="button" class="hist-inicio" id="historial-inicio">Historial de partidas</button>
@@ -878,7 +943,7 @@ body{--eq0-fondo:#97203e;--eq0-sombra:#490f28;--eq0-borde:#cc5267;--eq1-fondo:#0
   <div class="preg" id="preg"></div>
   <div id="listos-tv" class="oculto" role="status"></div>
   <div id="respuesta-tv" class="oculto" aria-live="polite"></div>
-  <div id="encuentro" class="oculto"></div><div class="tablero" id="tablero"></div>
+  <div id="turno-pres" class="oculto" aria-live="polite"></div><div id="encuentro" class="oculto"></div><div class="tablero" id="tablero"></div>
   <div class="dr oculto" id="dr-tv"></div>
   <div class="tv-bottom"><div id="cuenta" class="oculto"><span></span></div>
     <div class="ticker" id="ticker"></div>
@@ -938,6 +1003,85 @@ function victoria(s){
  const e=s.equipos[s.campeon];
  return '<section class="victoria"><svg aria-hidden="true" viewBox="0 0 160 126"><defs><linearGradient id="metal"><stop stop-color="#bb6615"/><stop offset=".28" stop-color="#fff8aa"/><stop offset=".58" stop-color="#ffbd28"/><stop offset=".85" stop-color="#d97d09"/><stop offset="1" stop-color="#ffdf6f"/></linearGradient></defs><g fill="none" stroke="#ffd569" stroke-width="7"><path d="M43 23H16Q16 64 54 65M117 23H144Q144 64 106 65"/></g><path fill="url(#metal)" d="M38 10H122Q120 71 87 81V96L104 105H56L73 96V81Q40 71 38 10M47 109H113V119H47Z"/><path fill="#994413" d="M80 23L86 36 101 38 90 48 93 63 80 56 67 63 70 48 59 38 74 36Z"/></svg><small>✦ &nbsp; Familia campeona &nbsp; ✦</small><h2>'+esc(e.nombre)+'</h2><strong>'+e.pts+' puntos'+(s.subita?' · Victoria en muerte súbita':'')+'</strong></section>';
 }
+/* Registro presencial: imágenes opcionales y datos de los participantes. */
+const fotoValida=u=>typeof u==='string'&&u.length<70000&&/^data:image\/jpeg;base64,[a-z0-9+/=]+$/i.test(u);
+function miniFoto(u,n){
+  return fotoValida(u)?'<img class="pres-avatar" src="'+u+'" alt="">':'<span class="pres-avatar iniciales" aria-hidden="true">'+esc(String(n||'').trim().split(/\s+/).slice(0,2).map(x=>x[0]?.toUpperCase()||'').join('')||'●')+'</span>';
+}
+async function prepararFoto(file){
+  if(!file||file.size>12000000)throw Error('Elige una foto de menos de 12 MB.');
+  const u=URL.createObjectURL(file);
+  try{
+    const im=new Image();im.src=u;await im.decode();
+    const cv=document.createElement('canvas');cv.width=cv.height=192;
+    const lado=Math.min(im.width,im.height);
+    cv.getContext('2d').drawImage(im,(im.width-lado)/2,(im.height-lado)/2,lado,lado,0,0,192,192);
+    let f=cv.toDataURL('image/jpeg',.73);
+    if(!fotoValida(f))f=cv.toDataURL('image/jpeg',.48);
+    if(!fotoValida(f))throw Error('Elige otra foto.');
+    return f;
+  }finally{URL.revokeObjectURL(u)}
+}
+function aBase64(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s)}
+const deBase64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function llaveFoto(hex){
+  if(!/^[a-f0-9]{64}$/.test(hex||'')||!window.crypto?.subtle)throw Error('Escanea el QR privado del conductor.');
+  return crypto.subtle.importKey('raw',Uint8Array.from(hex.match(/../g),v=>parseInt(v,16)),{name:'AES-GCM'},false,['encrypt','decrypt']);
+}
+let registroPres=null;
+function abrirRegistro(datos,accionFoto,guardarFoto,puedeFoto,verFoto=null){
+  if(registroPres?.d.open){actualizarRegistro(datos);return}
+  const d=document.createElement('dialog');d.className='invitar registro-pres';d.id='registro-pres';
+  d.innerHTML='<header class="registro-head"><div><h2>Registrar familias</h2><p>Los jugadores contestarán en voz alta.</p></div><button type="button" id="pres-cerrar" aria-label="Cerrar">✕</button></header><div id="pres-grupos"></div><div class="pres-pie"><label><input id="pres-reloj-manual" type="checkbox"> Iniciar cronómetro a mi ritmo</label><small>Desactivado = empieza automáticamente con el tiempo configurado.</small><div id="pres-foto-aviso" role="status"></div><button class="btn verde" type="button" id="pres-listo-reg">Listo</button></div>';
+  document.body.append(d);
+  registroPres={d,datos,accionFoto,guardarFoto,puedeFoto,verFoto,firma:null};
+  const cerrar=()=>d.close();
+  d.querySelector('#pres-cerrar').onclick=cerrar;d.querySelector('#pres-listo-reg').onclick=cerrar;
+  d.onclose=()=>{if(registroPres?.d===d)registroPres=null;d.remove()};
+  d.querySelector('#pres-reloj-manual').onchange=e=>accionFoto({a:'relojPres',manual:e.target.checked});
+  actualizarRegistro(datos);d.showModal();
+}
+function actualizarRegistro(datos){
+  const r=registroPres;if(!r)return;
+  r.datos=datos;
+  const firma=JSON.stringify([datos.equipos.map(e=>e.nombre),datos.famsC,datos.fotosMarcadas,datos.relojManual,datos.fotoRevision]);
+  if(firma===r.firma)return;r.firma=firma;
+  const cont=r.d.querySelector('#pres-grupos');
+  const prev=[0,1].map(i=>cont.querySelector('#pres-nuevo-'+i)?.value||'');
+  const activo=document.activeElement?.id;
+  const sc=r.d.scrollTop;
+  const foto=(key,n)=>{
+    const marcada=(datos.fotosMarcadas||[]).includes(key),u=r.verFoto?.(key);
+    return '<div class="foto-ed">'+miniFoto(u,n)+'<div><label class="foto-boton '+(!r.puedeFoto()?'no-foto':'')+'">'+(marcada?'Cambiar':'Añadir')+' foto<input type="file" accept="image/*" aria-label="Foto de '+esc(n)+'" data-foto-pres="'+esc(key)+'" '+(!r.puedeFoto()?'disabled':'')+'></label>'+(marcada?'<button class="mini-accion" data-borrar-foto="'+esc(key)+'" '+(!r.puedeFoto()?'disabled':'')+'>Quitar</button>':'')+'</div></div>';
+  };
+  cont.innerHTML=datos.equipos.map((e,i)=>{
+    const l=datos.famsC[i]||[];
+    return '<section class="registro-equipo equipo-'+i+'"><div class="equipo-header">'+foto(String(i),e.nombre)+'<div><small>Familia '+(i+1)+'</small><h3>'+esc(e.nombre)+'</h3><button class="mini-accion" data-fam-pres="'+i+'">Cambiar nombre</button></div></div><div class="personas-pres">'+(l.length?l.map(j=>'<article class="persona-fila">'+foto('p:'+j.pid,j.n)+'<div class="persona-nombre"><b>'+esc(j.n)+'</b><small>'+(j.lider?'Capitán':'Participante')+'</small></div><div class="persona-mandos"><button class="mini-accion" data-cap-pres="'+esc(j.pid)+'" '+(j.lider?'disabled':'')+' title="Hacer capitán">👑</button><button class="mini-accion" data-edit-pres="'+esc(j.pid)+'" title="Editar nombre">✎</button><button class="mini-accion" data-mov-pres="'+esc(j.pid)+'" title="Cambiar de familia">⇄</button><button class="mini-accion" data-del-pres="'+esc(j.pid)+'" title="Quitar jugador">✕</button></div></article>').join(''):'<p class="sin-personas">También pueden jugar solo como familia.</p>')+'</div><form class="registro-add" data-eq-pres="'+i+'"><input id="pres-nuevo-'+i+'" aria-label="Nombre de integrante" placeholder="Nombre de integrante" maxlength="24" required value="'+esc(prev[i])+'"><button type="submit">+ Agregar</button></form></section>';
+  }).join('');
+  r.d.querySelector('#pres-reloj-manual').checked=!!datos.relojManual;
+  if(!r.puedeFoto())r.d.querySelector('#pres-foto-aviso').textContent='Para usar la cámara de este celular, escanea el QR privado del conductor. También puedes cargar las fotos desde el tablero.';
+  const enviar=(op,extra)=>r.accionFoto({a:'registroPres',op,...extra});
+  cont.querySelectorAll('[data-eq-pres]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const eq=+f.dataset.eqPres,inp=f.querySelector('input'),nombre=inp.value.trim();if(!nombre)return;inp.value='';enviar('agregar',{eq,nombre})});
+  cont.querySelectorAll('[data-fam-pres]').forEach(b=>b.onclick=()=>{const eq=+b.dataset.famPres,nombre=prompt('Nombre de la familia',r.datos.equipos[eq].nombre);if(nombre?.trim())enviar('familia',{eq,nombre})});
+  const jugadores=()=>r.datos.famsC.flat();
+  cont.querySelectorAll('[data-edit-pres]').forEach(b=>b.onclick=()=>{const pid=b.dataset.editPres,nombre=prompt('Nombre del jugador',jugadores().find(j=>j.pid===pid)?.n||'');if(nombre?.trim())enviar('editar',{pid,nombre})});
+  cont.querySelectorAll('[data-cap-pres]').forEach(b=>b.onclick=()=>enviar('capitan',{pid:b.dataset.capPres}));
+  cont.querySelectorAll('[data-mov-pres]').forEach(b=>b.onclick=()=>enviar('mover',{pid:b.dataset.movPres}));
+  cont.querySelectorAll('[data-del-pres]').forEach(b=>b.onclick=()=>{const pid=b.dataset.delPres;if(confirm('¿Quitar a '+(jugadores().find(j=>j.pid===pid)?.n||'este jugador')+' de la familia?'))enviar('quitar',{pid})});
+  const status=r.d.querySelector('#pres-foto-aviso');
+  cont.querySelectorAll('[data-foto-pres]').forEach(inp=>inp.onchange=async()=>{if(!inp.files?.[0])return;status.textContent='Preparando foto…';try{await r.guardarFoto(inp.dataset.fotoPres,await prepararFoto(inp.files[0]));}catch(e){status.textContent=e.message||'No se pudo guardar la foto.'}});
+  cont.querySelectorAll('[data-borrar-foto]').forEach(b=>b.onclick=async()=>{try{await r.guardarFoto(b.dataset.borrarFoto,'')}catch(e){status.textContent=e.message}});
+  r.d.scrollTop=sc;
+  if(activo?.startsWith('pres-nuevo-'))r.d.querySelector('#'+activo)?.focus({preventScroll:true});
+}
+function elegirFinalistas(s,aceptar){
+  const d=document.createElement('dialog');d.className='invitar registro-pres';document.body.append(d);
+  const l=s.famsC?.[s.campeon]||[];
+  d.innerHTML='<h2>Dinero Rápido</h2><p>Elige dos integrantes de '+esc(s.equipos[s.campeon].nombre)+'.</p><form class="registro-finalistas">'+[0,1].map(i=>'<label>Finalista '+(i+1)+'<input name="finalista" list="pres-finalistas" required maxlength="24" value="'+esc(l[i]?.n||'')+'" placeholder="Nombre"></label>').join('')+'<datalist id="pres-finalistas">'+l.map(j=>'<option value="'+esc(j.n)+'"></option>').join('')+'</datalist><p>El segundo finalista debe esperar sin escuchar al primero.</p><button class="btn verde">Empezar Dinero Rápido</button><button class="btn gris" type="button" id="pres-cancel-final">Cancelar</button></form>';
+  d.querySelector('form').onsubmit=e=>{e.preventDefault();const ns=[...d.querySelectorAll('input')].map(x=>x.value.trim());if(!ns[0]||!ns[1]||ns[0]===ns[1]){alert('Elige dos finalistas distintos.');return}aceptar(ns[0],ns[1]);d.close()};
+  d.querySelector('#pres-cancel-final').onclick=()=>d.close();d.onclose=()=>d.remove();d.showModal();
+}
+
 const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 const codigoNuevo = () => { const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let c=''; for(let i=0;i<6;i++) c+=a[Math.floor(Math.random()*a.length)]; return c; };
 const pinNuevo = () => String(Math.floor(1000+Math.random()*9000));
@@ -950,15 +1094,21 @@ const azar = () => Math.random().toString(36).slice(2,10) + Date.now().toString(
 class Emisor { constructor(){ this._h={}; } on(e,f){ (this._h[e]=this._h[e]||[]).push(f); } emit(e,...a){ (this._h[e]||[]).slice().forEach(f=>{ try{ f(...a); }catch(x){ console.error(x); } }); } }
 class RedConn extends Emisor {
   constructor(peer, otro, cid){ super(); this.peer=peer; this.otro=otro; this.cid=cid; this.open=false; this.cerrada=false; this.sOut=0; this.sIn=-1; this.ultimo=Date.now(); }
-  send(d){ if (!this.open) throw new Error('cerrada'); this.peer._pub(this.otro, {k:'d', cid:this.cid, s:++this.sOut, d}); }
-  close(){ if (this.cerrada) return; this.peer._pub(this.otro, {k:'x', cid:this.cid}); this._cerrar(); }
+  send(d){ if (!this.open) throw new Error('cerrada'); this.peer._pub(this.otro, {k:'d', cid:this.cid, s:++this.sOut, d},this.local); }
+  close(){ if (this.cerrada) return; this.peer._pub(this.otro, {k:'x', cid:this.cid},this.local); this._cerrar(); }
   _cerrar(){ if (this.cerrada) return; this.cerrada=true; this.open=false; clearTimeout(this._t); clearInterval(this._iv); delete this.peer.conns[this.cid]; this.emit('close'); }
 }
 class RedPeer extends Emisor {
-  constructor(id){
+  constructor(id,opt={}){
     super(); this.id = typeof id==='string' ? id : 'j'+azar(); this.conns=Object.create(null); this.open=false; this.destroyed=false; this.vistos=new Map(); this.clientes=[];
-    if (!window.mqtt) { setTimeout(()=>this.emit('error',{type:'network'}),0); return; }
-    BROKERS.forEach(url => { try {
+    this.soloLocal=!!opt.soloLocal;this.canal=null;
+    if(opt.local && 'BroadcastChannel' in window)try{
+      this.canal=new BroadcastChannel(RAIZ+'pres-'+opt.local);
+      this.canal.onmessage=e=>{if(e.data?.to===this.id)this._llega(e.data.msg,true)};
+      setTimeout(()=>{if(!this.open&&!this.destroyed){this.open=true;clearTimeout(this._tAbrir);this.emit('open',this.id)}},0);
+    }catch{}
+    if (!window.mqtt&&!this.canal) { setTimeout(()=>this.emit('error',{type:'network'}),0); return; }
+    (this.soloLocal||!window.mqtt?[]:BROKERS).forEach(url => { try {
       const c = mqtt.connect(url, {clientId:'cn_'+azar(), clean:true, connectTimeout:10000, reconnectPeriod:2500, keepalive:30, protocolVersion:4});
       c.on('connect', () => { c.subscribe(RAIZ+this.id, {qos:0}); if (!this.open) { this.open=true; clearTimeout(this._tAbrir); this.emit('open', this.id); } });
       c.on('message', (t, buf) => this._llega(buf));
@@ -968,36 +1118,36 @@ class RedPeer extends Emisor {
     this._tAbrir = setTimeout(() => { if (!this.open && !this.destroyed) this.emit('error', {type:'network'}); }, 15000);
     this._lat = setInterval(() => this._latido(), 1500);
   }
-  get conectado(){ return this.clientes.some(c=>c.connected); }
-  _pub(to, m){ m.f=this.id; m.mid=azar(); const s=JSON.stringify(m); this.clientes.forEach(c => { if (c.connected) try{ c.publish(RAIZ+to, s, {qos:0}); }catch(e){} }); }
-  _llega(buf){
+  get conectado(){ return !!this.canal||this.clientes.some(c=>c.connected); }
+  _pub(to, m,local=false){ m.f=this.id; m.mid=azar(); const s=JSON.stringify(m); if(local||this.soloLocal){try{this.canal?.postMessage({to,msg:s})}catch{}return} this.clientes.forEach(c => { if (c.connected) try{ c.publish(RAIZ+to, s, {qos:0}); }catch(e){} }); }
+  _llega(buf,local=false){
     let m; try{ m = JSON.parse(typeof buf==='string' ? buf : new TextDecoder().decode(buf)); }catch(e){ return; }
     if (!m || typeof m.mid!=='string'||typeof m.cid!=='string'||typeof m.f!=='string'||m.cid.length>80||m.f.length>80||this.vistos.has(m.mid)) return;
     this.vistos.set(m.mid, 1); if (this.vistos.size > 4000) this.vistos = new Map([...this.vistos].slice(-2000));
     const c = this.conns[m.cid];
-    if(c && m.f!==c.otro)return;
+    if(c && (m.f!==c.otro||!!c.local!==!!local))return;
     if (m.k==='c') {
-      if (c) { this._pub(m.f, {k:'a', cid:m.cid}); return; }
-      const n = new RedConn(this, m.f, m.cid); n.open=true; this.conns[m.cid]=n;
-      this._pub(m.f, {k:'a', cid:m.cid});
+      if (c) { this._pub(m.f, {k:'a', cid:m.cid},local); return; }
+      const n = new RedConn(this, m.f, m.cid); n.open=true;n.local=local; this.conns[m.cid]=n;
+      this._pub(m.f, {k:'a', cid:m.cid},local);
       this.emit('connection', n); setTimeout(()=>n.emit('open'), 0); return;
     }
-    if (!c) { if (m.k==='d' || m.k==='p') this._pub(m.f, {k:'x', cid:m.cid}); return; }
+    if (!c) { if (m.k==='d' || m.k==='p') this._pub(m.f, {k:'x', cid:m.cid},local); return; }
     c.ultimo = Date.now();
     if (m.k==='a') { if (!c.open && !c.cerrada) { c.open=true; clearTimeout(c._t); clearInterval(c._iv); c.emit('open'); } }
     else if (m.k==='d') { if (m.s <= c.sIn) return; c.sIn = m.s; c.emit('data', m.d); }
     else if (m.k==='x') c._cerrar();
   }
   connect(otro){
-    const cid = azar(), c = new RedConn(this, otro, cid); this.conns[cid] = c;
-    const pedir = () => { if (!c.open && !c.cerrada) this._pub(otro, {k:'c', cid}); };
+    const cid = azar(), c = new RedConn(this, otro, cid); this.conns[cid] = c;c.local=this.soloLocal;
+    const pedir = () => { if (!c.open && !c.cerrada) this._pub(otro, {k:'c', cid},c.local); };
     pedir(); c._iv = setInterval(pedir, 1500);
     c._t = setTimeout(() => { if (!c.open) { c._cerrar(); this.emit('error', {type:'peer-unavailable'}); } }, 10000);
     return c;
   }
-  _latido(){ const ahora=Date.now(); Object.values(this.conns).forEach(c => { if (!c.open) return; this._pub(c.otro, {k:'p', cid:c.cid}); if (ahora - c.ultimo > 7500) c._cerrar(); }); }
+  _latido(){ const ahora=Date.now(); Object.values(this.conns).forEach(c => { if (!c.open) return; this._pub(c.otro, {k:'p', cid:c.cid},c.local); if (ahora - c.ultimo > 7500) c._cerrar(); }); }
   reconnect(){}
-  destroy(){ this.destroyed=true; clearTimeout(this._tAbrir); clearInterval(this._lat); Object.values(this.conns).forEach(c=>c.close()); setTimeout(()=>this.clientes.forEach(c=>{ try{ c.end(true); }catch(e){} }), 300); }
+  destroy(){ this.destroyed=true; clearTimeout(this._tAbrir); clearInterval(this._lat); Object.values(this.conns).forEach(c=>c.close());this.canal?.close(); setTimeout(()=>this.clientes.forEach(c=>{ try{ c.end(true); }catch(e){} }), 300); }
 }
 const multDe = orden => orden===3?2:orden===4?3:1;
 const nombreMult = m => m===3 ? 'TRIPLE' : m===2 ? 'DOBLE' : 'SIMPLE';
@@ -1236,13 +1386,14 @@ const verURL=(params.get('ver')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 if(verURL)iniciarMovil('visor',verURL);
 else if (condURL) iniciarMovil('conductor', condURL);
 else if (salaURL) iniciarMovil('jugador', salaURL);
-else if(params.has('pantalla'))iniciarTV(params.get('pantalla'));
+else if(params.has('pantalla'))iniciarTV(params.get('pantalla'),params.get('presencial')==='1');
 else{
   $('#inicio').classList.remove('oculto');
   const anterior=store.get('cn-codigo');
   if(anterior){const b=$('#reanudar');b.classList.remove('oculto');b.textContent='Retomar sala '+anterior;b.onclick=()=>location.search='?pantalla='+anterior}
 }
 $('#historial-inicio').onclick=()=>verHistorial();
+$('#btn-presencial').onclick=()=>{$('#inicio').classList.add('oculto');iniciarTV('nueva',true)};
 $('#btn-crear').onclick=()=>{ $('#inicio').classList.add('oculto');iniciarTV('nueva') };
 $('#btn-ver').onclick=()=>{const c=(prompt('Código de la sala')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c)location.search='?ver='+c};
 $('#btn-unirme').onclick = () => { $('#inicio').classList.add('oculto'); iniciarMovil('jugador',''); };
@@ -1257,7 +1408,7 @@ function conectarInicio(salir){
     location.replace(location.pathname);
   });
 }
-function iniciarTV(solicitada){
+function iniciarTV(solicitada,presencial=false){
   const previa=store.get('cn-codigo'),local=solicitada||previa;
   const valida=local&&/^[A-Z0-9]{4,6}$/.test(local);
   const antigua=valida&&local===previa&&!store.get('tv:'+local+':pin')&&store.get('cn-pin');
@@ -1323,7 +1474,7 @@ function iniciarTV(solicitada){
     setTimeout(paso,1100);
   }
   function admiteIdeas(){
-    return G.fase==='robo'&&!G.final&&!G.dice&&G.quien&&jugadores.get(G.quien)?.online;
+    return !G.presencial&&G.fase==='robo'&&!G.final&&!G.dice&&G.quien&&jugadores.get(G.quien)?.online;
   }
   function actualizarCapitan(){
     if(G.fase==='robo'&&!G.dice&&!jugadores.get(G.quien)?.online){
@@ -1332,11 +1483,11 @@ function iniciarTV(solicitada){
   }
   let idTurno=azar();
   const enRespuesta=()=>['enf_resp','juego','robo'].includes(G.fase)&&!G.final;
-  function contar(nuevo=true){
+  function contar(nuevo=true,forzado=false){
     if(!enRespuesta()||G.dice)return;
     if(nuevo){idTurno=azar();ideas.clear();G.autor=null;G.demora=null}
     G.totalMs=duracion()*1000;
-    G.cuenta=Date.now()+G.totalMs;
+    G.cuenta=G.presencial&&G.relojManual&&!forzado?null:Date.now()+G.totalMs;
   }
   function vencer(){
     if(!G.cuenta||Date.now()<G.cuenta)return false;
@@ -1382,7 +1533,7 @@ function iniciarTV(solicitada){
   const historial=[];
   let revision=0;
   const G = {
-    partidaId:azar(),stats:[],autor:null,demora:null,pausa:null,
+    partidaId:azar(),presencial:!!presencial,relojManual:false,stats:[],autor:null,demora:null,pausa:null,
     equipos: NOMBRES_FAMILIAS.map(n => ({nombre:n, pts:0})),
     fase: 'lobby',    // lobby | enf | enf_resp | decide | juego | robo | fin | dr
     qi: -1, revel: [], taches: 0, banco: 0, mult: 1,
@@ -1404,7 +1555,7 @@ function iniciarTV(solicitada){
       G.cuenta=null;if(G.dr)G.dr.timer=null;
       if(G.fase==='enf_resp'&&!G.enf){G.fase='enf';G.buzz=null;G.quien=null}
       if (G.qi >= PREGUNTAS.length) { G.qi=-1; G.fase='lobby'; } G.usadas = (G.usadas||[]).filter(i=>i<PREGUNTAS.length); }
-    JSON.parse(store.get(llave('jug'))||'[]').forEach(j => { jugadores.set(j.pid,{nombre:j.nombre,eq:j.eq,conn:null,online:false,orden:j.orden}); ordenSig=Math.max(ordenSig,j.orden+1); });
+    JSON.parse(store.get(llave('jug'))||'[]').forEach(j => { jugadores.set(j.pid,{nombre:j.nombre,eq:j.eq,conn:null,manual:!!j.manual,online:!!j.manual,orden:j.orden}); ordenSig=Math.max(ordenSig,j.orden+1); });
   } catch(e){}
   // Las preguntas saltadas no consumen rondas.
   if(!Number.isInteger(G.terminadas)){
@@ -1420,6 +1571,7 @@ function iniciarTV(solicitada){
     if(!G.temas.length)G.temas=[cats.includes('Navidad')?'Navidad':cats[0]];
   }
   validarTemas();
+  document.body.classList.toggle('presencial',!!G.presencial);
   function datosTemas(){
     const temas=nombresTemas(PREGUNTAS).map(nombre=>{
       const indices=PREGUNTAS.map((q,i)=>tema(q)===nombre?i:-1).filter(i=>i>=0);
@@ -1437,7 +1589,7 @@ function iniciarTV(solicitada){
     G.restanteGuardado=G.cuenta?Math.max(1,G.cuenta-Date.now()):null;
     G.drGuardado=G.dr?.timer?Math.max(1,G.dr.timer-Date.now()):null;
     store.set(llave('juego'), JSON.stringify(G));
-    store.set(llave('jug'), JSON.stringify([...jugadores].map(([pid,j])=>({pid,nombre:j.nombre,eq:j.eq,orden:j.orden}))));
+    store.set(llave('jug'), JSON.stringify([...jugadores].map(([pid,j])=>({pid,nombre:j.nombre,eq:j.eq,orden:j.orden,manual:!!j.manual}))));
   }
 
   /* ----- conexión ----- */
@@ -1446,8 +1598,8 @@ function iniciarTV(solicitada){
     $('#cod-mini').textContent = codigo;
     estadoCon('Conectando…');
     if (peer) { try{ peer.destroy(); }catch(e){} }
-    peer = new RedPeer(PREFIJO + codigo);
-    peer.on('open', () => { intentos=0; estadoCon('✅ Sala lista'); });
+    peer = new RedPeer(PREFIJO + codigo,G.presencial?{local:codigo}:{});
+    peer.on('open', () => { intentos=0; estadoCon(G.presencial?'Control local disponible':'✅ Sala lista'); });
     peer.on('connection', manejarConn);
     peer.on('disconnected', () => { estadoCon('Reconectando…',true); setTimeout(()=>{ try{ peer.reconnect(); }catch(e){} },1500); });
     peer.on('error', err => {
@@ -1459,7 +1611,11 @@ function iniciarTV(solicitada){
   let textoCon = '', conMal = false;
   function estadoCon(t,mal){ textoCon=t; conMal=!!mal; const el=$('#con-tv'); if(el){ el.textContent=t; el.classList.toggle('error',conMal); } }
   const linkJugador = () => location.origin + location.pathname + '?sala=' + codigo;
-  const linkConductor = () => location.origin + location.pathname + '?conductor=' + codigo;
+  let claveFotos=store.get(llave('clave-foto'));
+  if(G.presencial&&!claveFotos&&window.crypto?.getRandomValues){claveFotos=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');store.set(llave('clave-foto'),claveFotos)}
+  const linkConductor = () => location.origin + location.pathname + '?conductor=' + codigo+(G.presencial&&claveFotos?'#foto='+claveFotos:'');
+  const linkLocal=()=>location.origin+location.pathname+'?conductor='+codigo+'&local=1';
+  const abrirLocal=()=>{const w=window.open(linkLocal(),'control-'+codigo,'popup,width=480,height=860');if(!w)alert('Permite ventanas emergentes o abre esta dirección en otra pestaña: '+linkLocal());};
 
   function manejarConn(conn){
     let pid=null, esCond=false;
@@ -1488,10 +1644,12 @@ function iniciarTV(solicitada){
           store.set('cn-voz',voz?'1':'0');store.set('cn-son',sonido?'1':'0');
           pintaSon();pintar();difundir();conn.send({t:'ajustado'});
         }
+        if(m.t==='fotoPrivada'&&G.presencial)recibirFotoPrivada(m,conn);
         if(m.t==='acc')accion(m);
         return;
       }
       if (m.t==='unir') {
+        if(G.presencial){try{conn.send({t:'solo-presencial'})}catch{}return}
         pid = limpio(m.pid,40); if (!pid) return;
         const prev = jugadores.get(pid);
         const antigua=prev?.conn;
@@ -1559,6 +1717,7 @@ function iniciarTV(solicitada){
   function puedeTexto(pid){
     const j = jugadores.get(pid); if (!j) return false;
     if (!['enf_resp','juego','robo'].includes(G.fase)) return false;
+    if(G.presencial)return false;
     if (G.quien && jugadores.has(G.quien) && jugadores.get(G.quien).online) return pid===G.quien;
     // si quien tiene el turno no tiene celular conectado, puede escribir su familia
     const eqTurno = G.fase==='enf_resp' ? (G.enf ? G.enf.contesta : -1) : G.fase==='juego' ? G.turno : 1-G.turno;
@@ -1578,11 +1737,11 @@ function iniciarTV(solicitada){
   }
   function publico(){
     const q = PREGUNTAS[G.qi];
-    const lista = eq => [...jugadores].filter(([,j])=>j.eq===eq).sort((a,b)=>a[1].orden-b[1].orden).map(([pid,j])=>({n:j.nombre,on:j.online,lider:G.lideres[eq]===pid}));
+    const lista = eq => [...jugadores].filter(([,j])=>j.eq===eq).sort((a,b)=>a[1].orden-b[1].orden).map(([pid,j])=>({n:j.nombre,on:j.online,lider:G.lideres[eq]===pid,manual:!!j.manual,id:j.manual?pid:null}));
     const rn = G.reps.map(p => p && jugadores.has(p) ? jugadores.get(p).nombre : null);
     const ln = [0,1].map(eq => { const p=G.lideres[eq]; return p && jugadores.has(p) && jugadores.get(p).eq===eq ? jugadores.get(p).nombre : null; });
     return {
-      t:'estado', pausa:G.pausa?{ms:G.pausa.ms,dr:G.pausa.dr,motivo:G.pausa.id?'Esperando a '+(nombreDe(G.pausa.id)||'un jugador')+' para recuperar su turno.':''}:null,registros:registros(), subita:!!G.subita,limite:limite(),tituloRonda:tituloRonda(),definicion:G.terminadas>=5&&G.campeon===null, categoria:q?tema(q):'', duelo, salida:G.fase==='enf'?salida:0, espera:espera(), equipos:G.equipos, fase:G.fase, qi:G.qi, totalQ:PREGUNTAS.length, pregunta:q?q.p:'',
+      t:'estado', presencial:!!G.presencial,relojManual:!!G.relojManual, pausa:G.pausa?{ms:G.pausa.ms,dr:G.pausa.dr,motivo:G.pausa.id?'Esperando a '+(nombreDe(G.pausa.id)||'un jugador')+' para recuperar su turno.':''}:null,registros:registros(), subita:!!G.subita,limite:limite(),tituloRonda:tituloRonda(),definicion:G.terminadas>=5&&G.campeon===null, categoria:q?tema(q):'', duelo, salida:G.fase==='enf'?salida:0, espera:espera(), equipos:G.equipos, fase:G.fase, qi:G.qi, totalQ:PREGUNTAS.length, pregunta:q?q.p:'',
       n: q ? q.r.length : 0, revel: q ? q.r.map((r,i)=>G.revel[i]?{txt:r[0],pts:r[1],top:r[1]===Math.max(...q.r.map(x=>x[1]))}:null) : [],
       taches:G.taches, banco:G.banco, mult:G.mult, buzz:G.buzz?{eq:G.buzz.eq,nombre:G.buzz.nombre}:null,
       reps:rn, control:G.control, turno:G.turno, dice:G.dice, ganoRonda:G.ganoRonda, campeon:G.campeon,
@@ -1635,6 +1794,8 @@ function iniciarTV(solicitada){
     if(!r?.n||r.n===lista[1]?.n)return null;
     return {i:r.i,motivo:G.revel[r.i]?'Ya descubierta':['','Posible coincidencia','Posible error de escritura','Sinónimo posible','Variante de número','Coincidencia exacta'][r.n]};
   }
+  function familiasMando(){return [0,1].map(eq=>[...jugadores].filter(([,j])=>j.eq===eq).sort((a,b)=>a[1].orden-b[1].orden).map(([pid,j])=>({pid,n:j.nombre,on:j.online,lider:G.lideres[eq]===pid,manual:!!j.manual})))}
+  function datosPresencial(){return {equipos:G.equipos,famsC:familiasMando(),relojManual:G.relojManual,fotosMarcadas:Object.keys(fotos()),fotoRevision:G.fotoRevision||0}}
   function enviarCond(conn){
     const s = publico(); s.rol='conductor';
     const q = PREGUNTAS[G.qi];
@@ -1649,7 +1810,7 @@ function iniciarTV(solicitada){
     s.deshacer=historial.at(-1)?.nombre || '';
     s.msCuenta=Math.max(0,(G.cuenta||0)-Date.now());
     if(s.espera)s.confirmaciones=[...jugadores].filter(([,j])=>j.online).map(([p,j])=>({nombre:j.nombre,eq:j.eq,ok:G.preparar.ids.includes(p)}));
-    s.famsC = [0,1].map(eq => [...jugadores].filter(([,j])=>j.eq===eq).sort((a,b)=>a[1].orden-b[1].orden).map(([pid,j])=>({pid, n:j.nombre, on:j.online, lider:G.lideres[eq]===pid})));
+    s.famsC = familiasMando();if(G.presencial){s.fotosMarcadas=Object.keys(fotos());s.fotoRevision=G.fotoRevision||0;}
     s.drQ = DINERO_RAPIDO.map(x=>({p:x.p, r:x.r.map(r=>({txt:r[0],pts:r[1]}))}));
     if (G.dr) s.drFull = G.dr.r;
     try{ conn.send(s); }catch(e){}
@@ -1726,7 +1887,7 @@ function iniciarTV(solicitada){
     contar(); sfx.campana();
     G.enf = { primero: G.buzz.eq, contesta: G.buzz.eq, resp: [null,null] };
     G.quien = G.buzz.pid || null;
-    hablar(`¡${G.buzz.nombre} presionó primero!`);
+    hablar(`¡${G.buzz.nombre} ${G.presencial?'va primero':'presionó primero'}!`);
   }
 
   /* ===== reglas automáticas ===== */
@@ -1825,6 +1986,23 @@ function iniciarTV(solicitada){
     }
     const q = PREGUNTAS[G.qi];
     switch (m.a) {
+      case 'relojPres': if(G.presencial&&G.fase==='lobby'){G.relojManual=!!m.manual;revision++}break;
+      case 'registroPres': {
+        if(!G.presencial||G.fase!=='lobby')return;
+        const eq=m.eq===1?1:0,n=limpio(m.nombre,24),p=String(m.pid||''),j=jugadores.get(p);
+        if(m.op==='familia'){if(!n)return;G.equipos[eq].nombre=n}
+        else if(m.op==='agregar'){if(!n||jugadores.size>=40)return;const id='m'+azar();jugadores.set(id,{nombre:n,eq,manual:true,online:true,conn:null,orden:ordenSig++});if(!liderActivo(eq))G.lideres[eq]=id}
+        else if(j?.manual){
+          if(m.op==='editar'&&n)j.nombre=n;
+          else if(m.op==='capitan')G.lideres[j.eq]=p;
+          else if(m.op==='quitar'){jugadores.delete(p);if(G.lideres[j.eq]===p)G.lideres[j.eq]=jugadoresDe(j.eq)[0]||null;const f=fotos();delete f['p:'+p];store.set(llave('fotos'),JSON.stringify(f))}
+          else if(m.op==='mover'){const previo=j.eq;j.eq=1-previo;if(G.lideres[previo]===p)G.lideres[previo]=jugadoresDe(previo)[0]||null;if(!liderActivo(j.eq))G.lideres[j.eq]=p;}
+        }else return;
+        revision++;break;
+      }
+      case 'listosManual': if(G.presencial&&espera()){
+        G.preparar.ids=[...new Set([...G.preparar.ids,...jugadoresDe(0),...jugadoresDe(1)])];G.preparar.preguntado=true;preguntarListos();revision++;
+      }break;
       case 'preguntarListos': if(espera()){G.preparar.preguntado=true;preguntarListos()}break;
       case 'temas': {
         if(!Array.isArray(m.seleccion))return;
@@ -1847,7 +2025,7 @@ function iniciarTV(solicitada){
         break; }
       case 'leer': { if (G.fase==='dr') hablar('¡Dinero Rápido!'); else leerPregunta(); break; }
       case 'detener': G.cuenta=null;break;
-      case 'cuenta': { contar(false); sfx.tic(); break; }
+      case 'cuenta': { contar(false,true); sfx.tic(); break; }
       case 'final': { G.final = !G.final; if (G.final) { sfx.jingle(); confeti(500); const gan=G.campeon; hablar(`¡Felices fiestas! Los campeones son ${G.equipos[gan].nombre}`, {demora:2500}); } break; }
       case 'buzzManual': {
         if(G.fase!=='enf'||salida||G.final)break;
@@ -2032,8 +2210,8 @@ function iniciarTV(solicitada){
     let t = '';
     switch (G.fase) {
       case 'lobby': t = '🎄 Esperando que empiece el juego…'; break;
-      case 'enf': t = `🔔 Cara a cara: <b>${esc(P.reps[0]||eqN(0))}</b> vs <b>${esc(P.reps[1]||eqN(1))}</b> — ¡el primero que presione contesta!`; break;
-      case 'enf_resp': t = `🎤 Contesta: ${participante(G.enf?G.enf.contesta:G.buzz.eq)}${G.enf && G.enf.contesta!==G.enf.primero ? ' · si dice una más alta, gana el control' : ' · presionó primero'}`; break;
+      case 'enf': t = `🔔 Cara a cara: <b>${esc(P.reps[0]||eqN(0))}</b> vs <b>${esc(P.reps[1]||eqN(1))}</b> — ${G.presencial?'Levanten la mano para responder':'¡El primero que presione contesta!'}`; break;
+      case 'enf_resp': t = `🎤 Contesta: ${participante(G.enf?G.enf.contesta:G.buzz.eq)}${G.enf && G.enf.contesta!==G.enf.primero ? ' · si dice una más alta, gana el control' : G.presencial?' · Respondió primero':' · presionó primero'}`; break;
       case 'decide': t = `🤔 ${eqN(G.control)}: ¿juegan o pasan?`; break;
       case 'juego': t = `🎤 Contesta: ${participante(G.turno)} · ${limite()-G.taches} oportunidad${limite()-G.taches===1?'':'es'}`; break;
       case 'robo': t = `🦹 ¡${eqN(1-G.turno)} puede robar ${G.banco} puntos! Contesta: <b>${esc(nombreDe(G.quien) || eqN(1-G.turno))}</b>`; break;
@@ -2055,9 +2233,10 @@ function iniciarTV(solicitada){
     $('#ticker').innerHTML = t;
 
     pintarLobby();
-    pintarFotos();
     pintarCampeon();
     pintarFinal();
+    pintarFotos();
+    pintarTurnoPres();
   }
 
   function pintarFinal(){
@@ -2094,29 +2273,30 @@ function iniciarTV(solicitada){
 
   function pintarLobby(){
     const v = $('#velo-lobby');
-    if (G.fase!=='lobby') { v.classList.add('oculto'); return; }
+    if (G.fase!=='lobby') { v.classList.add('oculto');if(registroPres?.d.open)registroPres.d.close(); return; }
     v.classList.remove('oculto');
     const P = publico();
-    const lis = l => l.length ? l.map(j=>`<li class="${j.on?'':'off'}">${j.lider?'👑 ':''}${esc(j.n)}${j.lider?' <small style="opacity:.7">(líder)</small>':''}${j.on?'':' 💤'}</li>`).join('') : '<li class="off">Esperando jugadores…</li>';
+    const lis = l => l.length ? l.map(j=>`<li data-foto-id="${j.manual?'p:'+esc(j.id):''}" class="${j.on?'':'off'}">${j.lider?'👑 ':''}${esc(j.n)}${j.lider?' <small style="opacity:.7">(líder)</small>':''}${j.on?'':' 💤'}</li>`).join('') : '<li class="off">Esperando jugadores…</li>';
     if (!v.dataset.listo || v.dataset.cod !== codigo) {
       v.dataset.listo='1'; v.dataset.cod=codigo;
       v.innerHTML = `<div class="lobby">
-        <div class="lobby-tit"><button type="button" class="volver-inicio" aria-label="Volver al inicio"><span aria-hidden="true">←</span> Inicio</button><div class="sello">✦ &nbsp; 100 NAVIDEÑOS DIJERON &nbsp; ✦</div><h1>Sala de espera</h1><p>Escanea el QR y elige tu familia. Cada equipo elige a un líder para ponerle nombre.</p>
+        <div class="lobby-tit"><button type="button" class="volver-inicio" aria-label="Volver al inicio"><span aria-hidden="true">←</span> Inicio</button><div class="sello">✦ &nbsp; 100 NAVIDEÑOS DIJERON &nbsp; ✦</div><h1>${G.presencial?'Preparen a sus familias':'Sala de espera'}</h1><p>${G.presencial?'Modo presencial · Los jugadores contestan en voz alta.':'Escanea el QR y elige tu familia. Cada equipo elige a un líder para ponerle nombre.'}</p>
           ${activado ? '' : '<p id="activar" style="color:var(--oro);font-weight:900">🔊 Haz clic una vez en esta pantalla para activar el sonido y la voz</p>'}</div>
-        <div class="qrbox"><div>Escanea para jugar</div><div class="qr" id="qr-l"></div><div>Código de sala</div><div class="cod">${esc(codigo)}</div>
+        ${G.presencial?`<div class="qrbox pres-central"><span class="sello">Modo presencial</span><h2>Todos a jugar</h2><p>Agrega a los jugadores y elige un capitán por familia.</p><button class="btn oro" id="l-roster">Registrar familias</button><button class="btn gris" id="l-local">Abrir control privado</button><small>En la misma computadora, abre el control en una segunda pantalla o pestaña privada.</small><div id="con-tv"></div></div>`:`<div class="qrbox"><div>Escanea para jugar</div><div class="qr" id="qr-l"></div><div>Código de sala</div><div class="cod">${esc(codigo)}</div>
           <div class="url">${location.protocol==='file:' ? 'Sube este archivo a internet (ej. Vercel) para que funcione el QR' : esc(linkJugador().replace(/^https?:\/\//,''))}</div>
-          <div id="con-tv"></div></div>
+          <div id="con-tv"></div></div>`}
         <div class="col-fam a"><h3 id="lf0"></h3><ul id="ll0"></ul></div>
         <div class="col-fam b"><h3 id="lf1"></h3><ul id="ll1"></ul></div>
         
         <div class="mandos">
-          <button class="btn oro" id="l-temas"></button><button class="btn" id="l-invitar">Invitar a distancia</button><button class="btn gris" id="l-ed">Editar preguntas</button><button class="btn gris" id="l-identidad">Personalizar familias</button>
-          <button class="btn oro" id="l-cond">🎤 Conectar conductor</button>
+          <button class="btn oro" id="l-temas"></button><button class="btn" id="l-invitar" ${G.presencial?'hidden':''}>Invitar a distancia</button><button class="btn gris" id="l-ed">Editar preguntas</button><button class="btn gris" id="l-identidad">Personalizar familias</button>
+          <button class="btn oro" id="l-cond">🎤 ${G.presencial?'Usar celular del conductor':'Conectar conductor'}</button>
           <button class="btn verde" id="l-ini">▶ Empezar juego</button>
         </div>
-        <details class="guia"><summary>Cómo jugar y atajos del teclado</summary><div class="reglas-tv">${reglasHTML()}</div><div class="ayuda">El conductor controla todo desde su celular. Sin conductor también puedes usar el teclado: <kbd>N</kbd> siguiente pregunta · <kbd>1</kbd>–<kbd>8</kbd> voltear respuesta · <kbd>X</kbd> no está (tache) · <kbd>A</kbd>/<kbd>B</kbd> familia que presionó primero · <kbd>J</kbd> jugar · <kbd>P</kbd> pasar</div>
+        <details class="guia"><summary>Cómo jugar y atajos del teclado</summary><div class="reglas-tv">${reglasHTML()}</div><div class="ayuda">El conductor controla todo desde su celular. También puedes usar el teclado: <kbd>N</kbd> siguiente pregunta · <kbd>1</kbd>–<kbd>8</kbd> voltear respuesta · <kbd>X</kbd> no está (tache) · <kbd>A</kbd>/<kbd>B</kbd> familia que presionó primero · <kbd>J</kbd> jugar · <kbd>P</kbd> pasar</div>
 </details>      </div>`;
-      try { new QRCode($('#qr-l'), {text:linkJugador(), width:400, height:400, colorDark:'#0b1a2e', colorLight:'#fff8ec', correctLevel:QRCode.CorrectLevel.M}); } catch(e){}
+      if(G.presencial){$('#l-roster').onclick=abrirRegistroTV;$('#l-local').onclick=abrirLocal}
+      try { if(!G.presencial)new QRCode($('#qr-l'), {text:linkJugador(), width:400, height:400, colorDark:'#0b1a2e', colorLight:'#fff8ec', correctLevel:QRCode.CorrectLevel.M}); } catch(e){}
       $('#l-cond').onclick = abrirConductor;
       $('#l-ed').onclick = abrirEditor;$('#l-identidad').onclick=identidadTV;
       $('#l-temas').onclick=()=>elegirTemas(datosTemas(),accion);
@@ -2128,6 +2308,7 @@ function iniciarTV(solicitada){
     $('#l-ini').disabled=sigPregunta()<0;
     $('#lf0').textContent = G.equipos[0].nombre; $('#lf1').textContent = G.equipos[1].nombre;
     $('#ll0').innerHTML = lis(P.fams[0]); $('#ll1').innerHTML = lis(P.fams[1]);
+    if(G.presencial)actualizarRegistro(datosPresencial());
   }
 
   function pintarCampeon(){
@@ -2149,18 +2330,34 @@ function iniciarTV(solicitada){
 
   function abrirConductor(){
     const v=$('#velo-modal'); v.classList.remove('fiesta'); v.classList.remove('oculto');
-    v.innerHTML = `<div class="modal-cond"><h2>🎤 Celular del conductor</h2>
+    v.innerHTML = `<div class="modal-cond"><h2>🎤 Control privado</h2>
       <p>El conductor escanea este código. Ahí verá todas las respuestas, así que <b>no lo muestres a los jugadores</b>.</p>
       <div class="qr" id="qr-c"></div><div>PIN</div><div class="pin">${esc(pin)}</div>
-      <p style="margin-top:2vh">${location.protocol==='file:'?'':esc(linkConductor().replace(/^https?:\/\//,''))}</p>
-      <button class="btn" id="c-cerrar" style="margin-top:2vh">Cerrar</button></div>`;
+      <p style="margin-top:2vh">${location.protocol==='file:'?'':esc(linkConductor().split('#')[0].replace(/^https?:\/\//,''))}</p>
+      ${G.presencial?'<button class="btn oro" id="c-local">Abrir en esta computadora</button><button class="btn gris" id="c-copy">Copiar enlace privado</button>':''}<button class="btn" id="c-cerrar" style="margin-top:2vh">Cerrar</button></div>`;
     try { new QRCode($('#qr-c'), {text:linkConductor(), width:260, height:260, colorDark:'#0b1a2e', colorLight:'#fff8ec'}); } catch(e){}
-    $('#c-cerrar').onclick = () => v.classList.add('oculto');
+    $('#c-cerrar').onclick = () => v.classList.add('oculto');if($('#c-local'))$('#c-local').onclick=abrirLocal;if($('#c-copy'))$('#c-copy').onclick=async()=>{try{await navigator.clipboard.writeText(linkConductor());$('#c-copy').textContent='✓ Copiado'}catch{prompt('Copia el enlace privado del conductor',linkConductor())}};
   }
 
   const fotos=()=>{try{return JSON.parse(store.get(llave('fotos'))||'{}')}catch{return {}}};
+  function pintarTurnoPres(){
+    const el=$('#turno-pres');
+    const id=G.fase==='decide'?liderOAlguien(G.control):G.quien;
+    const activo=G.presencial&&['enf_resp','juego','robo','decide'].includes(G.fase);
+    el.classList.toggle('oculto',!activo);
+    if(!activo)return;
+    const eq=G.fase==='robo'?1-G.turno:G.fase==='decide'?G.control:G.fase==='enf_resp'?G.enf?.contesta:G.turno;
+    const url=fotos()['p:'+id]||fotos()[eq];
+    el.innerHTML='<div class="turno-persona equipo-'+eq+'">'+miniFoto(url,nombreDe(id)||G.equipos[eq]?.nombre)+'<div><small>'+(G.fase==='decide'?'Decisión del capitán':G.fase==='robo'?'Turno de robo':'Es tu turno')+'</small><strong>'+esc(nombreDe(id)||G.equipos[eq]?.nombre)+'</strong></div><span>'+esc(G.equipos[eq]?.nombre)+'</span></div>';
+  }
   function pintarFotos(){
     const f=fotos();
+    if(G.presencial){
+      document.querySelectorAll('#velo-lobby li[data-foto-id]').forEach(el=>{const u=f[el.dataset.fotoId];if(u)el.insertAdjacentHTML('afterbegin',miniFoto(u,''))});
+      document.querySelectorAll('#encuentro .lado').forEach((el,i)=>{const url=f['p:'+G.reps[i]]||f[i];const vieja=el.querySelector('.foto-duelo');if(vieja&&vieja.dataset.url===(url||''))return;vieja?.remove();if(url){const box=document.createElement('div');box.className='foto-duelo';box.dataset.url=url;box.innerHTML=miniFoto(url,'');el.prepend(box)}});
+      const win=$('#velo-modal.fiesta .victoria'),pod=$('#velo-final .podio .p1');
+      for(const el of [win,pod])if(el&&G.campeon!=null&&f[G.campeon]&&!el.querySelector('.foto-premio'))el.insertAdjacentHTML('afterbegin','<span class="foto-premio">'+miniFoto(f[G.campeon],'')+'</span>');
+    }
     [0,1].forEach(i=>{
       const url=/^data:image\/jpeg;base64,[a-z0-9+/=]+$/i.test(f[i]||'')?f[i]:'';
       for(const sel of ['#fam'+i,'.lobby .col-fam.'+(i?'b':'a')]){
@@ -2172,6 +2369,30 @@ function iniciarTV(solicitada){
       }
     });
   }
+  function guardarFotoPres(objetivo,foto){
+    if(!G.presencial||G.fase!=='lobby')throw Error('Vuelve a la sala de espera para modificar fotos.');
+    if(!['0','1'].includes(objetivo)&&(!objetivo.startsWith('p:')||!jugadores.get(objetivo.slice(2))?.manual))throw Error('El jugador ya no está registrado.');
+    if(foto&&!fotoValida(foto))throw Error('La foto no es válida.');
+    const f=fotos();if(foto)f[objetivo]=foto;else delete f[objetivo];
+    try{localStorage.setItem(llave('fotos'),JSON.stringify(f))}catch{throw Error('No hay espacio para guardar la foto en el tablero.')}
+    G.fotoRevision=(G.fotoRevision||0)+1;revision++;guardar();pintar();difundir();
+  }
+  async function recibirFotoPrivada(m,conn){
+    try{
+      if(typeof m.objetivo!=='string'||m.objetivo.length>50||typeof m.iv!=='string'||m.iv.length!==16||typeof m.cifrado!=='string'||m.cifrado.length>96000)throw Error('Foto inválida');
+      const k=await llaveFoto(claveFotos);
+      const resultado=await crypto.subtle.decrypt({name:'AES-GCM',iv:deBase64(m.iv),additionalData:new TextEncoder().encode(m.objetivo)},k,deBase64(m.cifrado));
+      guardarFotoPres(m.objetivo,new TextDecoder().decode(resultado));
+      conn.send({t:'fotoEstado',ok:true});
+    }catch(e){try{conn.send({t:'fotoEstado',ok:false,error:'No se pudo guardar. Escanea de nuevo el QR privado y verifica que sigas en la sala de espera.'})}catch{}}
+  }
+  function abrirRegistroTV(){
+    abrirRegistro(datosPresencial(),accion,async(objetivo,f)=>{
+      guardarFotoPres(objetivo,f);
+      const el=$('#pres-foto-aviso');if(el)el.textContent=f?'Foto guardada en el tablero.':'Foto retirada.';
+    },()=>true,k=>fotos()[k]);
+  }
+
   function identidadTV(){
     const d=document.createElement('dialog');d.className='invitar historial-m';document.body.append(d);
     d.innerHTML='<h2>Personalizar familias</h2><p>Las fotos solo se mostrarán en esta pantalla y se guardarán en este navegador. Usa una foto con permiso de la familia.</p>'+G.equipos.map((e,i)=>'<article><strong>'+esc(e.nombre)+'</strong><label>Color <select data-col="'+i+'">'+COLORES.map((p,k)=>'<option value="'+k+'" '+((e.color??i)===k?'selected':'')+'>'+p[0]+'</option>').join('')+'</select></label><label>Foto <input type="file" accept="image/*" data-foto="'+i+'"></label><button data-quitar="'+i+'">Quitar foto</button></article>').join('')+'<div id="foto-aviso" role="status"></div><button class="btn verde" id="foto-cerrar">Cerrar</button>';
@@ -2190,15 +2411,16 @@ function iniciarTV(solicitada){
     const v=$('#velo-modal'); v.classList.remove('fiesta'); v.classList.remove('oculto');
     v.innerHTML = `<div class="modal-cond" style="display:flex;flex-direction:column;gap:12px">
       <h2>⚙️ Opciones</h2>
-      <button class="btn oro" id="m-temas">Cambiar categorías</button><button class="btn gris" id="m-identidad">Colores y fotos de familias</button><button class="btn gris" id="m-hist">Historial de partidas</button><button class="btn oro" id="m-editor">📝 Editar preguntas</button>
+      <button class="btn oro" id="m-temas">Cambiar categorías</button><button class="btn gris" id="m-identidad">Colores y fotos de familias</button>${G.presencial?'<button class="btn gris" id="m-local">Abrir control privado</button>':''}<button class="btn gris" id="m-hist">Historial de partidas</button><button class="btn oro" id="m-editor">📝 Editar preguntas</button>
       <button class="btn verde" id="m-lobby" ${G.campeon!==null?'hidden':''}>👥 Ver lista de jugadores / QR</button>
       <button class="btn verde" id="m-voz">${voz ? '🗣️ Voz: encendida' : '🤐 Voz: apagada'}</button>
       <button class="btn verde" id="m-final" ${G.campeon===null?'hidden':''}>🏆 Pantalla de campeones</button>
       <button class="btn gris" id="m-reini">↺ Reiniciar marcador y preguntas</button>
-      <button class="btn" id="m-invitar">Invitar a distancia</button><button class="btn gris" id="m-sala">✦ Crear sala nueva (todos vuelven a escanear)</button>
+      <button class="btn" id="m-invitar" ${G.presencial?'hidden':''}>Invitar a distancia</button><button class="btn gris" id="m-sala">✦ Crear sala nueva (todos vuelven a escanear)</button>
       <button type="button" class="volver-inicio" aria-label="Volver al inicio"><span aria-hidden="true">←</span> Inicio</button><button class="btn" id="m-cerrar">Cerrar</button>
       <p class="ayuda">Teclado: <kbd>N</kbd> siguiente · <kbd>1</kbd>–<kbd>8</kbd> voltear · <kbd>X</kbd> no está (tache) · <kbd>A</kbd>/<kbd>B</kbd> quién presionó · <kbd>J</kbd> jugar · <kbd>P</kbd> pasar · <kbd>R</kbd> mostrar resto · <kbd>C</kbd> conteo · <kbd>L</kbd> leer pregunta · haz clic en el nombre de una familia para cambiarlo</p></div>`;
     $('#m-cerrar').onclick = () => v.classList.add('oculto');
+    if($('#m-local'))$('#m-local').onclick=()=>{v.classList.add('oculto');abrirLocal()};
     $('#m-hist').onclick=()=>{v.classList.add('oculto');verHistorial()};
     $('#m-identidad').onclick=()=>{v.classList.add('oculto');identidadTV()};
     $('#m-temas').onclick=()=>{v.classList.add('oculto');elegirTemas(datosTemas(),accion)};
@@ -2207,7 +2429,7 @@ function iniciarTV(solicitada){
     $('#m-final').onclick = () => { v.classList.add('oculto'); accion({a:'final'}); };
     $('#m-lobby').onclick = () => { v.classList.add('oculto'); accion({a:'lobby'}); };
     $('#m-reini').onclick = () => { if (confirm('¿Poner el marcador en cero y empezar de nuevo?')) { v.classList.add('oculto'); accion({a:'reiniciar'}); } };
-    $('#m-sala').onclick=()=>{if(confirm('¿Abrir otra sala? La partida actual quedará guardada en esta pantalla.'))location.search='?pantalla=nueva'};
+    $('#m-sala').onclick=()=>{if(confirm('¿Abrir otra sala? La partida actual quedará guardada en esta pantalla.'))location.search=G.presencial?'?pantalla=nueva&presencial=1':'?pantalla=nueva'};
     $('#m-invitar').onclick=()=>{v.classList.add('oculto');invitar(codigo)};
   }
 
@@ -2240,7 +2462,7 @@ function iniciarTV(solicitada){
   $('#h-menu').onclick = menu;
   $('#h-pausa').onclick=()=>pausar();
   $('#h-stats').onclick=()=>resultados(publico());
-  $('#unete').onclick = () => accion({a:'lobby'});
+  $('#unete').onclick = () => accion({a:'lobby'});if(G.presencial){$('#unete').hidden=true;$('#h-cond').title='Abrir control privado'}
   const pintaSon = () => $('#h-son').textContent = sonido?'🔊':'🔇';
   $('#h-son').onclick = () => { sonido=!sonido; difundirCond(); store.set('cn-son',sonido?'1':'0'); pintaSon(); }; pintaSon();
   $('#h-full').onclick = () => { try{ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }catch(e){} };
@@ -2276,6 +2498,7 @@ function iniciarTV(solicitada){
     peer?.destroy();
   });
   if(G.fase==='enf')prepararDuelo();
+  if(G.presencial)guardar();
   pintar(); conectar();
 }
 
@@ -2289,7 +2512,11 @@ function iniciarMovil(rol, codigoIni){
   let pid = store.get('cn-pid'); if (!pid) { pid='p'+Math.random().toString(36).slice(2,12); store.set('cn-pid',pid); }
   let nombre = store.get('cn-nombre') || '', eqSel = store.get('cn-eq')==='1' ? 1 : 0;
   let vozLocal=false;
-  let codigo = codigoIni, pin = store.get('cn-pin-c:'+codigo) || '';
+  const soloLocal=rol==='conductor'&&params.get('local')==='1';
+  let codigo = codigoIni, pin = (soloLocal?store.get('tv:'+codigo+':pin'):null)||store.get('cn-pin-c:'+codigo) || '';
+  const claveURL=new URLSearchParams(location.hash.slice(1)).get('foto');
+  if(rol==='conductor'&&/^[a-f0-9]{64}$/.test(claveURL||''))store.set('cn-foto-c:'+codigo,claveURL);
+  let clavePrivada=soloLocal?store.get('tv:'+codigo+':clave-foto'):store.get('cn-foto-c:'+codigo);
   let peer=null, conn=null, S=null, reintento=null, recibido=0;
   let conTxt='Conectando…', conMal=false;
   // conductor: pantalla local
@@ -2413,7 +2640,7 @@ function iniciarMovil(rol, codigoIni){
     clearTimeout(reintento); con('Conectando a la sala '+codigo+'…');
     if(peer&&!peer.open){peer.destroy();peer=null}
     if (!peer || peer.destroyed) {
-      peer = new RedPeer();
+      peer = new RedPeer(undefined,soloLocal?{local:codigo,soloLocal:true}:{});
       peer.on('open', abrir);
       peer.on('error', err => {
         if (err.type==='peer-unavailable') { con('No encuentro la sala '+codigo+'. ¿Está abierta la pantalla?', true); programar(); }
@@ -2463,6 +2690,8 @@ function iniciarMovil(rol, codigoIni){
       if(m.t==='ideas'&&S.meToca&&Array.isArray(m.lista)){S.ideas=m.lista;pintarIdeas();return}
       if(m.t==='recibida'&&$('#idea-estado')){$('#idea-estado').textContent='✓ Sugerencia enviada';return}
     }
+    if(m.t==='solo-presencial'){clearTimeout(reintento);conn?.close();clearTimeout(reintento);conn=null;registro();$('#r-err').textContent='Esta sala es presencial. Pide al conductor que te registre.';return}
+    if(m.t==='fotoEstado'&&rol==='conductor'){const el=$('#pres-foto-aviso');if(el)el.textContent=m.ok?'Foto guardada en el tablero.':(m.error||'No se pudo guardar la foto.');return}
     if (m.t!=='estado') return;
     const antes = S;
     if(antes && m.revision<antes.revision && conn===ultimaConexion)return;
@@ -2714,7 +2943,7 @@ function iniciarMovil(rol, codigoIni){
     if(!o)return alert('Actualiza la pantalla de la TV para usar los ajustes.');
     ajustes.innerHTML=`<form id="preferencias">
       <div class="cab"><h2>Ajustes del juego</h2><button type="button" id="salir">Cerrar</button></div>
-      <button type="button" id="invitar-mando">Invitar a distancia</button>
+      <button type="button" id="invitar-mando" ${S.presencial?'hidden':''}>Invitar a distancia</button>${S.presencial&&S.fase==='lobby'?'<button type="button" id="aj-pres">Registrar familias</button>':''}
       <button type="button" id="hist-mando">Historial de partidas</button>
       <h3>Colores de las familias</h3>${S.equipos.map((e,i)=>'<label>'+esc(e.nombre)+'<select data-color-fam="'+i+'" aria-label="Color '+esc(e.nombre)+'">'+COLORES.map((p,k)=>'<option value="'+k+'" '+((e.color??i)===k?'selected':'')+'>'+p[0]+'</option>').join('')+'</select></label>').join('')}
       <button type="button" id="aj-temas">Categorías de preguntas</button>
@@ -2736,6 +2965,7 @@ function iniciarMovil(rol, codigoIni){
       <button type="button" data-op="reiniciar">Reiniciar partida</button>
     </form>`;
     ajustes.showModal();ajustes.scrollTop=0;
+    if($('#aj-pres'))$('#aj-pres').onclick=()=>{ajustes.close();abrirRegistro(S,m=>acc(m.a,m),fotoConductor,()=>!!clavePrivada,soloLocal?k=>{try{return JSON.parse(store.get('tv:'+codigo+':fotos')||'{}')[k]}catch{return null}}:null)};
     $('#hist-mando').onclick=()=>{ajustes.close();verHistorial(S.archivo||[])};
     ajustes.querySelectorAll('[data-color-fam]').forEach(el=>el.onchange=()=>acc('color',{eq:+el.dataset.colorFam,color:+el.value}));
     $('#invitar-mando').onclick=()=>{ajustes.close();invitar(codigo)};
@@ -2760,33 +2990,44 @@ function iniciarMovil(rol, codigoIni){
     el.style.setProperty('--tiempo',Math.min(100,100*seg/(S.opciones?.seg||15))+'%');
   }
   if(rol==='conductor')setInterval(pintarCuenta,150);
+  async function fotoConductor(objetivo,foto){
+    const aviso=$('#pres-foto-aviso');
+    const k=await llaveFoto(clavePrivada);
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:new TextEncoder().encode(objetivo)},k,new TextEncoder().encode(foto));
+    if(!enviar({t:'fotoPrivada',objetivo,iv:aBase64(iv),cifrado:aBase64(new Uint8Array(data))}))throw Error('Sin conexión al tablero.');
+    if(aviso)aviso.textContent='Enviando foto cifrada al tablero…';
+  }
+
   function pintarCond(){
     const s=S; if(!s) return;
     if (document.activeElement && document.activeElement.tagName==='INPUT' && s.fase==='dr') { pintarCondReloj(); return; }
     const fam = e => esc(s.equipos[e].nombre);
     let fase='', botones='';
     switch (s.fase) {
-      case 'lobby': fase = `${s.fams.flat().filter(j=>j.on).length===1?'1 jugador conectado':s.fams.flat().filter(j=>j.on).length+' jugadores conectados'} · Empieza cuando estén todos listos.`;
+      case 'lobby': fase = s.presencial?'Modo presencial · Registra tus familias y empieza.':`${s.fams.flat().filter(j=>j.on).length===1?'1 jugador conectado':s.fams.flat().filter(j=>j.on).length+' jugadores conectados'} · Empieza cuando estén todos listos.`;
         botones = (s.famsC||[[],[]]).map((l,e) => `<div class="tarjeta grupo-m equipo-${e}" style="text-align:left">
             <div style="display:flex;align-items:center;gap:8px"><b style="flex:1;font-size:19px">${fam(e)}</b><button class="btn gris" style="padding:8px 12px;font-size:14px" data-ren="${e}">✏️ Nombre</button></div>
             ${l.length ? l.map(j=>`<div class="ajuste" style="grid-template-columns:1fr auto auto"><span>${j.lider?'👑 ':''}${esc(j.n)}${j.on?'':' 💤'}</span>
               <button data-lid="${esc(j.pid)}" title="Hacer líder">${j.lider?'👑 Líder':'👑'}</button><button data-cf="${esc(j.pid)}" title="Cambiar de familia">⇄</button></div>`).join('') : '<div class="sub">Nadie todavía</div>'}
           </div>`).join('') + `<div class="sub">👑 = hacer líder · ⇄ = pasar a la otra familia</div>
           <button class="btn verde" data-a="siguiente" ${s.siguiente?'':'disabled'}>▶ Empezar pregunta</button>
-          <button class="btn gris" data-a="mezclar" aria-pressed="${!!s.mezcla}">Mezclar preguntas · ${s.mezcla?'Sí':'No'}</button>`; break;
-      case 'enf': fase = `1️⃣ CARA A CARA — lee la pregunta en voz alta. Pasan <b>${esc(s.reps[0]||fam(0))}</b> y <b>${esc(s.reps[1]||fam(1))}</b>. Espera a que alguien presione el botón.`;
-        botones = `<div class="sub">¿No tienen celular? Marca qué familia presionó primero:</div><div class="fila-btn"><button class="btn" data-a="buzzManual" data-eq="0">${fam(0)}</button><button class="btn verde" data-a="buzzManual" data-eq="1">${fam(1)}</button></div>`; break;
+          <button class="btn gris" data-a="mezclar" aria-pressed="${!!s.mezcla}">Mezclar preguntas · ${s.mezcla?'Sí':'No'}</button>`;
+        if(s.presencial)botones='<button class="btn oro" id="c-roster">Registrar / editar familias</button>'+s.famsC.map((l,e)=>'<div class="tarjeta grupo-m equipo-'+e+'"><strong>'+fam(e)+'</strong><small>'+ (l.map(j=>(j.lider?'👑 ':'')+esc(j.n)).join(' · ')||'Sin integrantes registrados')+'</small></div>').join('')+'<button class="btn verde" data-a="siguiente" '+(s.siguiente?'':'disabled')+'>▶ Empezar pregunta</button><button class="btn gris" data-a="mezclar">Mezclar preguntas · '+(s.mezcla?'Sí':'No')+'</button>';
+        break;
+      case 'enf': fase = `1️⃣ CARA A CARA — lee la pregunta en voz alta. Pasan <b>${esc(s.reps[0]||fam(0))}</b> y <b>${esc(s.reps[1]||fam(1))}</b>. ${s.presencial?'Pide que levanten la mano.':'Espera a que alguien presione el botón.'}`;
+        botones = `<div class="sub">${s.presencial?'¿Quién levantó la mano primero?':'¿No tienen celular? Marca qué familia presionó primero:'}</div><div class="fila-btn"><button class="btn" data-a="buzzManual" data-eq="0">${s.presencial?esc(s.reps[0]||s.equipos[0].nombre):fam(0)}</button><button class="btn verde" data-a="buzzManual" data-eq="1">${s.presencial?esc(s.reps[1]||s.equipos[1].nombre):fam(1)}</button></div>`; break;
       case 'enf_resp': fase = `🎤 ¿Qué contestó <b>${s.quien ? esc(s.quien.nombre) : fam(s.enfContesta)}</b> (${fam(s.enfContesta)})?<br><span style="font-weight:700;font-size:14px">Toca su respuesta o “No está”. El juego decide solo quién gana el control.</span>`; break;
-      case 'decide': fase = `🤔 ${fam(s.control)} ganó el control. Su líder decide en su celular si juegan o pasan (o elige tú):`;
+      case 'decide': fase = `🤔 ${fam(s.control)} ganó el control. ${s.presencial?'Pregunta al capitán si juegan o pasan.':'Su líder decide en su celular si juegan o pasan (o elige tú):'}`;
         botones = `<div class="fila-btn"><button class="btn verde" data-a="decidir" data-jugar="1">▶ Juegan</button><button class="btn gris" data-a="decidir" data-jugar="0">↪ Pasan</button></div>`; break;
       case 'juego': fase = `🎤 ¿Qué contestó <b>${s.quien ? esc(s.quien.nombre) : fam(s.turno)}</b> (${fam(s.turno)})?<br><span style="font-weight:700;font-size:14px">Taches: ${'✕'.repeat(s.taches)||'ninguno'} (${s.taches}/${s.limite}). ${s.subita?'Un fallo abre el robo.':'Al tercero, la otra familia roba.'}</span>`; break;
       case 'robo': fase = `🦹 ROBO: ¿qué contestó <b>${s.quien ? esc(s.quien.nombre) : fam(1-s.turno)}</b> (${fam(1-s.turno)})?<br><span style="font-weight:700;font-size:14px">Si está en el tablero se llevan los ${s.banco} puntos; si no, se los queda ${fam(s.turno)}.</span>`; break;
       case 'fin': fase = s.campeon!==null ? `🏆 ${fam(s.campeon)} ganó ${s.subita?'en muerte súbita':'con '+s.equipos[s.campeon].pts+' puntos'}. ¡Vamos al Dinero Rápido!` : `⭐ ${fam(s.ganoRonda)} se llevó ${s.banco} puntos. Puedes voltear las que faltaron.`;
         botones = `<button class="btn oro" data-a="mostrarResto">👀 Mostrar respuestas que faltaron</button>
           ${s.espera?`<div class="preparados ${s.espera.todos?'completo':''}">
-          ${s.espera.total?s.espera.listos+' de '+s.espera.total+' listos':'Sin celulares conectados'}
+          ${s.espera.total?s.espera.listos+' de '+s.espera.total+' listos':s.presencial?'Confirma que las familias estén listas':'Sin celulares conectados'}
           ${[0,1].map(eq=>{const grupo=s.confirmaciones.filter(j=>j.eq===eq);return grupo.length?`<small><b>${fam(eq)}</b> · ${grupo.map(j=>(j.ok?'✓ ':'… ')+esc(j.nombre)).join(' · ')}</small>`:''}).join('')}
-          <button class="btn gris" data-a="preguntarListos">Repetir anuncio</button></div>`:''}
+          ${s.presencial?'<button class="btn verde" data-a="listosManual">Todos listos</button>':''}<button class="btn gris" data-a="preguntarListos">Repetir anuncio</button></div>`:''}
           ${s.campeon!==null?'':s.siguiente?`<button class="btn verde" data-a="siguiente">▶ ${s.definicion?'Muerte súbita':'Siguiente pregunta'}</button>`:'<div class="sub">Elige otra categoría para continuar.</div>'}
           <button class="btn ${s.campeon!==null?'':'gris'}" id="ir-dr" ${s.campeon===null?'hidden':''}>${s.dr?'Retomar':'Ir al'} Dinero Rápido</button>
           <button class="btn gris" data-a="final" ${s.campeon===null?'hidden':''}>🏆 ${s.final?'Quitar':'Mostrar'} pantalla de campeones</button>`; break;
@@ -2797,7 +3038,7 @@ function iniciarMovil(rol, codigoIni){
     const accionArriba=['enf','decide','fin'].includes(s.fase);
     const resp = enJuego ? s.respuestas.map((r,i)=>`<button class="${s.revel[i]?'rev':''} ${s.sug===i&&!s.revel[i]?'sug':''}" data-rev="${i}" ${s.revel[i]||(!califica&&s.fase!=='fin')?'disabled':''}><span class="n">${i+1}</span><span class="tx">${esc(r.txt)}</span><span class="pt">${r.pts}${s.mult>1?' ×'+s.mult:''}</span></button>`).join('') : '';
     mw.innerHTML = `
-      <div class="barra">${botonAjustes}<span>Sala ${esc(codigo)}</span><span class="estado-con" id="ec"></span></div>
+      <div class="barra">${botonAjustes}<span>${s.presencial?'Presencial':'Sala'} ${esc(codigo)}</span><span class="estado-con" id="ec"></span></div>
       <div class="marcador"><div class="a">${fam(0)}<b>${s.equipos[0].pts}</b></div><div class="b">${fam(1)}<b>${s.equipos[1].pts}</b></div></div>
       ${s.qi>=0 && s.fase!=='lobby' ? preguntaMovil(s) : ''}
       <div class="c-fase">${califica&&s.dice?(s.fase==='robo'?'Robo · Una oportunidad':'Revisa la respuesta') : fase}</div>
@@ -2808,7 +3049,7 @@ function iniciarMovil(rol, codigoIni){
       ${califica ? `<div class="c-resp">${resp}</div>
         <div class="pie-mando">
         <button class="btn" data-a="tache">✕ No está en el tablero</button>
-        <div class="fila-btn"><button class="btn gris" id="segundos" data-a="cuenta">Contar</button>${s.cuenta?'<button class="btn gris" data-a="detener">Detener</button>':''}<button class="btn gris" data-a="leer">Leer pregunta</button></div></div>`
+        <div class="fila-btn"><button class="btn gris" id="segundos" data-a="cuenta">Contar</button>${s.cuenta?'<button class="btn gris" data-a="detener">'+(s.presencial?'Ya respondió':'Detener')+'</button>':''}<button class="btn gris" data-a="leer">Leer pregunta</button></div></div>`
       : enJuego ? `<div class="c-sec">${s.fase==='fin'?'Toca para voltear las que faltaron':'Respuestas (solo tú las ves)'}</div><div class="c-resp">${resp}</div>
         ${s.fase==='enf' ? `<button class="btn gris" data-a="leer">🗣️ Leer pregunta</button>` : ''}` : ''}
       ${accionArriba?'':botones}
@@ -2822,6 +3063,10 @@ function iniciarMovil(rol, codigoIni){
       `;
     con(conTxt, conMal);
     marcarTurno(s);
+    if(s.presencial){
+      if(s.fase==='lobby')actualizarRegistro(s);else if(registroPres?.d.open)registroPres.d.close();
+      if($('#c-roster'))$('#c-roster').onclick=()=>abrirRegistro(s,m=>acc(m.a,m),fotoConductor,()=>!!clavePrivada,soloLocal?k=>{try{return JSON.parse(store.get('tv:'+codigo+':fotos')||'{}')[k]}catch{return null}}:null);
+    }
     const aceptar=$('#aceptar-sugerencia');
     if(aceptar)aceptar.onclick=()=>{if(S?.revision===s.revision&&S.sug===s.sug)acc('revelar',{i:s.sug})};
     pintarCuenta();
@@ -2844,6 +3089,7 @@ function iniciarMovil(rol, codigoIni){
     };
     const ir = $('#ir-dr'); if (ir) ir.onclick = () => {
       if(s.dr){acc('dr_iniciar');return}
+      if(s.presencial){elegirFinalistas(s,(n1,n2)=>acc('dr_iniciar',{n1,n2}));return}
       const n1 = prompt('Nombre del primer jugador del Dinero Rápido'); if (n1===null) return;
       const n2 = prompt('Nombre del segundo jugador (este espera sin oír)'); if (n2===null) return;
       drVista.j=1; acc('dr_iniciar', {n1, n2});
