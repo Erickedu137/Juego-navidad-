@@ -4,6 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>100 Navideños Dijeron</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/icono-apple.png">
+<meta name="theme-color" content="#06182c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="100 Navideños">
+<script>
+/* Instalar como app */
+let avisoInstalar=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();avisoInstalar=e});
+addEventListener('appinstalled',()=>{avisoInstalar=null;const b=document.querySelector('#instalar');if(b)b.hidden=true});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.18.0/dist/mqtt.min.js"></script>
@@ -1496,6 +1511,11 @@ body.tache-en-curso .tach-caja.golpe{animation:none;background:linear-gradient(1
 .dr-otra{background:transparent;border:1px solid currentColor;color:inherit;border-radius:10px;padding:8px 11px;font:inherit;font-size:14px;font-weight:800;min-height:40px;margin:2px 0 6px}
 .registro-finalistas select{width:100%;font:inherit;padding:11px;border-radius:12px}
 @media(prefers-reduced-motion:reduce){.turnero.mio{animation:none}}
+
+#inicio #instalar{display:block;margin:6px auto 0;min-width:0;width:auto;min-height:44px;padding:9px 18px;border-radius:999px;background:#ffffff14;border:1px solid #7fb3c4;box-shadow:none;color:#fff;font:inherit;font-size:15px;font-weight:800}
+#inicio #instalar[hidden]{display:none}
+.guia-instalar img{display:block;margin:4px auto 10px;border-radius:20px}
+.guia-instalar ol{text-align:left;display:grid;gap:10px;padding-left:24px;font-size:17px;line-height:1.35}
 </style>
 </head>
 <body>
@@ -1541,6 +1561,7 @@ body.tache-en-curso .tach-caja.golpe{animation:none;background:linear-gradient(1
   <button class="btn verde" id="btn-entrar"><span aria-hidden="true">📱</span><span>Entrar con código<small>Para jugar, ver el tablero o conducir</small></span></button>
   <button class="btn gris oculto" id="reanudar"></button></div>
   <nav class="inicio-mas"><button type="button" id="config-inicio">⚙ Preguntas y ajustes</button><button type="button" id="sesiones-inicio">Mis partidas</button><button type="button" id="historial-inicio">Historial</button></nav>
+  <button type="button" id="instalar" hidden>📲 Instalar como app</button>
 </section>
 
 <!-- ============ PANTALLA TV ============ -->
@@ -4873,6 +4894,24 @@ function iniciarMovil(rol, codigoIni){
     });
   }
 }
+})();
+</script>
+<script>
+(()=>{
+  const b=document.querySelector('#instalar');if(!b)return;
+  const instalada=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  if(instalada||!location.protocol.startsWith('http'))return;
+  b.hidden=false;
+  b.onclick=async()=>{
+    if(avisoInstalar){const a=avisoInstalar;avisoInstalar=null;a.prompt();await a.userChoice.catch(()=>{});return}
+    const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||/Mac/.test(ua)&&navigator.maxTouchPoints>1,android=/Android/.test(ua);
+    const pasos=ios?['Abre esta página en <b>Safari</b>.','Toca <b>Compartir</b> (el cuadro con la flecha hacia arriba). Si no lo ves, está en el botón <b>⋯</b>.','Elige <b>Agregar a inicio</b> y luego <b>Agregar</b>.']:
+      android?['Abre esta página en <b>Chrome</b>.','Toca el menú <b>⋮</b> de arriba a la derecha.','Elige <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.']:
+      ['Abre esta página en <b>Chrome</b> o <b>Edge</b>.','Toca el icono de instalar en la barra de la dirección, o búscalo en el menú del navegador.'];
+    const d=document.createElement('dialog');d.className='invitar guia-instalar';
+    d.innerHTML='<h2>Instalar como app</h2><img src="iconos/icono-192.png" alt="" width="84" height="84"><ol>'+pasos.map(x=>'<li>'+x+'</li>').join('')+'</ol><p>Si abriste el link desde WhatsApp u otra app, primero ábrelo en el navegador.</p><button type="button" class="btn verde">Entendido</button>';
+    document.body.append(d);d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();d.showModal();
+  };
 })();
 </script>
 </body>

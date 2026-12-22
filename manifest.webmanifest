@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "100 Navideños Dijeron",
+  "short_name": "100 Navideños",
+  "description": "Juego de Navidad para dos familias, con TV o solo con celulares.",
+  "lang": "es-MX",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#06182c",
+  "theme_color": "#06182c",
+  "icons": [
+    { "src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "iconos/icono-mascara-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
