@@ -1590,6 +1590,10 @@ body.tache-en-curso .tach-caja.golpe{animation:none;background:linear-gradient(1
 @media(max-width:760px){.presentador-barra>div b{font-size:16px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 .formas>[type=submit]{position:static!important;box-shadow:0 4px 0 #b98518!important}
 #r-sala{letter-spacing:0!important;font-size:1.15em}
+.compartir-ops{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.compartir-ops>*{display:grid;justify-items:center;align-content:center;gap:5px;min-height:88px;padding:8px 4px;border-radius:15px;background:#174777;border:1px solid #6fb1e0;color:#fff;font:inherit;font-size:14.5px;font-weight:800;text-decoration:none;text-align:center}
+.compartir-ops i{font-style:normal;font-size:29px;line-height:1}
+.compartir-url{width:100%;font:inherit;font-size:14px;padding:10px;border-radius:10px;margin-top:12px}
 </style>
 </head>
 <body>
@@ -2319,11 +2323,7 @@ function invitar(codigo,urlTablero=null){
     const input=fila.querySelector('input'),[copiar,enviar]=fila.querySelectorAll('button');
     input.value=url;input.onclick=()=>input.select();
     copiar.onclick=async()=>{try{await navigator.clipboard.writeText(url);copiar.textContent='✓ Copiado'}catch{input.select();copiar.textContent='Copia el texto'}};
-    enviar.onclick=async()=>{
-      const text=(tipo==='sala'?'¡Juega en la sala ':'Mira el tablero de la sala ')+codigo+'!';
-      if(!navigator.share){window.open('https://wa.me/?text='+encodeURIComponent(text+' '+url),'_blank','noopener');return}
-      try{await navigator.share({text,url})}catch(e){if(e.name!=='AbortError')copiar.click()}
-    };
+    enviar.onclick=()=>compartir((tipo==='sala'?'¡Juega 100 Navideños Dijeron! Sala «':'Mira el tablero de la sala «')+nombreDeSala(codigo)+'»:',url);
   }
   const cerrar=document.createElement('button');cerrar.className='btn verde';cerrar.textContent='Cerrar';d.append(cerrar);
   d.onclose=()=>d.remove();cerrar.onclick=()=>d.close();d.showModal();
@@ -2509,13 +2509,24 @@ function activarReceptor(){
   p.on('connection',c=>{c.on('data',async m=>{if(m?.t!=='aporte')return;try{const msg=await recibirAporte(m);if(c.open)c.send({t:'aporteOk',ok:true,msg})}catch(e){if(c.open)c.send({t:'aporteOk',ok:false,msg:e.message})}})});
 }
 function desactivarReceptor(){usuariosReceptor=Math.max(0,usuariosReceptor-1);if(!usuariosReceptor&&receptorAportes){receptorAportes.destroy();receptorAportes=null;estadoAportes('Desconectado')}}
-async function compartirTexto(url,titulo,estado){
-  try{if(navigator.share){await navigator.share({title:titulo,text:titulo,url});return}await navigator.clipboard.writeText(url);if(estado)estado.textContent='Enlace copiado.'}catch(e){if(e.name!=='AbortError'){if(estado)estado.textContent='Selecciona y copia el enlace.';}}
+// Abre el menú de compartir del teléfono. Si el navegador no lo tiene, muestra uno propio.
+async function compartir(texto,url){
+  if(navigator.share)try{await navigator.share({title:'100 Navideños Dijeron',text:texto,url});return}catch(e){if(e.name==='AbortError')return}
+  const todo=texto+' '+url,q=encodeURIComponent,d=dialogoInicio('Compartir por…','<div class="compartir-ops"><button type="button" data-copiar><i>🔗</i>Copiar enlace</button>'+
+    [['💬','WhatsApp','https://wa.me/?text='+q(todo)],['✉️','Mensaje','sms:?&body='+q(todo)],['✈️','Telegram','https://t.me/share/url?url='+q(url)+'&text='+q(texto)],['📘','Facebook','https://www.facebook.com/sharer/sharer.php?u='+q(url)],['📧','Correo','mailto:?subject='+q('100 Navideños Dijeron')+'&body='+q(todo)]].map(([ic,n,h])=>'<a href="'+esc(h)+'" target="_blank" rel="noopener"><i>'+ic+'</i>'+n+'</a>').join('')+
+    '</div><input class="compartir-url" readonly aria-label="Enlace" value="'+esc(url)+'"><p role="status"></p>','crear-partida');
+  const campo=d.querySelector('.compartir-url'),aviso=d.querySelector('[role=status]');campo.onclick=()=>campo.select();
+  d.querySelector('[data-copiar]').onclick=async()=>{
+    let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch{campo.focus();campo.select();try{ok=document.execCommand('copy')}catch{}}
+    aviso.textContent=ok?'✓ Enlace copiado. Pégalo donde quieras.':'Mantén presionado el enlace para copiarlo.';
+  };
+  d.querySelectorAll('.compartir-ops a').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>d.close(),300)));
 }
+function compartirTexto(url,titulo){return compartir(titulo+':',url)}
 function invitarAportes(cat){
   let lista=invitacionesAporte(),inv=lista.find(x=>x.cat===cat&&!x.revocada);
   if(!inv){const owner=ownerAporte(),key=fotoRandom();if(!owner||!key){alert('Abre el juego con HTTPS para compartir invitaciones.');return}inv={id:fotoRandom().slice(0,32),owner,key,cat};lista.push(inv);if(!guardarLocal(CL_INV,lista))return}
-  const url=enlaceAporte('aportar',inv),d=dialogoInicio('Invitar a aportar','<p class="categoria-pill">'+esc(cat)+'</p><p>Envía este enlace a las personas que quieras invitar. Solo podrán crear preguntas para esta categoría; no verán el banco ni podrán controlar el juego.</p><label>Enlace de invitación<input readonly id="aporte-link" value="'+esc(url)+'"></label><button class="btn verde" id="aporte-compartir">Compartir invitación</button><a class="btn gris centro-wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('Ayúdame a crear preguntas para '+cat+' '+url)+'">Enviar por WhatsApp</a><p id="aporte-estado" role="status"></p><p>Deja el banco abierto para recibirlas en vivo. Si lo cierras, tus familiares podrán devolverte un enlace con su aportación.</p><button type="button" class="btn gris" id="aporte-revocar">Cancelar esta invitación</button>','aporte-dialog');
+  const url=enlaceAporte('aportar',inv),d=dialogoInicio('Invitar a aportar','<p class="categoria-pill">'+esc(cat)+'</p><p>Envía este enlace a las personas que quieras invitar. Solo podrán crear preguntas para esta categoría; no verán el banco ni podrán controlar el juego.</p><label>Enlace de invitación<input readonly id="aporte-link" value="'+esc(url)+'"></label><button class="btn verde" id="aporte-compartir">Compartir invitación</button><p id="aporte-estado" role="status"></p><p>Deja el banco abierto para recibirlas en vivo. Si lo cierras, tus familiares podrán devolverte un enlace con su aportación.</p><button type="button" class="btn gris" id="aporte-revocar">Cancelar esta invitación</button>','aporte-dialog');
   d.querySelector('#aporte-link').onclick=e=>e.target.select();d.querySelector('#aporte-compartir').onclick=()=>compartirTexto(url,'Agrega preguntas a '+cat,d.querySelector('#aporte-estado'));
   d.querySelector('#aporte-revocar').onclick=()=>{if(!confirm('¿Dejar de aceptar aportaciones de este enlace?'))return;const a=invitacionesAporte();const x=a.find(x=>x.id===inv.id);if(x){x.revocada=true;if(guardarLocal(CL_INV,a))d.close()}};
 }
@@ -2566,7 +2577,7 @@ function paginaAportar(){
   panel.querySelector('#aporte-nueva').onclick=()=>formularioPregunta(inv.cat,async(q,d)=>{
     const autor=limpio(panel.querySelector('#aporte-autor').value,32),data={id:fotoRandom().slice(0,32),autor,q},paquete={id:inv.id,...await cifrarVista(await llaveFoto(inv.key),JSON.stringify(data),'aporte:'+inv.id)};
     const url=enlaceAporte('recibir',paquete),okMsg=d.querySelector('#pq-error');
-    retorno.innerHTML='<p>Si el anfitrión no está conectado, envíale este enlace de retorno para que reciba la pregunta.</p><input readonly value="'+esc(url)+'"><button class="btn gris retorno-copia">Compartir enlace de retorno</button><a class="btn verde centro-wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('Te envío mi pregunta para el juego: '+url)+'">Enviar por WhatsApp</a>';
+    retorno.innerHTML='<p>Si el anfitrión no está conectado, envíale este enlace de retorno para que reciba la pregunta.</p><input readonly value="'+esc(url)+'"><button class="btn gris retorno-copia">Compartir enlace de retorno</button>';
     retorno.querySelector('input').onclick=e=>e.target.select();retorno.querySelector('.retorno-copia').onclick=()=>compartirTexto(url,'Mi aportación para '+inv.cat,resultado);
     okMsg.textContent='Intentando enviar al anfitrión…';resultado.textContent='Enviando…';
     const ok=await enviarAporteEnVivo(inv,paquete);resultado.textContent=ok?'✓ Pregunta recibida por el anfitrión. Puedes agregar otra.':'La pregunta está lista. Envía el enlace de retorno al anfitrión para entregarla.';
@@ -3025,13 +3036,10 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
   function invitarSala(){
     if(panelInvitar?.open)return;
     const url=G.presencial?linkVista().replace('&tv=1',''):linkJugador(),texto=G.presencial?'Mira el tablero de 100 Navideños Dijeron. Sala «'+nombreSala()+'»:':'¡Juega 100 Navideños Dijeron! Sala «'+nombreSala()+'»:';
-    const d=dialogoInicio(G.presencial?'Que todos vean el tablero':'Invita a los jugadores','<p>'+(G.presencial?'Quien quiera ver el tablero escanea este código con su celular.':'Escanean este código, ponen su nombre y eligen su familia.')+'</p><div class="inv-qr"></div><p class="inv-o">O en <b>'+esc(location.host)+'</b> tocan «Entrar a una sala» y escriben:</p><div class="tv-codigo '+(nombreSala()!==codigo?'con-nombre':'')+'">'+esc(nombreSala())+'</div><p class="inv-n" role="status"></p><button type="button" class="btn verde inv-env">Compartir enlace</button><button type="button" class="btn oro inv-ok">Listo, ir al control</button><button type="button" class="enlace inv-tv">📺 También quiero mostrarlo en una TV</button><p class="inv-nota">Deja esta página abierta mientras juegan: tu celular lleva la partida.</p>','crear-partida');
+    const d=dialogoInicio(G.presencial?'Que todos vean el tablero':'Invita a los jugadores','<p>'+(G.presencial?'Quien quiera ver el tablero escanea este código con su celular.':'Escanean este código, ponen su nombre y eligen su familia.')+'</p><div class="inv-qr"></div><p class="inv-o">O en <b>'+esc(location.host)+'</b> tocan «Entrar a una sala» y escriben:</p><div class="tv-codigo '+(nombreSala()!==codigo?'con-nombre':'')+'">'+esc(nombreSala())+'</div><p class="inv-n" role="status"></p><button type="button" class="btn verde inv-env">📤 Compartir</button><button type="button" class="btn oro inv-ok">Listo, ir al control</button><button type="button" class="enlace inv-tv">📺 También quiero mostrarlo en una TV</button><p class="inv-nota">Deja esta página abierta mientras juegan: tu celular lleva la partida.</p>','crear-partida');
     panelInvitar=d;d.addEventListener('close',()=>{if(panelInvitar===d)panelInvitar=null});
     try{new QRCode(d.querySelector('.inv-qr'),{text:url,width:460,height:460,colorDark:'#0b1a2e',colorLight:'#fff8ec',correctLevel:QRCode.CorrectLevel.M})}catch{d.querySelector('.inv-qr').textContent=url}
-    d.querySelector('.inv-env').onclick=async()=>{
-      if(navigator.share){try{await navigator.share({text:texto,url})}catch{}}
-      else window.open('https://wa.me/?text='+encodeURIComponent(texto+' '+url),'_blank','noopener');
-    };
+    d.querySelector('.inv-env').onclick=()=>compartir(texto,url);
     d.querySelector('.inv-ok').onclick=()=>d.close();
     d.querySelector('.inv-tv').onclick=()=>{d.close();abrirPantallaTV()};
     actualizarVinculos();
@@ -3089,7 +3097,7 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
     d.innerHTML='<h2>Conectar pantalla</h2><p>Abre el juego en la Smart TV o computadora. Toca <b>Entrar a una sala</b>, elige <b>Solo ver el tablero</b> e ingresa este nombre:</p><div class="tv-codigo '+(nombreSala()!==codigo?'con-nombre':'')+'">'+esc(nombreSala())+'</div><p class="estado-tv-enlace" role="status"></p><div class="tv-enlaces"><button type="button" class="btn verde" id="tv-proyectar" '+(typeof window.PresentationRequest==='function'?'':'disabled')+'>📺 Enviar a pantalla compatible</button><button type="button" class="btn gris" id="tv-compartir">Compartir enlace de TV</button><button type="button" class="btn gris" id="tv-copiar">Copiar enlace</button></div><p id="tv-proyeccion-estado" role="status">'+(typeof window.PresentationRequest==='function'?'El navegador buscará una pantalla compatible.':'Si tu navegador no permite enviar una pantalla independiente, usa el código o abre el enlace en una computadora conectada a la TV.')+'</p><h3>Fotografías en la TV</h3><div class="solicitudes-tv"></div><p class="advertir-espejo">No dupliques toda la pantalla del celular mientras conduces: todos verían las respuestas privadas. Usa el enlace independiente o transmite únicamente la pestaña del tablero.</p><button class="btn oro" id="tv-enlace-cerrar" type="button">Listo</button>';
     const estado=d.querySelector('#tv-proyeccion-estado');
     d.querySelector('#tv-copiar').onclick=async()=>{try{await navigator.clipboard.writeText(linkVista());estado.textContent='✓ Enlace de TV copiado (incluye acceso a las fotos).'}catch{prompt('Abre el enlace en la pantalla. No lo compartas públicamente.',linkVista())}};
-    d.querySelector('#tv-compartir').onclick=async()=>{if(navigator.share)try{await navigator.share({title:'Tablero público de la sala '+codigo,url:linkVista()})}catch(e){if(e.name!=='AbortError')d.querySelector('#tv-copiar').click()}else d.querySelector('#tv-copiar').click()};
+    d.querySelector('#tv-compartir').onclick=()=>compartir('Tablero de la sala «'+nombreSala()+'»:',linkVista());
     d.querySelector('#tv-proyectar').onclick=async()=>{try{const request=new PresentationRequest(linkVista());await request.start();estado.textContent='Pantalla seleccionada. Espera a que se conecte el tablero.'}catch(e){estado.textContent='No se pudo abrir una pantalla independiente. Usa el código de sala o comparte el enlace.'}};
     d.querySelector('#tv-enlace-cerrar').onclick=()=>d.close();d.onclose=()=>{if(panelTV===d)panelTV=null;d.remove()};d.showModal();actualizarVinculos();
   }
