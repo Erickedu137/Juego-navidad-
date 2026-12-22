@@ -838,16 +838,47 @@ body{--eq0-fondo:#97203e;--eq0-sombra:#490f28;--eq0-borde:#cc5267;--eq1-fondo:#0
 .presencial .col-fam ul{max-height:38vh;overflow:auto}
 .presencial .col-fam li .pres-avatar{width:clamp(28px,5vh,58px);height:clamp(28px,5vh,58px)}
 .foto-duelo{justify-self:center;transform:skew(5deg)}
-.foto-duelo .pres-avatar{width:clamp(64px,17vh,174px);height:clamp(64px,17vh,174px);border:3px solid #ffdd7a}
+.foto-duelo .pres-avatar{width:clamp(66px,23vh,220px);height:clamp(66px,23vh,220px);border:4px solid #ffdd7a;font-size:clamp(24px,7vh,70px);box-shadow:0 0 0 5px #ffdd7733,0 8px 25px #0004}
 .foto-premio{display:flex;justify-content:center}
 .foto-premio .pres-avatar{width:clamp(65px,14vh,140px);height:clamp(65px,14vh,140px)}
-.turno-persona{display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(90deg,#0b2b40,#163b52);border:1px solid #668b9a;border-radius:16px;padding:5px 12px;min-width:0}
-.turno-persona.equipo-0{background:linear-gradient(90deg,var(--eq0-sombra),var(--eq0-fondo),var(--eq0-sombra))}
-.turno-persona.equipo-1{background:linear-gradient(90deg,var(--eq1-sombra),var(--eq1-fondo),var(--eq1-sombra))}
-.turno-persona .pres-avatar{width:clamp(45px,7vh,80px);height:clamp(45px,7vh,80px)}
-.turno-persona small{font-size:clamp(12px,1.6vh,18px);text-transform:uppercase;letter-spacing:.08em;font-weight:900;color:#ffe49b;display:block}
-.turno-persona strong{font-size:clamp(20px,4vh,44px);font-weight:1000;overflow-wrap:anywhere;line-height:1}
-.turno-persona>span:not(.pres-avatar){font-size:clamp(12px,2vh,24px);font-weight:800;opacity:.9;margin-left:1.5vw}
+/* Retrato de turno junto al tablero: siempre visible, sin tapar respuestas. */
+#zona-juego{display:flex;flex:1;gap:1.7vw;min-height:0;min-width:0}
+#zona-juego>#tablero,#zona-juego>#dr-tv,#zona-juego>#encuentro{min-width:0}
+#turno-pres{display:flex;flex:none;width:clamp(210px,21vw,345px);min-width:0}
+.turno-persona{width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(6px,1.5vh,18px);background:linear-gradient(145deg,#0b2b40,#163b52);border:2px solid #ffdc86;box-shadow:0 0 0 3px #ad763a55,0 12px 40px #0004;border-radius:2.4vh;padding:1.8vh 1vw;overflow:hidden}
+.turno-persona.equipo-0{background:radial-gradient(ellipse at 50% 35%,var(--eq0-fondo),var(--eq0-sombra) 100%)}
+.turno-persona.equipo-1{background:radial-gradient(ellipse at 50% 35%,var(--eq1-fondo),var(--eq1-sombra) 100%)}
+.turno-persona.entrada-turno{animation:turno-entrada .35s ease-out}
+@keyframes turno-entrada{from{opacity:.28;transform:translateY(9px) scale(.97)}to{opacity:1;transform:none}}
+.turno-persona .estado-turno{font-size:clamp(12px,2.1vh,25px);letter-spacing:.08em;text-transform:uppercase;font-weight:1000;color:#ffe69e;line-height:1.15}
+.turno-persona .pres-avatar{width:min(90%,25vh,230px);height:auto;aspect-ratio:1;object-fit:cover;border:4px solid #ffdc86;box-shadow:0 0 0 5px #ffdd7738,0 10px 24px #0005;font-size:clamp(40px,9vh,96px)}
+.turno-persona .identidad-turno{min-width:0;max-width:100%}
+.turno-persona strong{display:block;font-size:clamp(25px,min(4.8vh,3vw),48px);font-weight:1000;overflow-wrap:anywhere;line-height:1.06;text-shadow:0 2px 4px #0004}
+.turno-persona .familia-turno{display:block;font-size:clamp(14px,2.1vh,26px);font-weight:800;color:#fff1ca;opacity:.94;margin-top:.7vh;overflow-wrap:anywhere}
+#zona-juego.con-turno .casilla .atras{padding:0 .9vw;font-size:clamp(16px,min(3vh,1.8vw),38px)}
+#zona-juego.con-turno .casilla .atras b{min-width:5.3vh;padding:.35vh .7vw}
+#zona-juego.con-turno .dr-fila .t{font-size:clamp(15px,min(2.8vh,1.9vw),32px);padding:0 .7vw}
+#zona-juego.con-turno .dr-fila .p{width:7vh}
+#tv.con-texto .turno-persona .pres-avatar{width:min(82%,19vh,195px)}
+@media(max-width:1000px),(max-height:550px){
+  #zona-juego{flex-direction:column;gap:1.2vh}
+  #turno-pres{width:100%}
+  .turno-persona{flex-direction:row;justify-content:flex-start;text-align:left;gap:12px;padding:8px 14px;border-radius:15px}
+  .turno-persona .pres-avatar,#tv.con-texto .turno-persona .pres-avatar{width:clamp(58px,12vh,110px);height:auto;flex-shrink:0;box-shadow:0 0 0 3px #ffdd7738;font-size:clamp(20px,5vh,42px)}
+  .turno-persona .identidad-turno{flex:1}
+  .turno-persona strong{font-size:clamp(23px,4vh,36px)}
+  .turno-persona .estado-turno{font-size:clamp(12px,1.7vh,19px)}
+  .turno-persona .familia-turno{font-size:clamp(13px,2vh,20px);margin-top:2px}
+  #zona-juego.con-turno .casilla .atras{font-size:clamp(16px,min(3.4vh,2.4vw),35px)}
+}
+@media(max-width:760px){
+ #zona-juego{flex:none;gap:12px}
+ #zona-juego.con-turno .casilla .atras{font-size:19px;padding:0 12px}
+ #zona-juego.con-turno .casilla .atras b{min-width:46px;padding:2px 8px}
+ #zona-juego.con-turno .dr-fila .t{font-size:19px;padding:0 8px}
+ .turno-persona .pres-avatar,#tv.con-texto .turno-persona .pres-avatar{width:88px}
+}
+@media(prefers-reduced-motion:reduce){.turno-persona.entrada-turno{animation:none}}
 .registro-pres{width:min(94vw,760px);max-height:92dvh;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:16px}
 .registro-pres:not([open]){display:none}
 .registro-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
@@ -900,7 +931,7 @@ body{--eq0-fondo:#97203e;--eq0-sombra:#490f28;--eq0-borde:#cc5267;--eq1-fondo:#0
 .registro-finalistas{display:grid;gap:12px}
 .registro-finalistas label{display:grid;gap:6px}
 .registro-finalistas input{font-size:17px;background:#fff8ea;color:#152b40;border:0;border-radius:10px;padding:12px}
-@media(max-width:600px){#pres-grupos{grid-template-columns:1fr}.registro-pres{padding:12px}.foto-duelo{transform:none}.foto-duelo .pres-avatar{width:62px;height:62px}.turno-persona>span:not(.pres-avatar){font-size:12px;max-width:27%}.turno-persona{gap:8px}}
+@media(max-width:600px){#pres-grupos{grid-template-columns:1fr}.registro-pres{padding:12px}.foto-duelo{transform:none}.foto-duelo .pres-avatar{width:88px;height:88px}}
 @media(max-height:650px){#inicio h1{width:min(84vw,55vh,600px)}}
 </style>
 </head>
@@ -959,8 +990,11 @@ body{--eq0-fondo:#97203e;--eq0-sombra:#490f28;--eq0-borde:#cc5267;--eq1-fondo:#0
   <div class="preg" id="preg"></div>
   <div id="listos-tv" class="oculto" role="status"></div>
   <div id="respuesta-tv" class="oculto" aria-live="polite"></div>
-  <div id="turno-pres" class="oculto" aria-live="polite"></div><div id="encuentro" class="oculto"></div><div class="tablero" id="tablero"></div>
-  <div class="dr oculto" id="dr-tv"></div>
+  <div id="zona-juego">
+    <aside id="turno-pres" class="oculto" aria-live="polite" aria-atomic="true"></aside>
+    <div id="encuentro" class="oculto"></div><div class="tablero" id="tablero"></div>
+    <div class="dr oculto" id="dr-tv"></div>
+  </div>
   <div class="tv-bottom"><div id="cuenta" class="oculto"><span></span></div>
     <div class="ticker" id="ticker"></div>
     <div class="herr"><button type="button" class="volver-inicio" aria-label="Volver al inicio"><span aria-hidden="true">←</span> Inicio</button>
@@ -2126,7 +2160,7 @@ function iniciarTV(solicitada,presencial=false){
       case 'lobby': { G.fase='lobby'; break; }
       /* ---- Dinero rápido ---- */
       case 'dr_iniciar': {
-        G.fase='dr'; G.cuenta=null; G.final=false;if(G.dr)break; G.dr={ agotados:[false,false],j:1, nombres:[limpio(m.n1,18)||'Jugador 1', limpio(m.n2,18)||'Jugador 2'], tapar1:false, timer:null, r:[[null,null,null,null,null],[null,null,null,null,null]] };
+        G.fase='dr'; G.cuenta=null; G.final=false;if(G.dr)break; G.dr={ agotados:[false,false],j:1, nombres:[limpio(m.n1,24)||'Jugador 1', limpio(m.n2,24)||'Jugador 2'], tapar1:false, timer:null, r:[[null,null,null,null,null],[null,null,null,null,null]] };
         sfx.jingle(); hablar(`¡Dinero Rápido! Juegan ${G.dr.nombres[0]} y ${G.dr.nombres[1]}. Necesitan ${META_DINERO_RAPIDO} puntos.`, {demora:1800}); break; }
       case 'dr_jugador': { if(!G.dr||G.dr.timer) break; G.dr.j = m.j===2?2:1; G.dr.tapar1 = G.dr.j===2&&!G.dr.r[1].every(x=>x?.vis);revision++; break; }
       case 'dr_tiempo': { if(!G.dr||G.dr.timer||G.dr.r[G.dr.j-1].every(x=>x?.vis)) break;
@@ -2411,20 +2445,32 @@ function iniciarTV(solicitada,presencial=false){
 
   const fotos=()=>{try{return JSON.parse(store.get(llave('fotos'))||'{}')}catch{return {}}};
   function pintarTurnoPres(){
-    const el=$('#turno-pres');
-    const id=G.fase==='decide'?liderOAlguien(G.control):G.quien;
-    const activo=G.presencial&&['enf_resp','juego','robo','decide'].includes(G.fase);
-    el.classList.toggle('oculto',!activo);
-    if(!activo)return;
-    const eq=G.fase==='robo'?1-G.turno:G.fase==='decide'?G.control:G.fase==='enf_resp'?G.enf?.contesta:G.turno;
-    const url=fotos()['p:'+id]||fotos()[eq];
-    el.innerHTML='<div class="turno-persona equipo-'+eq+'">'+miniFoto(url,nombreDe(id)||G.equipos[eq]?.nombre)+'<div><small>'+(G.fase==='decide'?'Decisión del capitán':G.fase==='robo'?'Turno de robo':'Es tu turno')+'</small><strong>'+esc(nombreDe(id)||G.equipos[eq]?.nombre)+'</strong></div><span>'+esc(G.equipos[eq]?.nombre)+'</span></div>';
+    const el=$('#turno-pres'),zona=$('#zona-juego');
+    const dr=G.fase==='dr'&&G.dr&&G.campeon!=null;
+    const activo=G.presencial&&(['enf_resp','juego','robo','decide'].includes(G.fase)||dr);
+    el.classList.toggle('oculto',!activo);zona.classList.toggle('con-turno',!!activo);
+    if(!activo){el.dataset.marca='';el.innerHTML='';return}
+    const eq=dr?G.campeon:G.fase==='robo'?1-G.turno:G.fase==='decide'?G.control:G.fase==='enf_resp'?(G.enf?.contesta??G.buzz?.eq):G.turno;
+    const equipo=G.equipos[eq]?.nombre||'Familia';
+    let id=G.fase==='decide'?liderOAlguien(G.control):G.quien;
+    let nombre=nombreDe(id)||equipo;
+    let etiqueta=G.fase==='decide'?'Decisión del capitán':G.fase==='robo'?'¡Turno de robo!':G.fase==='enf_resp'?'Cara a cara · Responde':'¡Es tu turno!';
+    if(dr){
+      nombre=G.dr.nombres[G.dr.j-1]||'Finalista';
+      const candidatos=[...jugadores].filter(([,j])=>j.eq===eq&&norm(j.nombre)===norm(nombre));
+      id=candidatos.length===1?candidatos[0][0]:null;
+      etiqueta='Dinero Rápido · Finalista '+G.dr.j;
+    }
+    const f=fotos(),url=f['p:'+id]||f[eq],marca=JSON.stringify([G.fase,eq,id,nombre,equipo,etiqueta,url]);
+    if(el.dataset.marca===marca)return;
+    el.dataset.marca=marca;
+    el.innerHTML='<div class="turno-persona equipo-'+eq+' entrada-turno">'+miniFoto(url,nombre)+'<div class="identidad-turno"><div class="estado-turno">'+esc(etiqueta)+'</div><strong>'+esc(nombre)+'</strong>'+(nombre!==equipo?'<small class="familia-turno">'+esc(equipo)+'</small>':'')+'</div></div>';
   }
   function pintarFotos(){
     const f=fotos();
     if(G.presencial){
       document.querySelectorAll('#velo-lobby li[data-foto-id]').forEach(el=>{const u=f[el.dataset.fotoId];if(u)el.insertAdjacentHTML('afterbegin',miniFoto(u,''))});
-      document.querySelectorAll('#encuentro .lado').forEach((el,i)=>{const url=f['p:'+G.reps[i]]||f[i];const vieja=el.querySelector('.foto-duelo');if(vieja&&vieja.dataset.url===(url||''))return;vieja?.remove();if(url){const box=document.createElement('div');box.className='foto-duelo';box.dataset.url=url;box.innerHTML=miniFoto(url,'');el.prepend(box)}});
+      document.querySelectorAll('#encuentro .lado').forEach((el,i)=>{const url=f['p:'+G.reps[i]]||f[i],nombre=nombreDe(G.reps[i])||G.equipos[i].nombre,marca=JSON.stringify([url,nombre]);const vieja=el.querySelector('.foto-duelo');if(vieja?.dataset.marca===marca)return;vieja?.remove();const box=document.createElement('div');box.className='foto-duelo';box.dataset.marca=marca;box.innerHTML=miniFoto(url,nombre);el.prepend(box)});
       const win=$('#velo-modal.fiesta .victoria'),pod=$('#velo-final .podio .p1');
       for(const el of [win,pod])if(el&&G.campeon!=null&&f[G.campeon]&&!el.querySelector('.foto-premio'))el.insertAdjacentHTML('afterbegin','<span class="foto-premio">'+miniFoto(f[G.campeon],'')+'</span>');
     }
