@@ -119,6 +119,110 @@ PREGUNTAS.push(
 {"p":"Algo que lleva un ciclista","r":[["Casco",33],["Guantes",26],["Lentes",15],["Agua",12],["Luces",8],["Rodilleras",6]],"cat":"Deportes"}
 );
 PREGUNTAS.push(...[{"p":"Algo que se mide con un termómetro","r":[["Temperatura corporal",34],["Clima",25],["Agua",19],["Comida",13],["Refrigerador",9]],"cat":"Cultura general"},{"p":"Algo que necesitas para viajar al extranjero","r":[["Pasaporte",34],["Dinero",25],["Maleta",19],["Boleto",13],["Visa",9]],"cat":"Cultura general"},{"p":"Algo que encontrarías en un museo","r":[["Pinturas",34],["Esculturas",25],["Objetos antiguos",19],["Fotografías",13],["Fósiles",9]],"cat":"Cultura general"},{"p":"Un objeto que funciona con una pila","r":[["Control remoto",34],["Reloj",25],["Linterna",19],["Juguete",13],["Calculadora",9]],"cat":"Cultura general"},{"p":"Algo que indica que va a llover","r":[["Nubes oscuras",34],["Truenos",25],["Viento",19],["Humedad",13],["Relámpagos",9]],"cat":"Cultura general"},{"p":"Un animal que vive en el mar","r":[["Pez",34],["Delfín",25],["Tiburón",19],["Ballena",13],["Pulpo",9]],"cat":"Cultura general"},{"p":"Algo que guardas en tu mochila escolar","r":[["Cuadernos",34],["Lápices",25],["Libros",19],["Lonchera",13],["Colores",9]],"cat":"Niños"},{"p":"Un animal que te gustaría tener de mascota","r":[["Perro",34],["Gato",25],["Conejo",19],["Pez",13],["Hámster",9]],"cat":"Niños"},{"p":"Algo que haces durante el recreo","r":[["Jugar",34],["Comer",25],["Correr",19],["Platicar",13],["Tomar agua",9]],"cat":"Niños"},{"p":"Algo que construyes con bloques de juguete","r":[["Casa",34],["Torre",25],["Robot",19],["Coche",13],["Castillo",9]],"cat":"Niños"},{"p":"Un sabor de helado que pedirías","r":[["Chocolate",34],["Vainilla",25],["Fresa",19],["Limón",13],["Mango",9]],"cat":"Niños"},{"p":"Algo que decorarías con calcomanías","r":[["Cuaderno",34],["Celular",25],["Mochila",19],["Botella",13],["Bicicleta",9]],"cat":"Niños"},{"p":"Algo que pagas cada mes en casa","r":[["Luz",34],["Internet",25],["Renta",19],["Agua",13],["Gas",9]],"cat":"Adultos"},{"p":"Algo que se te olvida comprar en el supermercado","r":[["Leche",34],["Pan",25],["Huevos",19],["Papel de baño",13],["Jabón",9]],"cat":"Adultos"},{"p":"Un motivo por el que llegas tarde al trabajo","r":[["Tráfico",34],["Me quedé dormido",25],["Transporte",19],["Lluvia",13],["Llaves",9]],"cat":"Adultos"},{"p":"Algo que haces después de cobrar","r":[["Pagar cuentas",34],["Comprar comida",25],["Ahorrar",19],["Ir de compras",13],["Salir a comer",9]],"cat":"Adultos"},{"p":"Una cosa que tienes que arreglar en casa","r":[["Tubería",34],["Puerta",25],["Foco",19],["Pintura",13],["Cerradura",9]],"cat":"Adultos"},{"p":"Algo que quieres hacer el fin de semana","r":[["Dormir",34],["Salir a comer",25],["Ver películas",19],["Pasear",13],["Limpiar",9]],"cat":"Adultos"}]);
+/* Ampliación de diciembre: preguntas originales de fiesta, con puntajes simulados. */
+const PREGUNTAS_DIC_EXTRA = [
+  {"p":"¿Qué haces justo antes de abrir un regalo envuelto?","r":[["Leer la tarjeta",33],["Agitarlo",25],["Tomar una foto",18],["Adivinar qué es",11],["Buscar de quién es",8],["Quitar el moño",5]],"cat":"Navidad"},
+  {"p":"Algo que se usa para envolver regalos","r":[["Papel de regalo",32],["Cinta adhesiva",25],["Moño",18],["Bolsa",12],["Tijeras",8],["Listón",5]],"cat":"Navidad"},
+  {"p":"Una prenda que usarías para una fiesta navideña con mucho frío","r":[["Suéter",36],["Chamarra",23],["Bufanda",17],["Botas",12],["Gorro",8],["Guantes",4]],"cat":"Navidad"},
+  {"p":"Algo que puede salir mal al decorar la casa en Navidad","r":[["Luces que no prenden",40],["Se cae el árbol",20],["Se rompen adornos",16],["Se enredan los cables",11],["Falta una extensión",8],["Se acaba la cinta",5]],"cat":"Navidad"},
+  {"p":"¿En qué parte de la casa pondrías las luces navideñas?","r":[["Fachada",34],["Ventanas",26],["Sala",16],["Balcón",12],["Puerta",8],["Escalera",4]],"cat":"Navidad"},
+  {"p":"Algo que deja un niño junto al árbol para la visita de Santa","r":[["Galletas",31],["Leche",27],["Carta",21],["Zanahorias",13],["Dibujo",8]],"cat":"Navidad"},
+  {"p":"Algo que haces para que la cena alcance para todos","r":[["Servir porciones pequeñas",36],["Preparar más comida",23],["Pedir que traigan un platillo",17],["Comprar tortillas",12],["Repartir entre todos",8],["Guardar para los que faltan",4]],"cat":"Navidad"},
+  {"p":"¿Qué incluyes en una tarjeta de Navidad?","r":[["Buenos deseos",40],["Feliz Navidad",20],["Nombre del destinatario",16],["Una foto",11],["Un dibujo",8],["Firma",5]],"cat":"Navidad"},
+  {"p":"Un lugar que se llena de gente en los días antes de Navidad","r":[["Centro comercial",42],["Mercado",22],["Supermercado",15],["Estacionamiento",10],["Tienda de juguetes",7],["Panadería",4]],"cat":"Navidad"},
+  {"p":"Algo que cuesta trabajo guardar cuando termina diciembre","r":[["Árbol",34],["Series de luces",26],["Esferas",16],["Nacimiento",12],["Cajas de regalos",8],["Coronas",4]],"cat":"Navidad"},
+  {"p":"¿Qué encuentras en una tortillería además de tortillas?","r":[["Masa",32],["Totopos",25],["Salsa",18],["Tostadas",12],["Bolsas",8],["Báscula",5]],"cat":"México"},
+  {"p":"Un objeto típico que compras como recuerdo de un viaje por México","r":[["Imán",34],["Artesanía",26],["Playera",16],["Llavero",12],["Taza",8],["Sombrero",4]],"cat":"México"},
+  {"p":"Algo que ves en un desfile del 16 de septiembre","r":[["Banderas",40],["Soldados",20],["Escoltas",16],["Bandas de música",11],["Carros alegóricos",8],["Caballos",5]],"cat":"México"},
+  {"p":"Un antojito que suele venderse afuera de una escuela","r":[["Papas",42],["Elotes",22],["Chicharrones",15],["Paletas",10],["Tacos",7],["Fruta con chile",4]],"cat":"México"},
+  {"p":"Algo que te ofrecen al sentarte en un restaurante mexicano","r":[["Menú",32],["Salsa",25],["Totopos",18],["Agua",12],["Limones",8],["Servilletas",5]],"cat":"México"},
+  {"p":"Un lugar en México famoso por sus playas","r":[["Cancún",33],["Puerto Vallarta",25],["Acapulco",18],["Los Cabos",11],["Mazatlán",8],["Playa del Carmen",5]],"cat":"México"},
+  {"p":"¿Qué se puede comprar en una dulcería tradicional mexicana?","r":[["Mazapán",38],["Palanqueta",24],["Alegría",16],["Dulce de leche",11],["Tamarindo",7],["Cocada",4]],"cat":"México"},
+  {"p":"Algo que llevarías a un día de campo en el bosque","r":[["Comida",38],["Cobija",24],["Agua",16],["Balón",11],["Repelente",7],["Sombrero",4]],"cat":"México"},
+  {"p":"Un transporte que usas para moverte por una ciudad mexicana","r":[["Camión",48],["Taxi",19],["Metro",13],["Automóvil",9],["Tren ligero",7],["Bicicleta",4]],"cat":"México"},
+  {"p":"¿Qué artículo de barro encuentras en una cocina mexicana?","r":[["Olla",48],["Cazuela",19],["Jarrito",13],["Comal",9],["Plato",7],["Cántaro",4]],"cat":"México"},
+  {"p":"¿Qué le pones a una torta de jamón?","r":[["Aguacate",34],["Jitomate",26],["Queso",16],["Mayonesa",12],["Lechuga",8],["Chiles en vinagre",4]],"cat":"Comida"},
+  {"p":"Algo que preparas con plátano","r":[["Licuado",32],["Plátanos fritos",25],["Pastel",18],["Ensalada de frutas",12],["Hot cakes",8],["Helado",5]],"cat":"Comida"},
+  {"p":"Un ingrediente que le pondrías a una sopa de verduras","r":[["Zanahoria",40],["Papa",20],["Calabacita",16],["Chayote",11],["Apio",8],["Ejotes",5]],"cat":"Comida"},
+  {"p":"Una fruta que suele llevarse en la lonchera","r":[["Manzana",29],["Plátano",24],["Mandarina",19],["Uvas",14],["Pera",9],["Naranja",5]],"cat":"Comida"},
+  {"p":"Algo que debes meter al refrigerador después de comprar","r":[["Leche",32],["Carne",25],["Queso",18],["Yogur",12],["Jamón",8],["Crema",5]],"cat":"Comida"},
+  {"p":"¿Qué usas para darle sabor a un caldo?","r":[["Sal",28],["Cebolla",23],["Ajo",18],["Cilantro",15],["Pimienta",10],["Laurel",6]],"cat":"Comida"},
+  {"p":"Un alimento que se come con las manos","r":[["Tacos",30],["Pizza",23],["Hamburguesa",20],["Pollo",13],["Torta",9],["Papas fritas",5]],"cat":"Comida"},
+  {"p":"¿Qué puedes preparar con una lata de atún?","r":[["Ensalada",36],["Sándwich",23],["Tostadas",17],["Croquetas",12],["Pasta",8],["Tacos",4]],"cat":"Comida"},
+  {"p":"Un ingrediente que se agrega a la avena","r":[["Leche",38],["Canela",24],["Plátano",16],["Miel",11],["Manzana",7],["Nueces",4]],"cat":"Comida"},
+  {"p":"Algo que pones en una mesa para desayunar","r":[["Café",32],["Pan",25],["Platos",18],["Cubiertos",12],["Jugo",8],["Servilletas",5]],"cat":"Comida"},
+  {"p":"Algo que un invitado pide prestado al llegar a tu casa","r":[["Cargador",32],["Baño",25],["Vaso",18],["Suéter",12],["Toalla",8],["Tijeras",5]],"cat":"Familia"},
+  {"p":"¿Qué hacen los abuelos para consentir a sus nietos?","r":[["Darles comida",32],["Comprarles regalos",25],["Darles dinero",18],["Contarles historias",12],["Jugar",8],["Llevarlos de paseo",5]],"cat":"Familia"},
+  {"p":"Algo que haces cuando llega una visita inesperada","r":[["Ordenar la casa",32],["Abrir la puerta",25],["Ofrecer algo de beber",18],["Guardar cosas",12],["Saludar",8],["Buscar sillas",5]],"cat":"Familia"},
+  {"p":"¿Qué se lleva una familia para un paseo en coche?","r":[["Comida",42],["Agua",22],["Música",15],["Maletas",10],["Almohadas",7],["Juegos",4]],"cat":"Familia"},
+  {"p":"Un objeto que se comparte entre todos en una casa","r":[["Televisión",32],["Refrigerador",25],["Sofá",18],["Mesa",12],["Internet",8],["Lavadora",5]],"cat":"Familia"},
+  {"p":"¿Qué encuentras en un álbum familiar antiguo?","r":[["Fotos de bodas",48],["Fotos de bebés",19],["Cumpleaños",13],["Vacaciones",9],["Graduaciones",7],["Retratos de abuelos",4]],"cat":"Familia"},
+  {"p":"Un motivo por el que llamas a tu mamá","r":[["Pedir consejo",32],["Saludar",25],["Pedir una receta",18],["Dar una noticia",12],["Pedir ayuda",8],["Preguntar cómo está",5]],"cat":"Familia"},
+  {"p":"Algo que una familia hace cuando se va la luz","r":[["Prender velas",28],["Usar linternas",23],["Buscar el celular",18],["Platicar",15],["Jugar cartas",10],["Dormir",6]],"cat":"Familia"},
+  {"p":"¿Qué llevas cuando vas a visitar a un familiar enfermo?","r":[["Fruta",32],["Comida",25],["Flores",18],["Gelatina",12],["Una tarjeta",8],["Agua",5]],"cat":"Familia"},
+  {"p":"Algo que anuncias con emoción en una reunión familiar","r":[["Embarazo",33],["Boda",25],["Nuevo trabajo",18],["Graduación",11],["Viaje",8],["Cumpleaños",5]],"cat":"Familia"},
+  {"p":"Un objeto indispensable para un director de cine","r":[["Cámara",40],["Guion",20],["Micrófono",16],["Claqueta",11],["Monitor",8],["Megáfono",5]],"cat":"Cine y series"},
+  {"p":"Algo que suele pasar en una película de viajes en el tiempo","r":[["Cambiar el pasado",29],["Conocer a sus antepasados",24],["Ver el futuro",19],["Encontrarse consigo mismo",14],["Salvar a alguien",9],["Volver al presente",5]],"cat":"Cine y series"},
+  {"p":"¿Qué suele llevar un personaje que explora una isla desierta?","r":[["Mochila",36],["Brújula",23],["Mapa",17],["Cantimplora",12],["Linterna",8],["Cuerda",4]],"cat":"Cine y series"},
+  {"p":"Algo que ves en una película de ciencia ficción ambientada en el espacio","r":[["Naves",45],["Planetas",21],["Robots",14],["Astronautas",10],["Extraterrestres",6],["Estrellas",4]],"cat":"Cine y series"},
+  {"p":"Una razón para escoger una película en la plataforma de streaming","r":[["Recomendaciones",33],["Actor favorito",25],["Género",18],["Portada",11],["Duración",8],["Reseñas",5]],"cat":"Cine y series"},
+  {"p":"Un personaje que suele causar problemas en una comedia","r":[["Vecino",33],["Mejor amigo",25],["Suegra",18],["Jefe",11],["Hermano menor",8],["Compañero de trabajo",5]],"cat":"Cine y series"},
+  {"p":"¿Qué hace una persona cuando acaba de ver una película muy triste?","r":[["Llora",28],["Se limpia los ojos",23],["Abraza a alguien",18],["Habla del final",15],["Se queda callada",10],["Pone otra película",6]],"cat":"Cine y series"},
+  {"p":"Algo que ocurre durante los créditos de una película","r":[["Suena música",39],["Aparecen nombres",25],["La gente se va",18],["Hay una escena extra",11],["Se encienden luces",7]],"cat":"Cine y series"},
+  {"p":"¿Qué tipo de película verías con toda la familia?","r":[["Animación",42],["Comedia",22],["Aventura",15],["Musical",10],["Fantasía",7],["Drama",4]],"cat":"Cine y series"},
+  {"p":"Un lugar donde podría comenzar una historia romántica","r":[["Cafetería",29],["Escuela",24],["Trabajo",19],["Parque",14],["Aeropuerto",9],["Playa",5]],"cat":"Cine y series"},
+  {"p":"Un instrumento que suena en una orquesta","r":[["Violín",29],["Piano",24],["Trompeta",19],["Flauta",14],["Violonchelo",9],["Clarinete",5]],"cat":"Música y fiesta"},
+  {"p":"Algo que decoras para celebrar un cumpleaños","r":[["Mesa",42],["Pared",22],["Pastel",15],["Puerta",10],["Sillas",7],["Jardín",4]],"cat":"Música y fiesta"},
+  {"p":"¿Qué hace un invitado al escuchar su canción favorita?","r":[["Canta",30],["Baila",23],["Aplaude",20],["Grita",13],["Graba un video",9],["Sube el volumen",5]],"cat":"Música y fiesta"},
+  {"p":"Un artículo que se utiliza en una mesa de postres","r":[["Charolas",29],["Vasos",24],["Platos",19],["Pinzas",14],["Servilletas",9],["Etiquetas",5]],"cat":"Música y fiesta"},
+  {"p":"¿Qué revisa el encargado de sonido antes de una fiesta?","r":[["Bocinas",38],["Micrófonos",24],["Cables",16],["Volumen",11],["Mezcladora",7],["Conexiones",4]],"cat":"Música y fiesta"},
+  {"p":"Una razón por la que alguien se quita los zapatos durante una fiesta","r":[["Le duelen los pies",45],["Quiere bailar",21],["Está cansado",14],["Se rompió el tacón",10],["Quiere descansar",6],["Le aprietan",4]],"cat":"Música y fiesta"},
+  {"p":"Algo que se apaga después de una fiesta","r":[["Música",45],["Luces",21],["Bocinas",14],["Velas",10],["Ventiladores",6],["Televisión",4]],"cat":"Música y fiesta"},
+  {"p":"¿Qué canción de celebración cantas sin necesitar saber música?","r":[["Las mañanitas",35],["Cumpleaños feliz",26],["Cielito lindo",19],["Canción de despedida",12],["Himno nacional",8]],"cat":"Música y fiesta"},
+  {"p":"Un objeto que podrías usar para un concurso de baile","r":[["Bocina",33],["Micrófono",25],["Cronómetro",18],["Tarjetas de puntuación",11],["Trofeo",8],["Pañuelo",5]],"cat":"Música y fiesta"},
+  {"p":"¿Qué compras para organizar una fiesta sorpresa?","r":[["Pastel",38],["Globos",24],["Regalo",16],["Comida",11],["Bebidas",7],["Velas",4]],"cat":"Música y fiesta"},
+  {"p":"Un objeto que usa un portero de futbol","r":[["Guantes",48],["Balón",19],["Tacos",13],["Camiseta",9],["Espinilleras",7],["Red",4]],"cat":"Deportes"},
+  {"p":"¿Qué haces para prepararte antes de correr?","r":[["Calentar",42],["Ponerte tenis",22],["Tomar agua",15],["Estirar",10],["Elegir ruta",7],["Poner música",4]],"cat":"Deportes"},
+  {"p":"Un deporte que normalmente se juega con una raqueta","r":[["Tenis",40],["Bádminton",24],["Ping pong",17],["Squash",12],["Pádel",7]],"cat":"Deportes"},
+  {"p":"Algo que recibe una persona que gana una competencia","r":[["Medalla",29],["Trofeo",24],["Diploma",19],["Premio en dinero",14],["Aplausos",9],["Reconocimiento",5]],"cat":"Deportes"},
+  {"p":"¿Qué sueles encontrar en una cancha de basquetbol?","r":[["Canastas",33],["Balón",25],["Líneas",18],["Tableros",11],["Gradas",8],["Marcador",5]],"cat":"Deportes"},
+  {"p":"Algo que puede detener un partido deportivo al aire libre","r":[["Lluvia",42],["Lesión",22],["Granizo",15],["Falla de luz",10],["Viento fuerte",7],["Problema con la cancha",4]],"cat":"Deportes"},
+  {"p":"Un deporte que se practica sobre ruedas","r":[["Ciclismo",50],["Patinaje",20],["Skateboard",14],["Hockey sobre patines",10],["Carreras de kart",6]],"cat":"Deportes"},
+  {"p":"¿Qué haces cuando tu equipo favorito pierde?","r":[["Me enojo",30],["Me pongo triste",23],["Apago la tele",20],["Me quejo del árbitro",13],["Espero el siguiente partido",9],["Hago bromas",5]],"cat":"Deportes"},
+  {"p":"Algo que necesitas para jugar boliche","r":[["Bola",48],["Zapatos especiales",19],["Pinos",13],["Pista",9],["Marcador",7],["Amigos",4]],"cat":"Deportes"},
+  {"p":"Un lugar donde practicas ejercicio sin ir al gimnasio","r":[["Parque",45],["Casa",21],["Calle",14],["Cancha",10],["Playa",6],["Escaleras",4]],"cat":"Deportes"},
+  {"p":"Algo que puedes encontrar en una granja","r":[["Gallinas",45],["Vacas",21],["Cultivos",14],["Caballos",10],["Tractor",6],["Granero",4]],"cat":"Cultura general"},
+  {"p":"Un material que se puede reciclar","r":[["Papel",29],["Plástico",24],["Vidrio",19],["Cartón",14],["Aluminio",9],["Textiles",5]],"cat":"Cultura general"},
+  {"p":"Algo que se encuentra dentro de una biblioteca","r":[["Libros",42],["Estantes",22],["Mesas",15],["Sillas",10],["Computadoras",7],["Revistas",4]],"cat":"Cultura general"},
+  {"p":"¿Qué puedes observar en el cielo durante la noche?","r":[["Luna",29],["Estrellas",24],["Planetas",19],["Satélites",14],["Aviones",9],["Meteoros",5]],"cat":"Cultura general"},
+  {"p":"Una profesión que utiliza uniforme","r":[["Policía",45],["Médico",21],["Bombero",14],["Enfermera",10],["Piloto",6],["Cocinero",4]],"cat":"Cultura general"},
+  {"p":"Algo que encuentras en una estación de tren","r":[["Vías",40],["Andenes",20],["Reloj",16],["Boletos",11],["Bancas",8],["Señalamientos",5]],"cat":"Cultura general"},
+  {"p":"¿Qué se utiliza para medir distancias?","r":[["Cinta métrica",39],["Regla",25],["Odómetro",18],["GPS",11],["Medidor láser",7]],"cat":"Cultura general"},
+  {"p":"Un medio de transporte que puede llevar mucha gente","r":[["Avión",34],["Tren",26],["Autobús",16],["Barco",12],["Metro",8],["Tranvía",4]],"cat":"Cultura general"},
+  {"p":"Algo que funciona gracias a la energía solar","r":[["Panel solar",45],["Calculadora",21],["Calentador de agua",14],["Lámpara",10],["Reloj",6],["Cargador portátil",4]],"cat":"Cultura general"},
+  {"p":"Un lugar donde puedes ver animales de cerca","r":[["Zoológico",34],["Granja",26],["Acuario",16],["Reserva natural",12],["Parque",8],["Veterinaria",4]],"cat":"Cultura general"},
+  {"p":"Algo que llevas a una clase de dibujo","r":[["Colores",40],["Hojas",20],["Lápiz",16],["Borrador",11],["Pinturas",8],["Pinceles",5]],"cat":"Niños"},
+  {"p":"¿Qué pedirías en una juguetería?","r":[["Muñeco",36],["Carrito",23],["Pelota",17],["Bloques",12],["Rompecabezas",8],["Peluches",4]],"cat":"Niños"},
+  {"p":"Un animal que tiene rayas","r":[["Cebra",50],["Tigre",20],["Pez payaso",14],["Mofeta",10],["Abeja",6]],"cat":"Niños"},
+  {"p":"Algo que encuentras dentro de una caja de crayones","r":[["Crayón rojo",36],["Crayón azul",23],["Crayón amarillo",17],["Crayón verde",12],["Crayón negro",8],["Crayón naranja",4]],"cat":"Niños"},
+  {"p":"¿Qué haces antes de ir a dormir?","r":[["Ponerme pijama",48],["Cepillarme los dientes",19],["Leer un cuento",13],["Abrazar un peluche",9],["Apagar la luz",7],["Dar las buenas noches",4]],"cat":"Niños"},
+  {"p":"Una forma que aprendes a dibujar en la escuela","r":[["Círculo",42],["Triángulo",22],["Cuadrado",15],["Corazón",10],["Rectángulo",7],["Estrella",4]],"cat":"Niños"},
+  {"p":"¿Qué puedes construir en la arena de la playa?","r":[["Castillo",36],["Montaña",23],["Túnel",17],["Casita",12],["Escultura",8],["Foso",4]],"cat":"Niños"},
+  {"p":"Un alimento que te gustaría encontrar en tu lonchera","r":[["Sándwich",28],["Galletas",23],["Fruta",18],["Yogur",15],["Quesadilla",10],["Barrita",6]],"cat":"Niños"},
+  {"p":"Algo que haces con una pelota","r":[["Patearla",36],["Lanzarla",23],["Botarla",17],["Atraparla",12],["Rodarla",8],["Golpearla",4]],"cat":"Niños"},
+  {"p":"Un objeto que flota en una alberca","r":[["Pelota",42],["Flotador",22],["Juguete de plástico",15],["Tabla",10],["Globo",7],["Patito de hule",4]],"cat":"Niños"},
+  {"p":"¿Qué revisas en tu casa antes de irte de vacaciones?","r":[["Puertas",32],["Ventanas",25],["Gas",18],["Luces",12],["Agua",8],["Electrodomésticos",5]],"cat":"Adultos"},
+  {"p":"Algo que llevas a una entrevista de trabajo","r":[["Currículum",29],["Identificación",24],["Bolígrafo",19],["Portafolio",14],["Libreta",9],["Referencias",5]],"cat":"Adultos"},
+  {"p":"Un gasto que aparece cuando tienes automóvil","r":[["Gasolina",40],["Seguro",20],["Servicio",16],["Llantas",11],["Estacionamiento",8],["Verificación",5]],"cat":"Adultos"},
+  {"p":"Algo que necesitas para pintar una habitación","r":[["Pintura",48],["Brocha",19],["Rodillo",13],["Cinta protectora",9],["Plástico para cubrir",7],["Escalera",4]],"cat":"Adultos"},
+  {"p":"¿Qué haces cuando se descompone la lavadora?","r":[["Llamar a un técnico",48],["Lavar a mano",19],["Ir a lavandería",13],["Revisar el cable",9],["Pedir ayuda",7],["Buscar otra lavadora",4]],"cat":"Adultos"},
+  {"p":"Un artículo que compras para mudarte a una casa nueva","r":[["Cama",36],["Refrigerador",23],["Estufa",17],["Sofá",12],["Mesa",8],["Cortinas",4]],"cat":"Adultos"},
+  {"p":"Algo que haces para organizar tus gastos de la semana","r":[["Anotar gastos",30],["Hacer presupuesto",23],["Revisar la cuenta",20],["Usar efectivo",13],["Comparar precios",9],["Guardar recibos",5]],"cat":"Adultos"},
+  {"p":"¿Qué guardas en el cajón del escritorio de trabajo?","r":[["Bolígrafos",45],["Documentos",21],["Notas",14],["Cargador",10],["Grapadora",6],["Tijeras",4]],"cat":"Adultos"},
+  {"p":"Un motivo por el que pides permiso en tu trabajo","r":[["Cita médica",34],["Trámite",26],["Asunto familiar",16],["Vacaciones",12],["Emergencia",8],["Evento escolar",4]],"cat":"Adultos"},
+  {"p":"Algo que revisas antes de contratar un servicio para tu casa","r":[["Precio",42],["Opiniones",22],["Garantía",15],["Disponibilidad",10],["Experiencia",7],["Referencias",4]],"cat":"Adultos"}
+];
+PREGUNTAS.push(...PREGUNTAS_DIC_EXTRA);
 let DINERO_RAPIDO = [
   { p: "Algo que trae la piñata", r: [["Cacahuates",30],["Mandarina",25],["Caña",18],["Colación",14],["Tejocote",8],["Jícama",5]] },
   { p: "Un color de la Navidad", r: [["Rojo",45],["Verde",30],["Blanco",10],["Dorado",9],["Plateado",4]] },
@@ -2019,6 +2123,16 @@ async function iniciarTV(solicitada,presencial=false,presentador=false){
   if(!store.get(llave('categorias2026'))){
     for(const cat of ['Cultura general','Niños','Adultos'])if(!PREGUNTAS.some(q=>q.cat===cat))PREGUNTAS.push(...clon(ORIG_Q.filter(q=>q.cat===cat)));
     if(store.get(llave('preguntas'))){store.set(llave('preguntas'),JSON.stringify({q:PREGUNTAS,d:DINERO_RAPIDO}));store.set(llave('categorias2026'),'1')}
+  }
+  // Añadir la ampliación a bancos personalizados guardados, sin cambiar los índices existentes.
+  if(!store.get(llave('banco_extra_dic2026'))){
+    const conocidas=new Set(PREGUNTAS.map(q=>norm(q.p)));
+    const nuevas=PREGUNTAS_DIC_EXTRA.filter(q=>!conocidas.has(norm(q.p)));
+    if(nuevas.length){
+      PREGUNTAS.push(...clon(nuevas));
+      // Los bancos locales antiguos (incluido el legado global) deben conservar la misma lista al recargar.
+      try{localStorage.setItem(llave('preguntas'),JSON.stringify({q:PREGUNTAS,d:DINERO_RAPIDO}));store.set(llave('banco_extra_dic2026'),'1')}catch{}
+    }else store.set(llave('banco_extra_dic2026'),'1');
   }
   let peer=null, intentos=0;
   function refFoto(pid){
