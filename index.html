@@ -1594,6 +1594,10 @@ body.tache-en-curso .tach-caja.golpe{animation:none;background:linear-gradient(1
 .compartir-ops>*{display:grid;justify-items:center;align-content:center;gap:5px;min-height:88px;padding:8px 4px;border-radius:15px;background:#174777;border:1px solid #6fb1e0;color:#fff;font:inherit;font-size:14.5px;font-weight:800;text-decoration:none;text-align:center}
 .compartir-ops i{font-style:normal;font-size:29px;line-height:1}
 .compartir-url{width:100%;font:inherit;font-size:14px;padding:10px;border-radius:10px;margin-top:12px}
+#aviso-aportes{width:min(100%,440px);margin:2px auto;padding:12px 14px;border-radius:15px;background:#fff1c9;color:#2b2008;text-align:center;font-size:16px;line-height:1.3}
+#aviso-aportes,#aviso-aportes *{text-shadow:none!important}#aviso-aportes[hidden]{display:none}#aviso-aportes p{margin:0}#aviso-aportes>div{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:10px}
+#inicio #aviso-aportes button{display:block;min-width:0;width:100%;min-height:46px;padding:8px;border-radius:12px;border:0;background:#0b7a5c;color:#fff;font:inherit;font-weight:900;box-shadow:none}#inicio #aviso-aportes button[data-ver]{background:#33475c}
+.aporte-mias{list-style:none;padding:0;margin:8px 0;display:grid;gap:7px;text-align:left}.aporte-mias li{display:flex;gap:10px;align-items:center;background:#0b2843;border:1px solid #31597a;border-radius:12px;padding:9px 11px}.aporte-mias small{display:block;opacity:.8}
 </style>
 </head>
 <body>
@@ -1638,6 +1642,7 @@ body.tache-en-curso .tach-caja.golpe{animation:none;background:linear-gradient(1
   <div class="menu-fiesta"><button class="btn oro" id="btn-nueva"><span aria-hidden="true">🎉</span><span>Crear partida<small>Con TV o solo con celulares</small></span></button>
   <button class="btn verde" id="btn-entrar"><span aria-hidden="true">📱</span><span>Entrar a una sala<small>Escribe el nombre de la sala</small></span></button>
   <button class="btn gris oculto" id="reanudar"></button></div>
+  <div id="aviso-aportes" role="status" hidden></div>
   <nav class="inicio-mas"><button type="button" id="config-inicio">⚙ Preguntas y ajustes</button><button type="button" id="sesiones-inicio">Mis partidas</button><button type="button" id="historial-inicio">Historial</button></nav>
   <button type="button" id="instalar" hidden>📲 Instalar como app</button>
 </section>
@@ -2443,7 +2448,7 @@ function configurarInicio(){
   render(c.temas);
   d.querySelector('#cfg-todas').onclick=()=>cats.querySelectorAll('input:not(:disabled)').forEach(x=>x.checked=true);
   d.querySelector('#cfg-ninguna').onclick=()=>cats.querySelectorAll('input').forEach(x=>x.checked=false);
-  d.querySelector('#cfg-banco').onclick=()=>{const sel=seleccion(),antes=categoriasInicio(bancoInicio());abrirBancoInicio(()=>render([...sel,...categoriasInicio(bancoInicio()).filter(x=>!antes.includes(x))]))};
+  d.querySelector('#cfg-banco').onclick=()=>{const sel=seleccion(),antes=nombresTemas(bancoInicio().q);abrirBancoInicio(()=>render([...sel,...nombresTemas(bancoInicio().q).filter(x=>!antes.includes(x))]))};
   d.querySelector('form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.currentTarget),temas=seleccion(),estado=d.querySelector('#cfg-estado');if(!temas.length){estado.textContent='Selecciona al menos una categoría con preguntas.';return}
     const cfg={temas,mezcla:f.has('mezcla'),relojManual:f.has('manual'),nombres:[0,1].map(i=>limpio(f.get('fam'+i),24)),colores:[0,1].map(i=>+f.get('color'+i)),tiempos:[0,1,2,3,4].map(i=>+f.get('t'+i))};
     if(cfg.nombres.some(n=>!n)){estado.textContent='Escribe los nombres de ambas familias.';return}
@@ -2451,7 +2456,7 @@ function configurarInicio(){
   };
 }
 function actualizarResumenInicio(){
-  const e=$('#cfg-resumen');if(e){const b=bancoInicio(),c=preferenciasInicio(),n=b.q.filter(q=>c.temas.includes(tema(q))).length;e.textContent=n+' preguntas seleccionadas · '+c.tiempos[1]+' s por turno'}
+  const e=$('#cfg-resumen');if(e){const b=bancoInicio(),c=preferenciasInicio(),n=b.q.filter(q=>c.temas.includes(tema(q))).length;const t=nombresTemas(b.q),a=t.filter(x=>c.temas.includes(x));e.textContent=n+' preguntas · '+(a.length===t.length?'todas las categorías':a.length>3?a.length+' categorías':a.join(', '))+' · '+c.tiempos[1]+' s'}
 }
 function preguntaValidada(q,cat){
   if(!q||typeof q.p!=='string'||!Array.isArray(q.r)||q.r.length<2||q.r.length>8)return null;
@@ -2472,7 +2477,7 @@ function formularioPregunta(cat,guardar,q=null,titulo='Nueva pregunta'){
 function guardarPreguntaPersonal(q,indice=null){
   const b=bancoInicio();
   if(b.q.some((x,i)=>i!==indice&&tema(x)===q.cat&&norm(x.p)===norm(q.p)))throw Error('Ya existe esta pregunta en la categoría.');
-  if(indice==null)b.q.push(q);else if(b.q[indice])b.q[indice]=q;else throw Error('La pregunta ya no existe.');
+  if(indice==null){if(!b.q.some(x=>tema(x)===q.cat))activarCategorias([q.cat]);b.q.push({...q,nueva:Date.now()})}else if(b.q[indice])b.q[indice]=q;else throw Error('La pregunta ya no existe.');
   if(!guardarBancoInicio(b))throw Error('No se guardó la pregunta.');actualizarResumenInicio();
 }
 function invitacionesAporte(){const a=leerLocal(CL_INV,[]);return Array.isArray(a)?a:[]}
@@ -2497,18 +2502,66 @@ async function recibirAporte(m){
   if(!guardarLocal(CL_INBOX,lista))throw Error('No se pudo guardar.');
   eventoAportes();return 'Recibida para revisión.';
 }
-let receptorAportes=null,usuariosReceptor=0,estadoReceptor='Desconectado';
-function estadoAportes(s){estadoReceptor=s;eventoAportes()}
-function activarReceptor(){
-  usuariosReceptor++;
-  if(receptorAportes||!ownerAporte())return;
-  const p=new RedPeer('aporte-'+ownerAporte());receptorAportes=p;estadoAportes('Conectando…');
-  p.on('open',()=>estadoAportes('Recibiendo aportaciones en vivo'));
-  p.on('red',ok=>estadoAportes(ok?'Recibiendo aportaciones en vivo':'Sin conexión · pueden enviarte enlaces de retorno'));
-  p.on('error',()=>estadoAportes('Sin conexión · pueden enviarte enlaces de retorno'));
-  p.on('connection',c=>{c.on('data',async m=>{if(m?.t!=='aporte')return;try{const msg=await recibirAporte(m);if(c.open)c.send({t:'aporteOk',ok:true,msg})}catch(e){if(c.open)c.send({t:'aporteOk',ok:false,msg:e.message})}})});
+/* Buzón: la pregunta viaja cifrada y espera en los servidores hasta que el anfitrión abre el juego. */
+const CL_ENVIADOS='cn-aportes-enviados-v1',temaBuzon=o=>RAIZ+'buzon/'+o+'/';
+let estadoReceptor='',buzon=null;
+function estadoAportes(s){if(s!==estadoReceptor){estadoReceptor=s;eventoAportes()}}
+function activarBuzon(){
+  if(buzon||!window.mqtt||!invitacionesAporte().length||!ownerAporte())return;
+  const base=temaBuzon(ownerAporte()),clientes=buzon=[],hechos=new Set();estadoAportes('Buscando preguntas nuevas…');
+  const limpiar=t=>clientes.forEach(c=>{if(c.connected)try{c.publish(t,'',{qos:1,retain:true})}catch{}});
+  BROKERS.forEach(url=>{try{
+    const c=mqtt.connect(url,{clientId:'cn_'+azar(),clean:true,connectTimeout:10000,reconnectPeriod:4000,keepalive:30,protocolVersion:4});clientes.push(c);
+    c.on('connect',()=>{c.subscribe(base+'+',{qos:1});estadoAportes('Conectado: aquí aparecen las preguntas que te manden')});
+    c.on('close',()=>{if(!clientes.some(x=>x.connected))estadoAportes('Sin internet: llegarán cuando te conectes')});
+    c.on('error',()=>{});
+    c.on('message',async(t,buf)=>{
+      t=String(t);const txt=typeof buf==='string'?buf:new TextDecoder().decode(buf);
+      if(!t.startsWith(base)||!txt||txt.length>12000)return;
+      if(hechos.has(t)){limpiar(t);return}
+      try{await recibirAporte(JSON.parse(txt))}catch(e){if(/guardar|llena/.test(e.message))return} // sin espacio: se queda en el buzón
+      hechos.add(t);limpiar(t);
+    });
+  }catch{}});
 }
-function desactivarReceptor(){usuariosReceptor=Math.max(0,usuariosReceptor-1);if(!usuariosReceptor&&receptorAportes){receptorAportes.destroy();receptorAportes=null;estadoAportes('Desconectado')}}
+function publicarBuzon(owner,id,paquete,ms=10000){
+  return new Promise(listo=>{
+    if(!window.mqtt)return listo(false);
+    const clientes=[];let ok=false,abiertos=0;
+    const fin=()=>{clearTimeout(tope);clientes.forEach(c=>{try{c.end()}catch{}});listo(ok)},tope=setTimeout(fin,ms);
+    BROKERS.forEach(url=>{try{const c=mqtt.connect(url,{clientId:'cn_'+azar(),clean:true,connectTimeout:7000,reconnectPeriod:0,protocolVersion:4});clientes.push(c);
+      c.on('error',()=>{});
+      c.on('connect',()=>c.publish(temaBuzon(owner)+id,JSON.stringify(paquete),{qos:1,retain:true},e=>{if(!e){if(!ok)setTimeout(fin,1500);ok=true;if(++abiertos===BROKERS.length)fin()}}));
+    }catch{}});
+  });
+}
+function activarCategorias(cats){
+  const c=preferenciasInicio(),nuevas=cats.filter(x=>!c.temas.includes(x));
+  if(nuevas.length)guardarLocal(CL_CONFIG,{...leerLocal(CL_CONFIG,{}),temas:[...c.temas,...nuevas]});
+}
+function agregarAportes(){
+  const pend=aportesRecibidos().filter(x=>x.estado==='pendiente'),estados={},cats=new Set();let n=0;
+  for(const x of pend.slice().reverse())try{guardarPreguntaPersonal({p:x.q.p,r:x.q.r,cat:x.q.cat});estados[x.id]='aceptada';cats.add(x.q.cat);n++}catch(e){if(/Ya existe/.test(e.message)){estados[x.id]='repetida';cats.add(x.q.cat)}else break}
+  guardarLocal(CL_INBOX,aportesRecibidos().map(x=>estados[x.id]?{...x,estado:estados[x.id]}:x));
+  activarCategorias([...cats]);actualizarResumenInicio();avisoAportes.hecho=n?'✓ '+(n===1?'Se agregó 1 pregunta':'Se agregaron '+n+' preguntas')+' a '+[...cats].map(c=>'«'+c+'»').join(', ')+'. Ya '+(n===1?'entra':'entran')+' en tu próxima partida.':'Esas preguntas ya estaban en tu banco.';
+  eventoAportes();
+}
+function avisoAportes(){
+  const el=$('#aviso-aportes');if(!el)return;
+  const pend=aportesRecibidos().filter(x=>x.estado==='pendiente'),n=pend.length;
+  if(!n){el.hidden=!avisoAportes.hecho;el.innerHTML=avisoAportes.hecho?'<p>'+esc(avisoAportes.hecho)+'</p>':'';return}
+  avisoAportes.hecho='';el.hidden=false;
+  el.innerHTML='<p><b>🎁 '+(n===1?'Te llegó 1 pregunta':'Te llegaron '+n+' preguntas')+'</b> para '+[...new Set(pend.map(x=>x.q.cat))].map(c=>'«'+esc(c)+'»').join(', ')+'</p><div><button type="button" data-si>Agregar '+(n===1?'':'todas')+'</button><button type="button" data-ver>Revisar</button></div>';
+  el.querySelector('[data-si]').onclick=agregarAportes;el.querySelector('[data-ver]').onclick=()=>abrirBandejaAportes();
+}
+// Una sola vez: activa las categorías propias que ya estaban guardadas pero nunca se marcaron para jugar.
+function rescatarCategorias(){
+  if(store.get('cn-cats-propias-v1'))return;store.set('cn-cats-propias-v1','1');
+  const b=leerLocal(CL_BANCO,null);if(!Array.isArray(b?.q))return;
+  const base=new Set(nombresTemas(ORIG_Q)),mias=b.q.filter(q=>!base.has(tema(q)));if(!mias.length)return;
+  mias.forEach(q=>q.nueva??=Date.now());guardarBancoInicio(b);activarCategorias(nombresTemas(mias));
+}
+window.addEventListener('aportes-cambio',avisoAportes);window.addEventListener('storage',e=>{if(e.key===CL_INBOX)eventoAportes()});
 // Abre el menú de compartir del teléfono. Si el navegador no lo tiene, muestra uno propio.
 async function compartir(texto,url){
   if(navigator.share)try{await navigator.share({title:'100 Navideños Dijeron',text:texto,url});return}catch(e){if(e.name==='AbortError')return}
@@ -2526,7 +2579,8 @@ function compartirTexto(url,titulo){return compartir(titulo+':',url)}
 function invitarAportes(cat){
   let lista=invitacionesAporte(),inv=lista.find(x=>x.cat===cat&&!x.revocada);
   if(!inv){const owner=ownerAporte(),key=fotoRandom();if(!owner||!key){alert('Abre el juego con HTTPS para compartir invitaciones.');return}inv={id:fotoRandom().slice(0,32),owner,key,cat};lista.push(inv);if(!guardarLocal(CL_INV,lista))return}
-  const url=enlaceAporte('aportar',inv),d=dialogoInicio('Invitar a aportar','<p class="categoria-pill">'+esc(cat)+'</p><p>Envía este enlace a las personas que quieras invitar. Solo podrán crear preguntas para esta categoría; no verán el banco ni podrán controlar el juego.</p><label>Enlace de invitación<input readonly id="aporte-link" value="'+esc(url)+'"></label><button class="btn verde" id="aporte-compartir">Compartir invitación</button><p id="aporte-estado" role="status"></p><p>Deja el banco abierto para recibirlas en vivo. Si lo cierras, tus familiares podrán devolverte un enlace con su aportación.</p><button type="button" class="btn gris" id="aporte-revocar">Cancelar esta invitación</button>','aporte-dialog');
+  activarBuzon();
+  const url=enlaceAporte('aportar',inv),d=dialogoInicio('Invitar a aportar','<p class="categoria-pill">'+esc(cat)+'</p><p>Envía este enlace a las personas que quieras invitar. Solo podrán crear preguntas para esta categoría; no verán el banco ni podrán controlar el juego.</p><label>Enlace de invitación<input readonly id="aporte-link" value="'+esc(url)+'"></label><button class="btn verde" id="aporte-compartir">Compartir invitación</button><p id="aporte-estado" role="status"></p><p>No tienes que dejar nada abierto: las preguntas te aparecen en el inicio la próxima vez que abras el juego <b>en este mismo '+(matchMedia('(display-mode: standalone)').matches||navigator.standalone?'teléfono, desde la app':'navegador')+'</b>.</p><button type="button" class="btn gris" id="aporte-revocar">Cancelar esta invitación</button>','aporte-dialog');
   d.querySelector('#aporte-link').onclick=e=>e.target.select();d.querySelector('#aporte-compartir').onclick=()=>compartirTexto(url,'Agrega preguntas a '+cat,d.querySelector('#aporte-estado'));
   d.querySelector('#aporte-revocar').onclick=()=>{if(!confirm('¿Dejar de aceptar aportaciones de este enlace?'))return;const a=invitacionesAporte();const x=a.find(x=>x.id===inv.id);if(x){x.revocada=true;if(guardarLocal(CL_INV,a))d.close()}};
 }
@@ -2554,38 +2608,46 @@ function abrirBancoInicio(alCerrar=null){
     renderDR()
   };
   d.querySelector('#b-exportar').onclick=()=>{const b=bancoInicio(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(b,null,2)],{type:'application/json'}));a.download='mi-banco-navidenos.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-  window.addEventListener('aportes-cambio',render);d.addEventListener('close',()=>{window.removeEventListener('aportes-cambio',render);desactivarReceptor();alCerrar?.();actualizarResumenInicio()});activarReceptor();render();
+  window.addEventListener('aportes-cambio',render);d.addEventListener('close',()=>{window.removeEventListener('aportes-cambio',render);alCerrar?.();actualizarResumenInicio()});activarBuzon();render();
 }
 function abrirBandejaAportes(alCambiar){
-  const d=dialogoInicio('Aportaciones recibidas','<p>Revisa las preguntas y acepta solo las que quieras agregar a tu banco personal.</p><div class="banco-lista" id="inbox-lista"></div>','banco-inicio');
-  function render(){const l=aportesRecibidos();d.querySelector('#inbox-lista').innerHTML=l.length?l.map(x=>'<article><small>'+esc(x.q.cat)+' · '+esc(x.autor)+' · '+esc(x.estado)+'</small><strong>'+esc(x.q.p)+'</strong><div class="lista-aporte">'+x.q.r.map(r=>'<span>'+esc(r[0])+' <b>'+r[1]+'</b></span>').join('')+'</div>'+(x.estado==='pendiente'?'<div class="fila-btn"><button data-aprobar="'+x.id+'">Revisar y aceptar</button><button data-rechazar="'+x.id+'">Rechazar</button></div>':'')+'</article>').join(''):'<p>Aún no recibes aportaciones.</p>'}
+  const d=dialogoInicio('Aportaciones recibidas','<p>Revisa las preguntas y acepta solo las que quieras agregar a tu banco personal.</p><button type="button" class="btn verde" id="inbox-todas">Agregar todas</button><div class="banco-lista" id="inbox-lista"></div>','banco-inicio');
+  d.querySelector('#inbox-todas').onclick=()=>{agregarAportes();alCambiar?.()};
+  function render(){const l=aportesRecibidos();d.querySelector('#inbox-todas').hidden=!l.some(x=>x.estado==='pendiente');d.querySelector('#inbox-lista').innerHTML=l.length?l.map(x=>'<article><small>'+esc(x.q.cat)+' · '+esc(x.autor)+' · '+esc(x.estado)+'</small><strong>'+esc(x.q.p)+'</strong><div class="lista-aporte">'+x.q.r.map(r=>'<span>'+esc(r[0])+' <b>'+r[1]+'</b></span>').join('')+'</div>'+(x.estado==='pendiente'?'<div class="fila-btn"><button data-aprobar="'+x.id+'">Revisar y aceptar</button><button data-rechazar="'+x.id+'">Rechazar</button></div>':'')+'</article>').join(''):'<p>Aún no recibes aportaciones.</p>'}
   d.querySelector('#inbox-lista').onclick=e=>{const a=e.target.closest('[data-aprobar]'),r=e.target.closest('[data-rechazar]'),l=aportesRecibidos(),x=l.find(x=>x.id===(a?.dataset.aprobar||r?.dataset.rechazar));if(!x||x.estado!=='pendiente')return;
-    if(a)formularioPregunta(x.q.cat,q=>{guardarPreguntaPersonal(q);const actual=aportesRecibidos(),y=actual.find(y=>y.id===x.id);if(y)y.estado='aceptada';guardarLocal(CL_INBOX,actual);eventoAportes();alCambiar?.()},x.q,'Revisar aportación');
+    if(a)formularioPregunta(x.q.cat,q=>{guardarPreguntaPersonal(q);activarCategorias([q.cat]);actualizarResumenInicio();const actual=aportesRecibidos(),y=actual.find(y=>y.id===x.id);if(y)y.estado='aceptada';guardarLocal(CL_INBOX,actual);eventoAportes();alCambiar?.()},x.q,'Revisar aportación');
     else if(confirm('¿Rechazar esta aportación?')){x.estado='rechazada';guardarLocal(CL_INBOX,l);eventoAportes();alCambiar?.()}
   };window.addEventListener('aportes-cambio',render);d.addEventListener('close',()=>window.removeEventListener('aportes-cambio',render));render();
-}
-function enviarAporteEnVivo(inv,paquete){
-  return new Promise(resolve=>{const p=new RedPeer(),inicio=setTimeout(()=>fin(false),11000);let terminado=false;function fin(ok){if(terminado)return;terminado=true;clearTimeout(inicio);p.destroy();resolve(ok)}
-    p.on('open',()=>{const c=p.connect('aporte-'+inv.owner);c.on('open',()=>{try{c.send({t:'aporte',...paquete})}catch{fin(false)}});c.on('data',m=>{if(m?.t==='aporteOk')fin(!!m.ok)});c.on('close',()=>fin(false))});p.on('error',()=>fin(false));
-  });
 }
 function paginaAportar(){
   document.body.classList.add('movil');const panel=document.createElement('main');panel.className='aporte-pagina';document.body.append(panel);
   let inv;try{inv=leerCadenaAporte(location.hash.slice(1));if(!comprobarInv(inv))throw Error('Invitación inválida.')}catch(e){panel.innerHTML='<h1>Invitación inválida</h1><a href="'+location.pathname+'">Volver al inicio</a>';return}
-  panel.innerHTML='<h1>Agrega preguntas</h1><p class="categoria-pill">'+esc(inv.cat)+'</p><p>Tu propuesta llegará al anfitrión para que la revise. No necesitas entrar al juego.</p><label>Tu nombre (opcional)<input id="aporte-autor" maxlength="32" placeholder="Tu nombre"></label><button class="btn verde" id="aporte-nueva">＋ Escribir pregunta</button><p id="aporte-result" role="status"></p><div id="aporte-retorno"></div><a class="btn gris" href="'+location.pathname+'">Inicio</a>';
-  const resultado=panel.querySelector('#aporte-result'),retorno=panel.querySelector('#aporte-retorno');
+  panel.innerHTML='<h1>Agrega preguntas</h1><p class="categoria-pill">'+esc(inv.cat)+'</p><p>Escribe las que quieras. Le llegan a quien te invitó, aunque ahora no tenga abierto el juego.</p><label>Tu nombre (opcional)<input id="aporte-autor" maxlength="32" placeholder="Tu nombre"></label><button class="btn verde" id="aporte-nueva">＋ Escribir pregunta</button><p id="aporte-result" role="status"></p><div id="aporte-retorno"></div><a class="btn gris" href="'+location.pathname+'">Inicio</a>';
+  const resultado=panel.querySelector('#aporte-result'),retorno=panel.querySelector('#aporte-retorno'),autorEl=panel.querySelector('#aporte-autor');
+  autorEl.value=store.get('cn-nombre')||'';
+  const mias=()=>leerLocal(CL_ENVIADOS,[]).filter(x=>x.inv===inv.id),guardarMias=l=>guardarLocal(CL_ENVIADOS,[...leerLocal(CL_ENVIADOS,[]).filter(x=>x.inv!==inv.id),...l].slice(-150));
+  function pintar(){
+    const l=mias();if(!l.length){retorno.innerHTML='';return}
+    const falta=l.some(x=>!x.ok);
+    retorno.innerHTML='<h3>Tus preguntas ('+l.length+')</h3><ul class="aporte-mias">'+l.map(x=>'<li><b>'+(x.ok?'✓':'⏳')+'</b><span>'+esc(x.p)+'<small>'+(x.ok?'Enviada':'Falta enviar')+'</small></span></li>').join('')+'</ul><button class="btn gris" data-reenviar>'+(falta?'Enviar las que faltan':'¿No le llegaron? Enviar otra vez')+'</button>'+(falta?'<button class="btn gris" data-enlace>Mandarle la última por mensaje</button>':'');
+    retorno.querySelector('[data-reenviar]').onclick=()=>mandar(falta?mias().filter(x=>!x.ok):mias());
+    if(falta)retorno.querySelector('[data-enlace]').onclick=()=>compartirTexto(enlaceAporte('recibir',mias().filter(x=>!x.ok).at(-1).paquete),'Mi pregunta para '+inv.cat);
+  }
+  async function mandar(l){
+    resultado.textContent='Enviando…';let bien=0;
+    for(const x of l){const ok=await publicarBuzon(inv.owner,x.id,x.paquete);if(ok)bien++;guardarMias(mias().map(y=>y.id===x.id?{...y,ok:y.ok||ok}:y));pintar();if(!ok)break}
+    resultado.textContent=bien===l.length?'✓ '+(bien===1?'Pregunta enviada':bien+' preguntas enviadas')+'. Le aparecerá al anfitrión cuando abra el juego. Puedes agregar otra.':'Sin conexión por ahora. Quedó guardada en este teléfono; toca «Enviar las que faltan» cuando tengas internet.';
+    return bien===l.length;
+  }
   panel.querySelector('#aporte-nueva').onclick=()=>formularioPregunta(inv.cat,async(q,d)=>{
-    const autor=limpio(panel.querySelector('#aporte-autor').value,32),data={id:fotoRandom().slice(0,32),autor,q},paquete={id:inv.id,...await cifrarVista(await llaveFoto(inv.key),JSON.stringify(data),'aporte:'+inv.id)};
-    const url=enlaceAporte('recibir',paquete),okMsg=d.querySelector('#pq-error');
-    retorno.innerHTML='<p>Si el anfitrión no está conectado, envíale este enlace de retorno para que reciba la pregunta.</p><input readonly value="'+esc(url)+'"><button class="btn gris retorno-copia">Compartir enlace de retorno</button>';
-    retorno.querySelector('input').onclick=e=>e.target.select();retorno.querySelector('.retorno-copia').onclick=()=>compartirTexto(url,'Mi aportación para '+inv.cat,resultado);
-    okMsg.textContent='Intentando enviar al anfitrión…';resultado.textContent='Enviando…';
-    const ok=await enviarAporteEnVivo(inv,paquete);resultado.textContent=ok?'✓ Pregunta recibida por el anfitrión. Puedes agregar otra.':'La pregunta está lista. Envía el enlace de retorno al anfitrión para entregarla.';
-    if(ok)retorno.innerHTML='';
+    const id=fotoRandom().slice(0,32),autor=limpio(autorEl.value,32),paquete={id:inv.id,...await cifrarVista(await llaveFoto(inv.key),JSON.stringify({id,autor,q}),'aporte:'+inv.id)};
+    d.querySelector('#pq-error').textContent='Enviando…';
+    guardarMias([...mias(),{inv:inv.id,id,p:q.p,paquete,ok:false}]);await mandar([mias().at(-1)]);
   },null,'Aportar una pregunta');
+  pintar();if(mias().some(x=>!x.ok))mandar(mias().filter(x=>!x.ok));
 }
 async function paginaRecibir(){
-  $('#inicio').classList.remove('oculto');let mensaje='';try{mensaje=await recibirAporte(leerCadenaAporte(location.hash.slice(1)))}catch(e){mensaje=e.message||'No se pudo recibir la aportación.'}
+  $('#inicio').classList.remove('oculto');activarBuzon();let mensaje='';try{mensaje=await recibirAporte(leerCadenaAporte(location.hash.slice(1)))}catch(e){mensaje=e.message||'No se pudo recibir la aportación.'}
   history.replaceState(null,'',location.pathname);const d=dialogoInicio('Recibir aportación','<p>'+esc(mensaje)+'</p><button class="btn verde" id="recibir-ver">Ver aportaciones</button>');d.querySelector('#recibir-ver').onclick=()=>{d.close();abrirBancoInicio();abrirBandejaAportes()};
 }
 
@@ -2601,9 +2663,9 @@ else if (condURL) iniciarMovil('conductor', condURL);
 else if (salaURL) iniciarMovil('jugador', salaURL);
 else if(params.has('pantalla'))iniciarTV(params.get('pantalla'),params.get('presencial')==='1'||params.get('presentador')==='1'&&!params.has('celulares'),params.get('presentador')==='1');
 else{
-  $('#inicio').classList.remove('oculto');
+  $('#inicio').classList.remove('oculto');setTimeout(()=>{rescatarCategorias();actualizarResumenInicio();activarBuzon();avisoAportes()});
   const anterior=store.get('cn-codigo');
-  if(anterior){const b=$('#reanudar');b.classList.remove('oculto');b.textContent='↩ Seguir con la sala '+nombreDeSala(anterior);b.onclick=()=>location.href=formatoSalaURL(anterior,salasGuardadas().find(x=>x.codigo===anterior)?.modo||'linea')}
+  if(anterior&&store.get('tv:'+anterior+':pin')){const b=$('#reanudar');b.classList.remove('oculto');b.textContent='↩ Seguir con la sala '+nombreDeSala(anterior);b.onclick=()=>location.href=formatoSalaURL(anterior,salasGuardadas().find(x=>x.codigo===anterior)?.modo||'linea')}
 }
 $('#config-inicio').onclick=configurarInicio;if(!params.has('aportar'))actualizarResumenInicio();$('#historial-inicio').onclick=()=>verHistorial();$('#sesiones-inicio').onclick=()=>gestionarSesiones();
 /* Crear partida: dos preguntas y listo. ver = dónde está el tablero, resp = cómo contestan. */
@@ -2956,6 +3018,16 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
       if (G.qi >= PREGUNTAS.length) { G.qi=-1; G.fase='lobby'; } G.usadas = (G.usadas||[]).filter(i=>i<PREGUNTAS.length); }
     JSON.parse(store.get(llave('jug'))||'[]').forEach(j => { jugadores.set(j.pid,{nombre:j.nombre,eq:j.eq,conn:null,manual:!!j.manual,online:!!j.manual,orden:j.orden,fotoId:j.fotoId||azar()}); ordenSig=Math.max(ordenSig,j.orden+1); });
   } catch(e){}
+  // Preguntas agregadas al banco después de crear la sala: se suman al final, sin mover las que ya se jugaron.
+  try{
+    const visto=+store.get(llave('banco-visto'))||(+store.get(llave('creada'))||0),nuevas=(leerLocal(CL_BANCO,{}).q||[]).filter(q=>q.nueva>visto&&!PREGUNTAS.some(x=>tema(x)===tema(q)&&norm(x.p)===norm(q.p)));
+    if(nuevas.length&&!salaNueva){
+      const habia=nombresTemas(PREGUNTAS);PREGUNTAS.push(...clon(nuevas));
+      G.temas=[...new Set([...(G.temas||[]),...nombresTemas(nuevas).filter(c=>!habia.includes(c))])];
+      localStorage.setItem(llave('preguntas'),JSON.stringify({q:PREGUNTAS,d:DINERO_RAPIDO}));
+    }
+    store.set(llave('banco-visto'),String(Date.now()));
+  }catch{}
   // Las preguntas saltadas no consumen rondas.
   if(!Number.isInteger(G.terminadas)){
     G.terminadas=Math.max(0,G.usadas.length-(['fin','dr'].includes(G.fase)?0:1));
