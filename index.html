@@ -1119,6 +1119,78 @@ body.tache-en-curso .tach-caja.golpe{animation:none;background:linear-gradient(1
  .visor-pres .publicas.panel-vertical>div{grid-template-columns:42px minmax(0,1fr) 56px}
  .visor-pres .publicas.panel-vertical>div small{padding:4px;font-size:15px}
 }
+/* Presentación y premiación para la TV principal y los tableros vinculados. */
+#velo-presentacion{z-index:54;background:radial-gradient(ellipse at 50% 35%,#143e57,#06172cf8 62%);overflow:auto}
+.presentador-movil:not(.presentador-vista) #velo-presentacion{display:none!important}
+.presentador-vista #velo-presentacion{padding-bottom:88px}
+.presentacion-familia{width:min(1150px,100%);margin:auto;display:grid;gap:clamp(10px,2vh,24px);text-align:center;align-items:center;justify-items:center;padding:clamp(12px,2.5vh,30px)}
+.presentacion-familia.entrada{animation:entrada-familia .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes entrada-familia{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:none}}
+.presentacion-familia .familia-bloque{width:min(100%,930px);display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,48px);padding:clamp(13px,3vh,35px);background:linear-gradient(140deg,var(--ef,#214861),var(--es,#101e39));border:2px solid var(--eb,#f1d38e);border-radius:25px;box-shadow:0 1px 38px #0005;text-align:left}
+.presentacion-familia .familia-bloque.equipo-0{--ef:var(--eq0-fondo);--es:var(--eq0-sombra);--eb:var(--eq0-borde)}
+.presentacion-familia .familia-bloque.equipo-1{--ef:var(--eq1-fondo);--es:var(--eq1-sombra);--eb:var(--eq1-borde)}
+.presentacion-familia .pres-avatar{width:clamp(85px,19vh,205px);height:clamp(85px,19vh,205px);border:3px solid #ffe2a0;font-size:clamp(28px,6vh,75px)}
+.presentacion-familia h2{font-size:clamp(32px,6.8vh,80px);line-height:1.02;overflow-wrap:anywhere;color:#fff7de;text-shadow:0 3px #0006}
+.presentacion-familia .entrada-label{color:#ffdf90;font-size:clamp(15px,2.3vh,25px);font-weight:900;text-transform:uppercase;letter-spacing:.12em}
+.presentacion-familia .entrada-personas{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(22%,125px),min(100%,180px)));justify-content:center;gap:clamp(7px,1.5vw,20px);max-width:970px}
+.entrada-persona{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;padding:10px 5px;border-radius:15px;border:1px solid #8c9eb07a;background:#0b203bcf;overflow-wrap:anywhere;font-size:clamp(15px,2.1vh,24px);font-weight:900}
+.entrada-persona .pres-avatar{width:clamp(48px,11vh,105px);height:clamp(48px,11vh,105px);font-size:clamp(18px,3vh,35px);border-width:2px}
+.entrada-persona small,.entrada-resto{font-size:clamp(12px,1.8vh,18px);color:#ffdf90}
+.presentacion-familia .cuenta-inicio{width:clamp(120px,27vh,300px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:5px solid #ffda80;background:radial-gradient(#1c4e67,#07172c);font-size:clamp(64px,19vh,205px);font-weight:1000;color:#ffe9ad;box-shadow:0 0 35px #ffd15a70}
+.presentacion-familia .duelo{width:min(870px,100%)}
+.presentacion-familia .btn{min-width:min(200px,80vw)}
+.premiacion{display:grid;gap:clamp(8px,1.5vh,18px);width:min(1150px,100%);margin:auto;text-align:center;justify-items:stretch;padding:clamp(10px,2vh,22px)}
+.premiacion .premio-titulo{font-size:clamp(24px,4.4vh,52px);color:#ffdf87;font-weight:1000;margin:0;line-height:1.1}
+.premiacion .podio-nuevo{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.premiacion .puesto{min-width:0;border:1px solid #f1d080;background:linear-gradient(145deg,#142f48,#071a2c);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:clamp(10px,1.8vh,22px);overflow-wrap:anywhere}
+.premiacion .puesto.campeon{background:radial-gradient(ellipse at 50% 0,#fff1a0,#e5a63b 75%);color:#402512;box-shadow:0 0 35px #ffc75146;border:2px solid #fff2b6}
+.premiacion .puesto .pres-avatar{width:clamp(48px,9.5vh,110px);height:clamp(48px,9.5vh,110px);border:2px solid #ffd47c}
+.premiacion .puesto.campeon .pres-avatar{width:clamp(60px,13vh,145px);height:clamp(60px,13vh,145px)}
+.premiacion .puesto small,.premiacion .distincion small{font-size:clamp(12px,1.7vh,19px);font-weight:900;text-transform:uppercase;letter-spacing:.07em}
+.premiacion .puesto strong{font-size:clamp(19px,3.3vh,38px);line-height:1.08}.premiacion .puesto.campeon strong{font-size:clamp(24px,4.7vh,56px)}
+.premiacion .puesto b{font-size:clamp(26px,5vh,58px);line-height:1}
+.premiacion .distinciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+.premiacion .distincion{min-width:0;display:grid;gap:5px;align-content:center;padding:clamp(9px,1.4vh,17px);background:#112e47;border:1px solid #6d899e;border-radius:15px;color:white;overflow-wrap:anywhere}
+.premiacion .distincion small{color:#ffde8d}.premiacion .distincion strong{font-size:clamp(17px,2.9vh,32px);line-height:1.1}
+.premiacion .distincion span{font-size:clamp(13px,2vh,23px);color:#dbe9f3}
+.premiacion .dr-res{font-size:clamp(15px,2.4vh,27px);background:#0e3e3c;border:1px solid #58b49c;border-radius:12px;padding:8px;color:#e5ffef;font-weight:900}
+#velo-final:has(.premiacion){background:radial-gradient(ellipse at 50% 15%,#16455a,#06162bf5 70%);align-items:safe center}
+#velo-final .acciones-final{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
+#velo-final .acciones-final .btn{font-size:clamp(13px,2vh,18px);padding:10px 16px}
+.visor .premiacion{max-width:1100px;padding:0}
+.visor:has(.premiacion){height:auto!important;min-height:100dvh}
+#mw .barra-mando{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#mw .barra-mando button{min-height:42px;border-radius:12px;font-weight:900;padding:8px 11px}
+#rapido-cond{background:#123c56;color:#ffefca;border:1px solid #d7ad64}
+#rapido-cond[aria-pressed=true]{background:#ffdc83;color:#281b10}
+#mw.mando-rapido{gap:8px;padding:8px 12px 20px}
+#mw.mando-rapido .barra{gap:4px;font-size:13px;flex-wrap:wrap}
+#mw.mando-rapido .marcador div{padding:4px 8px;font-size:13px}
+#mw.mando-rapido .marcador b{font-size:22px}
+#mw.mando-rapido .preg-m{padding:9px 10px}#mw.mando-rapido .preg-m h2{font-size:clamp(16px,4.4vw,24px)}
+#mw.mando-rapido .c-fase{padding:9px;font-size:15px}
+#mw.mando-rapido .c-resp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#mw.mando-rapido .c-resp button{display:grid;grid-template-columns:26px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;gap:3px 6px;padding:8px;min-height:73px;text-align:left;border-radius:13px;touch-action:manipulation}
+#mw.mando-rapido .c-resp button .n{grid-row:1/3;align-self:center;display:grid;place-items:center;width:26px;height:26px;min-width:0;font-size:14px}
+#mw.mando-rapido .c-resp button .tx{font-size:clamp(15px,4vw,20px);line-height:1.08;font-weight:900;overflow-wrap:anywhere}
+#mw.mando-rapido .c-resp button .pt{grid-column:2;text-align:left;font-size:12px;padding:1px 0;background:none;font-weight:800}
+#mw.mando-rapido .c-resp button.rev{opacity:.55}
+#mw.mando-rapido .pie-mando{position:sticky;bottom:0;z-index:7;gap:7px;padding:7px 0 calc(8px + env(safe-area-inset-bottom))}
+#mw.mando-rapido .pie-mando [data-a=tache]{min-height:58px;font-size:21px;background:linear-gradient(#d52c4e,#911831);border:1px solid #ff9c9d}
+#mw.mando-rapido .pie-mando button{min-height:49px;touch-action:manipulation}
+#mw.mando-rapido .pie-mando .fila-btn{gap:6px}
+#mw.mando-rapido .pie-mando .fila-btn button{white-space:normal;font-size:14px;line-height:1.15}
+#mw.mando-rapido .c-dice{padding:10px}
+#mw.mando-rapido .c-dice strong{font-size:clamp(20px,5.5vw,29px)}
+#mw.mando-rapido[data-fase=dr] .dr-q .ops button{min-height:48px;font-size:16px}
+@media(max-width:600px){.presentacion-familia .familia-bloque{grid-template-columns:1fr;justify-items:center;text-align:center}
+.presentacion-familia .entrada-personas{grid-template-columns:repeat(3,minmax(0,1fr))}
+.presentacion-familia h2{font-size:clamp(30px,8vw,52px)}
+.premiacion .podio-nuevo{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}
+.premiacion .puesto.campeon strong{font-size:clamp(20px,5vw,35px)}
+.premiacion .puesto strong{font-size:clamp(16px,4vw,26px)}
+.premiacion .distinciones{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.presentacion-familia.entrada{animation:none}}
 </style>
 </head>
 <body>
@@ -1199,6 +1271,7 @@ body.tache-en-curso .tach-caja.golpe{animation:none;background:linear-gradient(1
 <div id="taches"></div>
 
 <div id="velo-final" class="velo oculto"></div>
+<div id="velo-presentacion" class="velo oculto"></div>
 <div id="velo-editor" class="velo oculto"></div>
 <canvas id="confeti"></canvas>
 
@@ -1271,6 +1344,52 @@ function victoria(s){
  const e=s.equipos[s.campeon];
  return '<section class="victoria"><svg aria-hidden="true" viewBox="0 0 160 126"><defs><linearGradient id="metal"><stop stop-color="#bb6615"/><stop offset=".28" stop-color="#fff8aa"/><stop offset=".58" stop-color="#ffbd28"/><stop offset=".85" stop-color="#d97d09"/><stop offset="1" stop-color="#ffdf6f"/></linearGradient></defs><g fill="none" stroke="#ffd569" stroke-width="7"><path d="M43 23H16Q16 64 54 65M117 23H144Q144 64 106 65"/></g><path fill="url(#metal)" d="M38 10H122Q120 71 87 81V96L104 105H56L73 96V81Q40 71 38 10M47 109H113V119H47Z"/><path fill="#994413" d="M80 23L86 36 101 38 90 48 93 63 80 56 67 63 70 48 59 38 74 36Z"/></svg><small>✦ &nbsp; Familia campeona &nbsp; ✦</small><h2>'+esc(e.nombre)+'</h2><strong>'+e.pts+' puntos'+(s.subita?' · Victoria en muerte súbita':'')+'</strong></section>';
 }
+/* Premios basados en las métricas reales: los empatados reciben el mismo reconocimiento. */
+function distinciones(s){
+ const r=s.registros||[];
+ return [{titulo:'Más aciertos',campo:'bien',unidad:'aciertos'},{titulo:'Más puntos individuales',campo:'pts',unidad:'puntos'}].flatMap(p=>{
+   const max=Math.max(0,...r.map(x=>Number(x[p.campo])||0));
+   return max?[{...p,unidad:max===1?p.unidad.slice(0,-1):p.unidad,max,ganadores:r.filter(x=>Number(x[p.campo])===max)}]:[];
+ });
+}
+function revanchaMensaje(s){
+ return '¿Empezar una revancha con las mismas familias? Se conservarán los integrantes, fotos, configuración e historial. Los puntos volverán a cero.'+(!s.dr?.completos?.every(Boolean)?' El Dinero Rápido de esta partida no se ha completado.':'');
+}
+function premiosTexto(s){
+ return distinciones(s).map(p=>p.titulo+': '+p.ganadores.slice(0,6).map(r=>r.nombre+' de '+s.equipos[r.eq].nombre).join(', ')+(p.ganadores.length>6?' y más empatados':'')+', con '+p.max+' '+p.unidad+'.').join(' ');
+}
+function premiacionHTML(s,foto=()=>null){
+ if(s.campeon==null)return '';
+ const gan=s.campeon,seg=1-gan,d=s.dr,lista=distinciones(s);
+ const puesto=(eq,win)=>'<div class="puesto '+(win?'campeon':'')+'">'+miniFoto(foto(String(eq)),s.equipos[eq].nombre)+'<small>'+(win?'🏆 Familia campeona':'Segundo lugar')+'</small><strong>'+esc(s.equipos[eq].nombre)+'</strong><b>'+s.equipos[eq].pts+'</b><small>puntos</small></div>';
+ const dr=d?(d.completos?.every(Boolean)?(d.gano?'¡Meta de Dinero Rápido alcanzada! · ':'Dinero Rápido · ')+d.total+' de '+d.meta+' puntos':'Dinero Rápido '+(d.gano?'· Meta alcanzada · ':'en curso · ')+d.total+' puntos'):'Dinero Rápido pendiente';
+ return '<section class="premiacion"><h2 class="premio-titulo">¡Felicidades a las familias!</h2><div class="podio-nuevo">'+puesto(gan,true)+puesto(seg,false)+'</div><div class="dr-res">'+esc(dr)+'</div>'+(lista.length?'<div class="distinciones">'+lista.map(p=>'<div class="distincion"><small>'+p.titulo+(p.ganadores.length>1?' · Empate':'')+'</small><strong>'+p.ganadores.map(r=>esc(r.nombre)+' · '+esc(s.equipos[r.eq].nombre)).join('<br>')+'</strong><span>'+p.max+' '+p.unidad+'</span></div>').join('')+'</div>':'')+'</section>';
+}
+function introTexto(s,eq){
+ if(eq===2)return '¡Que comience el juego!';
+ const m=s.fams[eq].filter(j=>j.on).map(j=>j.n);
+ return '¡Recibamos con un fuerte aplauso a '+s.equipos[eq].nombre+'! '+(m.length&&m.length<=6?'Con '+m.join(', ')+'.':'');
+}
+function presentarEnPantalla(s,foto=()=>null,saltar=null){
+ const el=$('#velo-presentacion'),it=s?.intro;
+ if(!it||s.fase!=='lobby'){el.classList.add('oculto');el.replaceChildren();delete el.dataset.paso;delete el.dataset.html;return}
+ el.classList.remove('oculto');
+ const eq=it.paso,marca=it.id+':'+eq,entrada=el.dataset.paso!==marca;
+ const boton=saltar?'<button class="btn gris" type="button" id="saltar-intro-tv">Saltar presentación</button>':'';
+ let h='';
+ if(eq===2){
+   h='<div class="entrada-label">¡Todo listo!</div><div class="duelo">'+[0,1].map(i=>'<div class="lado">'+miniFoto(foto(String(i)),s.equipos[i].nombre)+'<strong>'+esc(s.equipos[i].nombre)+'</strong></div>').join('<div class="pulso">VS</div>')+'</div><div class="cuenta-inicio">'+it.cuenta+'</div><h2>¡A jugar!</h2>';
+ }else{
+   const jugadores=s.fams[eq].filter(j=>j.on||j.manual),primeros=jugadores.slice(0,8),resto=jugadores.slice(8);
+   h='<div class="entrada-label">¡Un aplauso para…!</div><div class="familia-bloque equipo-'+eq+'">'+miniFoto(foto(String(eq)),s.equipos[eq].nombre)+'<div><h2>'+esc(s.equipos[eq].nombre)+'</h2><p>'+jugadores.length+' participante'+(jugadores.length===1?'':'s')+'</p></div></div>'+(primeros.length?'<div class="entrada-personas">'+primeros.map(j=>'<div class="entrada-persona">'+miniFoto(j.id?foto('p:'+j.id):null,j.n)+'<span>'+esc(j.n)+'</span>'+(j.lider?'<small>Capitán</small>':'')+'</div>').join('')+'</div>':'')+(resto.length?'<p class="entrada-resto">'+resto.map(j=>esc(j.n)).join(' · ')+'</p>':'');
+ }
+ // Do not restart the motion for each photo or reconnection.
+ const contenido='<section class="presentacion-familia '+(entrada?'entrada':'')+'">'+h+boton+'</section>';
+ if(el.dataset.html!==h+boton){el.dataset.html=h+boton;el.innerHTML=contenido}
+ el.dataset.paso=marca;
+ if(saltar&&$('#saltar-intro-tv'))$('#saltar-intro-tv').onclick=saltar;
+}
+
 /* Registro presencial: imágenes opcionales y datos de los participantes. */
 const fotoValida=u=>typeof u==='string'&&u.length<70000&&/^data:image\/jpeg;base64,[a-z0-9+/=]+$/i.test(u);
 function miniFoto(u,n){
@@ -1871,7 +1990,29 @@ function iniciarTV(solicitada,presencial=false,presentador=false){
       G.quien=liderOAlguien(1-G.turno);ideas.clear();revision++;
     }
   }
-  let idTurno=azar(), golpeVisual=null;
+  let idTurno=azar(), golpeVisual=null,intro=null,introTimer=null;
+  function terminarPresentacion(cortar=false){
+    clearTimeout(introTimer);intro=null;
+    if(cortar){versionVoz++;window.speechSynthesis?.cancel()}
+  }
+  function iniciarPresentacion(){
+    terminarPresentacion(true);
+    const id=azar();
+    const avanzar=(paso,cuenta=3)=>{
+      if(G.fase!=='lobby'||intro&&intro.id!==id)return;
+      intro={id,paso,cuenta};revision++;
+      if(paso<2){sfx.campana();hablar(introTexto(publico(),paso));confeti(75)}
+      else if(cuenta===3){sfx.jingle();hablar('¡Familias, preparadas! ¡Que comience el juego!')}
+      pintar();difundir();
+      introTimer=setTimeout(()=>{
+        if(intro?.id!==id)return;
+        if(paso<2)avanzar(paso+1);
+        else if(cuenta>1)avanzar(2,cuenta-1);
+        else{terminarPresentacion();revision++;pintar();difundir()}
+      },paso<2?6000:1000);
+    };
+    avanzar(0);
+  }
   const enRespuesta=()=>['enf_resp','juego','robo'].includes(G.fase)&&!G.final;
   function contar(nuevo=true,forzado=false){
     if(!enRespuesta()||G.dice)return;
@@ -2206,7 +2347,7 @@ function iniciarTV(solicitada,presencial=false,presentador=false){
     const rn = G.reps.map(p => p && jugadores.has(p) ? jugadores.get(p).nombre : null);
     const ln = [0,1].map(eq => { const p=G.lideres[eq]; return p && jugadores.has(p) && jugadores.get(p).eq===eq ? jugadores.get(p).nombre : null; });
     return {
-      t:'estado', presencial:!!G.presencial,relojManual:!!G.relojManual, pausa:G.pausa?{ms:G.pausa.ms,dr:G.pausa.dr,motivo:G.pausa.id?'Esperando a '+(nombreDe(G.pausa.id)||'un jugador')+' para recuperar su turno.':''}:null,registros:registros(), subita:!!G.subita,limite:limite(),tituloRonda:tituloRonda(),definicion:G.terminadas>=5&&G.campeon===null, categoria:q?tema(q):'', duelo, salida:G.fase==='enf'?salida:0, espera:espera(), equipos:G.equipos, fase:G.fase, qi:G.qi, totalQ:PREGUNTAS.length, pregunta:q?q.p:'',
+      t:'estado', final:!!G.final, intro:G.fase==='lobby'?intro:null, presencial:!!G.presencial,relojManual:!!G.relojManual, pausa:G.pausa?{ms:G.pausa.ms,dr:G.pausa.dr,motivo:G.pausa.id?'Esperando a '+(nombreDe(G.pausa.id)||'un jugador')+' para recuperar su turno.':''}:null,registros:registros(), subita:!!G.subita,limite:limite(),tituloRonda:tituloRonda(),definicion:G.terminadas>=5&&G.campeon===null, categoria:q?tema(q):'', duelo, salida:G.fase==='enf'?salida:0, espera:espera(), equipos:G.equipos, fase:G.fase, qi:G.qi, totalQ:PREGUNTAS.length, pregunta:q?q.p:'',
       n: q ? q.r.length : 0, revel: q ? q.r.map((r,i)=>G.revel[i]?{txt:r[0],pts:r[1],top:r[1]===Math.max(...q.r.map(x=>x[1]))}:null) : [],
       taches:G.taches, banco:G.banco, mult:G.mult, buzz:G.buzz?{eq:G.buzz.eq,nombre:G.buzz.nombre}:null,
       reps:rn, control:G.control, turno:G.turno, dice:G.dice, ganoRonda:G.ganoRonda, campeon:G.campeon,
@@ -2455,7 +2596,10 @@ function iniciarTV(solicitada,presencial=false,presentador=false){
     if(m.a==='dr_iniciar'&&(G.campeon===null||G.fase!=='fin'))return;
     if(typeof m.a!=='string')return;
     if(m.a.startsWith('dr_')&&m.a!=='dr_iniciar'&&(G.fase!=='dr'||!G.dr))return;
-    if(m.revision!=null && m.revision!==revision){ difundirCond(); return; }
+    if(m.revision!=null && m.revision!==revision && m.a!=='saltarPresentacion'){ difundirCond(); return; }
+    if(m.a==='presentarFamilias'&&G.fase==='lobby'){iniciarPresentacion();return}
+    if(m.a==='saltarPresentacion'&&G.fase==='lobby'&&intro){terminarPresentacion(true);revision++;pintar();difundir();return}
+    if(m.a==='revancha'&&(G.campeon==null||G.dr?.timer))return;
     if((m.a==='respuestaPres'||m.a==='retirarRespuestaPres'||m.a==='detener'&&m.turnoId!=null)&&(!enRespuesta()||m.turnoId!==idTurno||((m.a!=='detener')&&!G.presencial))){difundirCond();return}
     if(!m.automatico && ['tache','revelar','cuenta','detener','respuestaPres','retirarRespuestaPres'].includes(m.a) && vencer())return;
     if(verQR&&(corregibles.has(m.a)||['siguiente','deshacer','cuenta','final','reiniciar','dr_iniciar','dr_tiempo'].includes(m.a))){verQR=false;relojQR=false}
@@ -2500,6 +2644,7 @@ function iniciarTV(solicitada,presencial=false,presentador=false){
       }
       case 'mezclar': if(G.fase==='lobby') G.mezcla=!G.mezcla; break;
       case 'siguiente': {
+        if(intro)terminarPresentacion(true);
         const libres=disponibles();if(m.qi!=null&&!libres.includes(m.qi))return;
         const nuevas=libres.filter(i=>!vistas.includes(PREGUNTAS[i].p)),azarDe=nuevas.length?nuevas:libres;
         const i = m.qi!=null && PREGUNTAS[m.qi] ? m.qi : G.mezcla && libres.length ? azarDe[Math.floor(Math.random()*azarDe.length)] : sigPregunta(); if (i<0){if(!document.querySelector('dialog[open]'))elegirTemas(datosTemas(),accion);return}
@@ -2530,7 +2675,7 @@ function iniciarTV(solicitada,presencial=false,presentador=false){
         G.dice=null;revision++;break;
       }
       case 'cuenta': { contar(false,true); sfx.tic(); break; }
-      case 'final': { G.final = !G.final; if (G.final) { sfx.jingle(); confeti(500); const gan=G.campeon; hablar(`¡Felices fiestas! Los campeones son ${G.equipos[gan].nombre}`, {demora:2500}); } break; }
+      case 'final': { G.final = !G.final; if (G.final) { sfx.jingle(); confeti(500); const gan=G.campeon; hablar('¡Felicidades! La familia campeona es '+G.equipos[gan].nombre+'. '+premiosTexto(publico()), {demora:700}); } break; }
       case 'buzzManual': {
         if(G.fase!=='enf'||salida||G.final)break;
         const eq = m.eq===1?1:0; const p = G.reps[eq];
@@ -2554,9 +2699,14 @@ function iniciarTV(solicitada,presencial=false,presentador=false){
       case 'nombre': { const eq=m.eq===1?1:0; const n=limpio(m.nombre,24); if(n) G.equipos[eq].nombre=n; break; }
       case 'hacerLider': { const p=String(m.pid||''); const j=jugadores.get(p); if (j) G.lideres[j.eq]=p; break; }
       case 'cambiarFam': { const p=String(m.pid||''); const j=jugadores.get(p); if (j) { if (G.lideres[j.eq]===p) G.lideres[j.eq]=null; j.eq=1-j.eq; } break; }
+      case 'revancha':
       case 'reiniciar': {
+        if(m.a==='revancha')guardar();
+        terminarPresentacion(true);mostrarTaches(0);ideas.clear();historial.length=0;duelo=azar();salida=0;candidatos=null;idTurno=azar();verQR=false;relojQR=false;
+        G.reps=[null,null];G.pausa=null;
         G.partidaId=azar();G.equipos.forEach(e=>e.pts=0); G.fase='lobby'; G.qi=-1; G.revel=[]; G.taches=0; G.banco=0; G.buzz=null; G.control=null; G.turno=null; G.dice=null; G.ganoRonda=null; G.campeon=null; G.stats=[];G.autor=null;G.demora=null;G.terminadas=0;G.subita=false; G.usadas=[]; G.rot=[0,0]; G.dr=null; G.cuenta=null; G.final=false; G.enf=null; G.quien=null; G.preparar=null;
-        [...jugadores].forEach(([p,j])=>{if(!j.online&&!j.manual){jugadores.delete(p);G.lideres=G.lideres.map(x=>x===p?null:x)}});
+        if(m.a==='reiniciar')[...jugadores].forEach(([p,j])=>{if(!j.online&&!j.manual){jugadores.delete(p);G.lideres=G.lideres.map(x=>x===p?null:x)}});
+        else{hablar('¡Revancha! Las mismas familias, una nueva oportunidad. ¡A jugar!');sfx.jingle();}
         break; }
       case 'lobby': { G.fase='lobby'; break; }
       /* ---- Dinero rápido ---- */
@@ -2604,7 +2754,7 @@ function iniciarTV(solicitada,presencial=false,presentador=false){
       historial.push({nombre,estado:antes});
       if(historial.length>24)historial.shift();
       revision++;
-    }else if(['siguiente','reiniciar','lobby','dr_iniciar','nombre','hacerLider','cambiarFam','final'].includes(m.a)){
+    }else if(['siguiente','reiniciar','revancha','lobby','dr_iniciar','nombre','hacerLider','cambiarFam','final'].includes(m.a)){
       historial.length=0;
       revision++;
     }
@@ -2748,7 +2898,8 @@ function iniciarTV(solicitada,presencial=false,presentador=false){
     pintarCampeon();
     pintarFinal();
     pintarFotos();
-    pintarTurnoPres();pintarTachesTV(P);
+    pintarTurnoPres();pintarTachesTV(P);presentarEnPantalla(P,k=>fotos()[k],()=>accion({a:"saltarPresentacion"}));
+    if($('#l-presentar'))$('#l-presentar').textContent=intro?'Saltar presentación':'🎉 Presentar familias';
     if(G.pausa||G.final||G.fase==='lobby'||golpeVisual?.qi!==G.qi)limpiarTachePantalla();
     actualizarRelojGrandeTV();
   }
@@ -2757,18 +2908,10 @@ function iniciarTV(solicitada,presencial=false,presentador=false){
     const v = $('#velo-final');
     if (!G.final) { v.classList.add('oculto'); return; }
     v.classList.remove('oculto');
-    const gan=G.campeon??0, seg=1-gan;
-    const drTxt = G.dr ? (drTotal() >= META_DINERO_RAPIDO ? `💰 ¡Y ganaron el Dinero Rápido con ${drTotal()} puntos!` : `💰 Dinero Rápido: ${drTotal()} puntos`) : '';
-    v.innerHTML = `<div class="final">
-      <h1 class="titulo">¡Felices fiestas!</h1>
-      <div class="podio">
-        <div class="p1">🏆 ${esc(G.equipos[gan].nombre)}<b>${G.equipos[gan].pts}</b></div>
-        <div class="p2">${esc(G.equipos[seg].nombre)}<b>${G.equipos[seg].pts}</b></div>
-      </div>
-      ${drTxt ? `<div class="dr-res">${drTxt}</div>` : ''}
-      <div class="t1" style="font-size:2.4vh;opacity:.8">Gracias por jugar 100 Navideños Dijeron 🎄</div>
-      <div class="acciones-final"><button class="btn oro" id="f-stats">Resultados</button><button type="button" class="volver-inicio" aria-label="Volver al inicio"><span aria-hidden="true">←</span> Inicio</button><button class="btn gris" id="f-cerrar">Cerrar</button></div></div>`;
-    $('#f-stats').onclick=()=>resultados(publico());
+    const P=publico();
+    v.innerHTML = '<div style="width:min(1150px,100%)">'+premiacionHTML(P,k=>fotos()[k])+'<div class="acciones-final"><button class="btn oro" id="f-stats">Resultados</button><button class="btn verde" id="f-revancha">↻ Revancha</button><button type="button" class="volver-inicio" aria-label="Volver al inicio">← Inicio</button><button class="btn gris" id="f-cerrar">Cerrar</button></div></div>';
+    $('#f-stats').onclick=()=>resultados(P);
+    $('#f-revancha').onclick=()=>{if(confirm(revanchaMensaje(P)))accion({a:'revancha'})};
     $('#f-cerrar').onclick = () => accion({a:'final'});
   }
 
@@ -2805,7 +2948,7 @@ function iniciarTV(solicitada,presencial=false,presentador=false){
         <div class="mandos">
           <button class="btn oro" id="l-temas"></button><button class="btn" id="l-invitar" ${G.presencial?'hidden':''}>Invitar a distancia</button><button class="btn gris" id="l-ed">Editar preguntas</button><button class="btn gris" id="l-identidad">Personalizar familias</button>
           <button class="btn oro" id="l-cond">🎤 ${G.presencial?'Usar celular del conductor':'Conectar conductor'}</button>
-          <button class="btn verde" id="l-ini">▶ Empezar juego</button>
+          <button class="btn oro" id="l-presentar">🎉 Presentar familias</button><button class="btn verde" id="l-ini">▶ Empezar juego</button>
         </div>
         <details class="guia"><summary>Cómo jugar y atajos del teclado</summary><div class="reglas-tv">${reglasHTML()}</div><div class="ayuda">El conductor controla todo desde su celular. También puedes usar el teclado: <kbd>N</kbd> siguiente pregunta · <kbd>1</kbd>–<kbd>8</kbd> voltear respuesta · <kbd>X</kbd> no está (tache) · <kbd>A</kbd>/<kbd>B</kbd> familia que presionó primero · <kbd>J</kbd> jugar · <kbd>P</kbd> pasar</div>
 </details>      </div>`;
@@ -2815,6 +2958,7 @@ function iniciarTV(solicitada,presencial=false,presentador=false){
       $('#l-ed').onclick = abrirEditor;$('#l-identidad').onclick=identidadTV;
       $('#l-temas').onclick=()=>elegirTemas(datosTemas(),accion);
       $('#l-invitar').onclick=()=>invitar(codigo);
+      $('#l-presentar').onclick=()=>accion({a:intro?'saltarPresentacion':'presentarFamilias'});
       $('#l-ini').onclick = () => accion({a:G.fase==='lobby'?'siguiente':'lobby'});
       estadoCon(textoCon, conMal);
     }
@@ -3082,7 +3226,7 @@ function iniciarMovil(rol, codigoIni){
   function pedirFotosVista(){
     const f=S?.fotoVista;if(!f||!clavePantalla||!conn?.open)return;
     if(revFotosVista!==f.revision){cacheVista={};revFotosVista=f.revision;ultimoPedidoFotos=0}
-    const ids=['0','1',f.activa,...(S.fase==='enf'?f.reps:[]),...(S.fase==='dr'?f.finalistas:[])];
+    const ids=['0','1',f.activa,...(S.fase==='enf'?f.reps:[]),...(S.fase==='dr'?f.finalistas:[]),...(S.intro?.paso<2?(S.fams[S.intro.paso]||[]).slice(0,8).map(j=>j.id?'p:'+j.id:null):[])];
     const keys=[...new Set(ids)].filter(id=>id&&f.disponibles.includes(id)&&!cacheVista[id]).slice(0,6),firma=keys.join(',');
     if(!keys.length||firma===pendientesVista&&Date.now()-ultimoPedidoFotos<1800)return;
     pendientesVista=firma;ultimoPedidoFotos=Date.now();enviar({t:'visorPedirFotos',keys,revision:f.revision});
@@ -3242,7 +3386,7 @@ function iniciarMovil(rol, codigoIni){
   const enviar = m => { if (conn && conn.open) { try{ conn.send(m); return true; }catch(e){} } return false; };
   let ultimoToque=-Infinity;
   const acc = (a, extra) => {
-    const protegido=['tache','revelar','siguiente','decidir','buzzManual','deshacer','darBanco','control'].includes(a);
+    const protegido=['tache','revelar','siguiente','decidir','buzzManual','deshacer','darBanco','control','revancha','presentarFamilias','saltarPresentacion'].includes(a);
     if(protegido && performance.now()-ultimoToque<350)return;
     if(protegido)ultimoToque=performance.now();
     sfx.click();
@@ -3264,7 +3408,7 @@ function iniciarMovil(rol, codigoIni){
     const fam=e=>esc(s.equipos[e]?.nombre||'');
     const marcador='<div class="marcador"><div class="a">'+fam(0)+'<b>'+s.equipos[0].pts+'</b></div><div class="b">'+fam(1)+'<b>'+s.equipos[1].pts+'</b></div></div>';
     let contenido='';
-    if(s.final&&s.campeon!=null)contenido=victoria(s);
+    if(s.final&&s.campeon!=null)contenido=premiacionHTML(s);
     else if(s.fase==='lobby')contenido=s.fams.map((l,e)=>'<p><b>'+fam(e)+'</b><br>'+ (l.map(j=>esc(j.n)).join(' · ')||'Sin integrantes')+'</p>').join('');
     else if(s.fase==='dr'&&s.dr)contenido='<h3>Dinero Rápido · '+s.dr.total+' / '+s.dr.meta+'</h3>'+s.dr.filas.map((l,i)=>'<p><b>'+esc(s.dr.nombres[i])+'</b></p><div class="publicas">'+l.map(r=>'<div>'+(r?.txt?esc(r.txt)+' · '+r.pts:'—')+'</div>').join('')+'</div>').join('');
     else if(s.fase==='enf')contenido='<h3>'+esc(s.pregunta)+'</h3>'+caraACara(s);
@@ -3421,7 +3565,7 @@ function iniciarMovil(rol, codigoIni){
     const s=S,d=s.dr,fam=e=>esc(s.equipos[e].nombre);aplicarColores(s.equipos);
     const juega=s.quien?.nombre||s.equipos[s.fase==='robo'?1-s.turno:s.fase==='enf_resp'?s.enfContesta:s.turno]?.nombre||'';
     let titulo=esc(s.categoria)+' · '+esc(s.pregunta),pie='',contenido=filasPublicas(s);
-    if(s.final){titulo='¡Felices fiestas!';contenido='';pie='🏆 '+fam(s.campeon??0)}
+    if(s.final){titulo='Premiación';contenido='';pie='🏆 '+fam(s.campeon??0)}
     else if(s.fase==='lobby'){
       titulo='100 Navideños Dijeron';
       contenido='<div class="publicas">'+s.fams.map(l=>'<div>'+(l.filter(j=>j.on).map(j=>esc(j.n)).join(' · ')||'Esperando jugadores')+'</div>').join('')+'</div>';
@@ -3434,7 +3578,7 @@ function iniciarMovil(rol, codigoIni){
     else if(s.fase==='decide')pie=fam(s.control)+' · ¿Juegan o pasan?';
     else if(s.fase==='fin')pie='🏆 '+fam(s.ganoRonda)+' gana '+s.banco+' puntos'+(s.espera?' · ¿Listos? '+s.espera.listos+'/'+s.espera.total:'');
     else pie=(s.fase==='robo'?'¡Robo! ':'Contesta ')+esc(juega);
-    if(s.final&&s.campeon!=null){contenido=victoria(s);pie='Gracias por jugar'}
+    if(s.final&&s.campeon!=null){contenido=premiacionHTML(s,k=>cacheVista[k]);pie='Gracias por jugar'}
     else if(s.fase==='enf')contenido=caraACara(s);
     else if(s.fase==='fin'&&s.campeon!=null){titulo='¡Tenemos campeones!';contenido=victoria(s);pie='Sigue el Dinero Rápido'}
     else if(s.fase==='robo'||(s.fase==='juego'&&s.taches===2))contenido=momento(s)+contenido;
@@ -3454,16 +3598,21 @@ function iniciarMovil(rol, codigoIni){
         contenido='<div class="visor-zona"><div class="turno-persona equipo-'+eq+'">'+miniFoto(cacheVista[id]||cacheVista[eq],nombre)+'<div class="identidad-turno"><div class="estado-turno">'+esc(etapa)+'</div><strong>'+esc(nombre)+'</strong><small class="familia-turno">'+fam(eq)+'</small></div></div><div class="visor-col-tablero">'+contenido+'</div></div>';
       }
     }
-    const marcadorVista=s.presencial?'<div class="visor-marcador">'+[0,1].map(i=>'<div class="visor-equipo equipo-'+i+'">'+(cacheVista[i]?miniFoto(cacheVista[i],s.equipos[i].nombre):'')+'<span>'+fam(i)+'</span><b>'+s.equipos[i].pts+'</b></div>'+(i===0?'<div class="visor-banco"><b>'+(s.fase==='dr'?s.dr?.total||0:s.banco)+'</b><small>'+(s.fase==='dr'?'DINERO RÁPIDO':esc(s.tituloRonda||'Puntos en juego'))+'</small></div>':'')).join('')+'</div>':'<div class="marcador">'+s.equipos.map((e,i)=>'<div class="'+(i?'b':'a')+'">'+fam(i)+'<b>'+e.pts+'</b></div>').join('')+'</div>';
+    const marcadorVista=s.final?'':s.presencial?'<div class="visor-marcador">'+[0,1].map(i=>'<div class="visor-equipo equipo-'+i+'">'+(cacheVista[i]?miniFoto(cacheVista[i],s.equipos[i].nombre):'')+'<span>'+fam(i)+'</span><b>'+s.equipos[i].pts+'</b></div>'+(i===0?'<div class="visor-banco"><b>'+(s.fase==='dr'?s.dr?.total||0:s.banco)+'</b><small>'+(s.fase==='dr'?'DINERO RÁPIDO':esc(s.tituloRonda||'Puntos en juego'))+'</small></div>':'')).join('')+'</div>':'<div class="marcador">'+s.equipos.map((e,i)=>'<div class="'+(i?'b':'a')+'">'+fam(i)+'<b>'+e.pts+'</b></div>').join('')+'</div>';
     mw.innerHTML='<div class="cab">'+(s.presencial?'<button type="button" class="volver-inicio">← Inicio</button>':'')+'<b>Sala '+esc(codigo)+'</b><span id="ec"></span><b id="tiempo-remoto"></b><button class="configurar" id="audio-local">'+(vozLocal?'Silenciar':'Activar voz')+'</button><button class="configurar" id="visor-full">⛶ Pantalla completa</button>'+(s.presencial&&!clavePantalla?'<button class="configurar" id="visor-vincular">'+(firmaPantalla?'Fotos · '+firmaPantalla:'Vincular fotos')+'</button>':'')+'</div>'+
     marcadorVista+
     '<h2>'+titulo+'</h2>'+(s.dice&&['juego','robo','enf_resp'].includes(s.fase)?'<div class="riesgo">'+esc(s.dice.nombre)+' · '+esc(s.dice.texto)+'</div>':'')+
     contenido+'<div class="preparados">'+pie+'</div>'+
     (!s.presencial&&!s.final&&s.fase!=='lobby'&&s.fase!=='dr'?'<b>'+s.banco+' puntos · '+esc(s.tituloRonda)+'</b>':'');
+    presentarEnPantalla(s,k=>cacheVista[k]);
     con(conTxt,conMal);
     $('#audio-local').onclick=()=>{vozLocal=!vozLocal;window.speechSynthesis?.cancel();if(vozLocal)hablar('¡Bienvenidos a la sala!',{prueba:''});verTablero(s)};
     $('#visor-full').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.()}catch{}};
     if($('#visor-vincular'))$('#visor-vincular').onclick=vincularPantalla;
+    if(antes&&s.intro&&(s.intro.id!==antes.intro?.id||s.intro.paso!==antes.intro?.paso)){
+      if(vozLocal)hablar(introTexto(s,s.intro.paso),{prueba:''});confeti(65);
+    }
+    if(antes&&s.final&&!antes.final){confeti(240);if(vozLocal)hablar('¡Felicidades a '+s.equipos[s.campeon].nombre+'! '+premiosTexto(s),{prueba:''});return}
     if(vozLocal&&antes){
       if(s.campeon!=null&&antes.campeon==null){hablar('¡Felicidades, '+s.equipos[s.campeon].nombre+'! ¡Ganaron el juego!',{prueba:''});return}
       if(s.fase==='juego'&&s.taches===2&&antes.taches!==2)hablar('¡Dos taches! '+s.equipos[1-s.turno].nombre+', prepárense para el robo.',{prueba:''});
@@ -3541,6 +3690,7 @@ function iniciarMovil(rol, codigoIni){
       case 'dr':
         cuerpo = `<div class="msg">💰 ¡Dinero Rápido!</div><div class="sub">${s.dr?esc(s.dr.nombres[0])+' y '+esc(s.dr.nombres[1]):''} juegan por su familia. ¡Mira la pantalla!</div>`; break;
     }
+    if(s.final&&s.campeon!=null)cuerpo=premiacionHTML(s);
     const cambio=turnoPintado!==s.turnoId;
     if(cambio||s.dice||!s.puedeTexto)cancelarMicro();
     turnoPintado=s.turnoId;
@@ -3634,6 +3784,18 @@ function iniciarMovil(rol, codigoIni){
   const ajustes=document.createElement('dialog');
   ajustes.id='panel-ajustes'; document.body.append(ajustes);
   const botonAjustes='<button class="configurar" type="button">⚙ Ajustes</button>';
+  let rapidoCond=rol==='conductor'&&store.get('cn-rapido')==='1';
+  const barraMando=()=>'<div class="barra-mando">'+botonAjustes+'<button type="button" id="rapido-cond" aria-pressed="'+rapidoCond+'">'+(rapidoCond?'Vista completa':'⚡ Control rápido')+'</button></div>';
+  function configurarMandoRapido(){
+    mw.classList.toggle('mando-rapido',rapidoCond);
+    mw.dataset.fase=S.fase;
+    const b=$('#rapido-cond');if(b)b.onclick=()=>{
+      rapidoCond=!rapidoCond;store.set('cn-rapido',rapidoCond?'1':'0');pintarCond();
+    };
+  }
+  function controlesFinales(s){
+    return '<button class="btn oro" data-a="final" '+(s.dr?.restante!=null?'disabled':'')+'>🏆 '+(s.final?'Ocultar premiación':'Mostrar premiación')+'</button><button class="btn verde" data-a="revancha" '+(s.dr?.restante!=null?'disabled':'')+'>↻ Revancha</button>';
+  }
   function pedir(m){if(!enviar(m))alert('No hay conexión con la TV. Intenta de nuevo.')}
   mw.addEventListener('click',e=>{if(e.target.closest('.configurar'))abrirAjustes()});
   function abrirAjustes(){
@@ -3712,6 +3874,7 @@ function iniciarMovil(rol, codigoIni){
           <button class="btn verde" data-a="siguiente" ${s.siguiente?'':'disabled'}>▶ Empezar pregunta</button>
           <button class="btn gris" data-a="mezclar" aria-pressed="${!!s.mezcla}">Mezclar preguntas · ${s.mezcla?'Sí':'No'}</button>`;
         if(s.presencial)botones='<button class="btn oro" id="c-roster">Registrar / editar familias</button>'+s.famsC.map((l,e)=>'<div class="tarjeta grupo-m equipo-'+e+'"><strong>'+fam(e)+'</strong><small>'+ (l.map(j=>(j.lider?'👑 ':'')+esc(j.n)).join(' · ')||'Sin integrantes registrados')+'</small></div>').join('')+'<button class="btn verde" data-a="siguiente" '+(s.siguiente?'':'disabled')+'>▶ Empezar pregunta</button><button class="btn gris" data-a="mezclar">Mezclar preguntas · '+(s.mezcla?'Sí':'No')+'</button>';
+        botones='<button class="btn oro" data-a="'+(s.intro?'saltarPresentacion':'presentarFamilias')+'">'+(s.intro?'Saltar presentación':'🎉 Presentar familias')+'</button>'+botones;
         break;
       case 'enf': fase = `1️⃣ CARA A CARA — lee la pregunta en voz alta. Pasan <b>${esc(s.reps[0]||fam(0))}</b> y <b>${esc(s.reps[1]||fam(1))}</b>. ${s.presencial?'Pide que levanten la mano.':'Espera a que alguien presione el botón.'}`;
         botones = `<div class="sub">${s.presencial?'¿Quién levantó la mano primero?':'¿No tienen celular? Marca qué familia presionó primero:'}</div><div class="fila-btn"><button class="btn" data-a="buzzManual" data-eq="0">${s.presencial?esc(s.reps[0]||s.equipos[0].nombre):fam(0)}</button><button class="btn verde" data-a="buzzManual" data-eq="1">${s.presencial?esc(s.reps[1]||s.equipos[1].nombre):fam(1)}</button></div>`; break;
@@ -3720,7 +3883,7 @@ function iniciarMovil(rol, codigoIni){
         botones = `<div class="fila-btn"><button class="btn verde" data-a="decidir" data-jugar="1">▶ Juegan</button><button class="btn gris" data-a="decidir" data-jugar="0">↪ Pasan</button></div>`; break;
       case 'juego': fase = `🎤 ¿Qué contestó <b>${s.quien ? esc(s.quien.nombre) : fam(s.turno)}</b> (${fam(s.turno)})?<br><span style="font-weight:700;font-size:14px">Taches: ${'✕'.repeat(s.taches)||'ninguno'} (${s.taches}/${s.limite}). ${s.subita?'Un fallo abre el robo.':'Al tercero, la otra familia roba.'}</span>`; break;
       case 'robo': fase = `🦹 ROBO: ¿qué contestó <b>${s.quien ? esc(s.quien.nombre) : fam(1-s.turno)}</b> (${fam(1-s.turno)})?<br><span style="font-weight:700;font-size:14px">Si está en el tablero se llevan los ${s.banco} puntos; si no, se los queda ${fam(s.turno)}.</span>`; break;
-      case 'fin': fase = s.campeon!==null ? `🏆 ${fam(s.campeon)} ganó ${s.subita?'en muerte súbita':'con '+s.equipos[s.campeon].pts+' puntos'}. ¡Vamos al Dinero Rápido!` : `⭐ ${fam(s.ganoRonda)} se llevó ${s.banco} puntos. Puedes voltear las que faltaron.`;
+      case 'fin': fase = s.campeon!==null ? `🏆 ${fam(s.campeon)} ganó ${s.subita?'en muerte súbita':'con '+s.equipos[s.campeon].pts+' puntos'}. ${s.dr?.completos?.every(Boolean)?'Dinero Rápido terminado.':'¡Vamos al Dinero Rápido!'}` : `⭐ ${fam(s.ganoRonda)} se llevó ${s.banco} puntos. Puedes voltear las que faltaron.`;
         botones = `<button class="btn oro" data-a="mostrarResto">👀 Mostrar respuestas que faltaron</button>
           ${s.espera?`<div class="preparados ${s.espera.todos?'completo':''}">
           ${s.espera.total?s.espera.listos+' de '+s.espera.total+' listos':s.presencial?'Confirma que las familias estén listas':'Sin celulares conectados'}
@@ -3728,34 +3891,39 @@ function iniciarMovil(rol, codigoIni){
           ${s.presencial?'<button class="btn verde" data-a="listosManual">Todos listos</button>':''}<button class="btn gris" data-a="preguntarListos">Repetir anuncio</button></div>`:''}
           ${s.campeon!==null?'':s.siguiente?`<button class="btn verde" data-a="siguiente">▶ ${s.definicion?'Muerte súbita':'Siguiente pregunta'}</button>`:'<div class="sub">Elige otra categoría para continuar.</div>'}
           <button class="btn ${s.campeon!==null?'':'gris'}" id="ir-dr" ${s.campeon===null?'hidden':''}>${s.dr?'Retomar':'Ir al'} Dinero Rápido</button>
-          <button class="btn gris" data-a="final" ${s.campeon===null?'hidden':''}>🏆 ${s.final?'Quitar':'Mostrar'} pantalla de campeones</button>`; break;
+          ${s.campeon!==null?controlesFinales(s):''}`; break;
       case 'dr': return pintarCondDR();
     }
     const enJuego = ['enf','enf_resp','decide','juego','robo','fin'].includes(s.fase);
     const califica = ['enf_resp','juego','robo'].includes(s.fase);
     const accionArriba=['enf','decide','fin'].includes(s.fase);
+    if(rapidoCond&&califica){
+      const eq=s.fase==='enf_resp'?s.enfContesta:s.fase==='robo'?1-s.turno:s.turno;
+      fase=(s.fase==='robo'?'ROBO · ':'Turno de ')+'<b>'+esc(s.quien?.nombre||s.equipos[eq]?.nombre)+'</b> · '+s.taches+'/'+s.limite+' taches · '+s.banco+' pts';
+    }
     const resp = enJuego ? s.respuestas.map((r,i)=>`<button class="${s.revel[i]?'rev':''} ${s.sug===i&&!s.revel[i]?'sug':''}" data-rev="${i}" ${s.revel[i]||(!califica&&s.fase!=='fin')?'disabled':''}><span class="n">${i+1}</span><span class="tx">${esc(r.txt)}</span><span class="pt">${r.pts}${s.mult>1?' ×'+s.mult:''}</span></button>`).join('') : '';
     const abiertos=[...mw.querySelectorAll('details[open]>summary')].map(x=>x.textContent);
     mw.innerHTML = `
-      <div class="barra">${botonAjustes}<span>${s.presencial?'Presentador privado':'Sala'} ${esc(codigo)}</span><span class="estado-con" id="ec"></span></div>
+      <div class="barra">${barraMando()}<span>${s.presencial?'Presentador privado':'Sala'} ${esc(codigo)}</span><span class="estado-con" id="ec"></span></div>
       <div class="marcador"><div class="a">${fam(0)}<b>${s.equipos[0].pts}</b></div><div class="b">${fam(1)}<b>${s.equipos[1].pts}</b></div></div>
       ${s.qi>=0 && s.fase!=='lobby' ? preguntaMovil(s) : ''}
       <div class="c-fase">${califica&&s.dice?(s.fase==='robo'?'Robo · Una oportunidad':'Revisa la respuesta') : fase}</div>
       ${s.dice && califica ? `<div class="c-dice" role="status"><small>${esc(s.dice.nombre)} · ${fam(s.dice.eq)}</small><strong>${esc(s.dice.texto)}</strong>${s.sug>=0?`<span>${esc(s.motivo)}</span>${!s.revel[s.sug]?'<button type="button" id="aceptar-sugerencia">Revelar #'+(s.sug+1)+' · '+esc(s.respuestas[s.sug].txt)+'</button>':''}`:''}${s.presencial?'<div class="c-editar-texto"><button type="button" id="capturar-pres">✎ Editar texto</button><button type="button" id="retirar-pres">Quitar texto</button></div>':''}</div>` : ''}
-      ${s.deshacer?`<button class="volver" data-a="deshacer">↶ Deshacer ${esc(s.deshacer)}</button>`:''}
+      ${s.deshacer&&!(rapidoCond&&califica)?`<button class="volver" data-a="deshacer">↶ Deshacer ${esc(s.deshacer)}</button>`:''}
       ${['lobby','fin'].includes(s.fase)?`<button id="c-temas" class="btn oro">Categorías · ${esc(resumenTemas(s.temas))}</button>`:''}
       ${accionArriba?botones:''}
-      ${califica&&s.presencial&&!s.dice?`<div class="c-captura"><p><b>¿Ya respondió?</b>Captura lo que dijo o elige directamente una respuesta.</p><button class="btn oro" id="capturar-pres">🎙 Registrar</button></div>`:''}
+      ${califica&&s.presencial&&!s.dice&&!rapidoCond?`<div class="c-captura"><p><b>¿Ya respondió?</b>Captura lo que dijo o elige directamente una respuesta.</p><button class="btn oro" id="capturar-pres">🎙 Registrar</button></div>`:''}
       ${califica ? `<div class="c-resp">${resp}</div>
         <div class="pie-mando">
+        ${rapidoCond?'<div class="fila-btn">'+(s.presencial&&!s.dice?'<button class="btn oro" id="capturar-pres">🎙 Registrar</button>':'')+(s.deshacer?'<button class="btn gris" data-a="deshacer">↶ Deshacer</button>':'')+'</div>':''}
         <button class="btn" data-a="tache">✕ No está en el tablero</button>
         <div class="fila-btn"><button class="btn gris" id="segundos" data-a="cuenta" ${s.dice?'disabled':''}>Contar</button>${s.cuenta?'<button class="btn gris" data-a="detener">'+(s.presencial?'Ya respondió':'Detener')+'</button>':''}<button class="btn gris" data-a="leer">Leer pregunta</button></div></div>`
       : enJuego ? `<div class="c-sec">${s.fase==='fin'?'Toca para voltear las que faltaron':'Respuestas (solo tú las ves)'}</div><div class="c-resp">${resp}</div>
         ${s.fase==='enf' ? `<button class="btn gris" data-a="leer">🗣️ Leer pregunta</button>` : ''}` : ''}
       ${accionArriba?'':botones}
-      ${['juego','robo'].includes(s.fase) ? `<details class="tarjeta"><summary class="sub">Corregir: dar los puntos en juego a…</summary><div class="fila-btn"><button class="btn gris" data-a="darBanco" data-eq="0">${fam(0)}</button><button class="btn gris" data-a="darBanco" data-eq="1">${fam(1)}</button></div></details>` : ''}
-      ${['enf','enf_resp'].includes(s.fase) ? `<details class="tarjeta"><summary class="sub">Corregir: dar el control a…</summary><div class="fila-btn"><button class="btn gris" data-a="control" data-eq="0">${fam(0)}</button><button class="btn gris" data-a="control" data-eq="1">${fam(1)}</button></div></details>` : ''}
-      <details class="tarjeta" ${s.campeon!==null?'hidden':''}><summary class="sub">Ajustar marcador / cambiar pregunta</summary>
+      ${!rapidoCond&&['juego','robo'].includes(s.fase) ? `<details class="tarjeta"><summary class="sub">Corregir: dar los puntos en juego a…</summary><div class="fila-btn"><button class="btn gris" data-a="darBanco" data-eq="0">${fam(0)}</button><button class="btn gris" data-a="darBanco" data-eq="1">${fam(1)}</button></div></details>` : ''}
+      ${!rapidoCond&&['enf','enf_resp'].includes(s.fase) ? `<details class="tarjeta"><summary class="sub">Corregir: dar el control a…</summary><div class="fila-btn"><button class="btn gris" data-a="control" data-eq="0">${fam(0)}</button><button class="btn gris" data-a="control" data-eq="1">${fam(1)}</button></div></details>` : ''}
+      <details class="tarjeta" ${s.campeon!==null||rapidoCond?'hidden':''}><summary class="sub">Ajustar marcador / cambiar pregunta</summary>
         ${[0,1].map(e=>`<div class="ajuste"><span>${fam(e)}</span><button data-aj="${e}" data-n="-10">−10</button><button data-aj="${e}" data-n="-1">−1</button><button data-aj="${e}" data-n="10">+10</button></div>`).join('')}
         <button class="btn gris" id="saltar">⏭ Saltar a otra pregunta</button>
         ${s.presencial&&s.fase!=='fin'?'':'<button class="btn gris" data-a="lobby">'+(s.verQR?'✕ Quitar el QR de la pantalla':s.fase==='fin'?'👥 Volver a la sala de espera':'👥 Mostrar el QR (la ronda no se pierde)')+'</button>'}
@@ -3763,7 +3931,7 @@ function iniciarMovil(rol, codigoIni){
       `;
     mw.querySelectorAll('details').forEach(d=>{if(abiertos.includes(d.querySelector('summary')?.textContent))d.open=true});
     con(conTxt, conMal);
-    marcarTurno(s);
+    marcarTurno(s);configurarMandoRapido();
     if(s.presencial){
       if(s.fase==='lobby')actualizarRegistro(s);else if(registroPres?.d.open)registroPres.d.close();
       if($('#c-roster'))$('#c-roster').onclick=()=>abrirRegistro(s,m=>acc(m.a,m),fotoConductor,()=>!!clavePrivada,soloLocal?k=>{try{return JSON.parse(store.get('tv:'+codigo+':fotos')||'{}')[k]}catch{return null}}:null);
@@ -3778,7 +3946,7 @@ function iniciarMovil(rol, codigoIni){
       mw.querySelector('.c-fase').textContent=s.salida===4?'Cara a cara · Escuchen la pregunta':'Prepárense · '+s.salida;
     }
     if (califica || s.fase==='fin') mw.querySelectorAll('[data-rev]').forEach(b => b.onclick = () => acc('revelar', {i:+b.dataset.rev}));
-    mw.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { const x={}; if (b.dataset.eq) x.eq=+b.dataset.eq; if (b.dataset.jugar) x.jugar=b.dataset.jugar==='1'; acc(b.dataset.a, x); });
+    mw.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { const x={}; if (b.dataset.eq) x.eq=+b.dataset.eq; if (b.dataset.jugar) x.jugar=b.dataset.jugar==='1'; if(b.dataset.a==='revancha'&&!confirm(revanchaMensaje(s)))return;acc(b.dataset.a, x); });
     mw.querySelectorAll('[data-aj]').forEach(b => b.onclick = () => acc('ajustar', {eq:+b.dataset.aj, n:+b.dataset.n}));
     mw.querySelectorAll('[data-lid]').forEach(b => b.onclick = () => acc('hacerLider', {pid:b.dataset.lid}));
     mw.querySelectorAll('[data-cf]').forEach(b => b.onclick = () => acc('cambiarFam', {pid:b.dataset.cf}));
@@ -3813,7 +3981,7 @@ function iniciarMovil(rol, codigoIni){
         <div class="acc">${c===1?`<button data-rep="${k}">🔁 Repetida</button>`:''}<button data-dv="${k}" ${mio&&!mio.vis&&d.restante==null?'':'disabled style="opacity:.4"'}>${mio&&mio.vis?'✓ En pantalla':'📺 Revelar'}</button></div></div>`;
     }).join('');
     mw.innerHTML = `
-      ${botonAjustes}<div><span class="chip" style="background:var(--oro);color:var(--noche)">🎤 Dinero Rápido · total ${d.total}/${d.meta}</span></div>
+      ${barraMando()}<div><span class="chip" style="background:var(--oro);color:var(--noche)">🎤 Dinero Rápido · total ${d.total}/${d.meta}</span></div>
       <div class="tabs"><button class="${j===1?'sel':''}" data-dj="1" ${d.restante!=null?'disabled':''}>${esc(d.nombres[0])}</button><button class="${j===2?'sel':''}" data-dj="2" ${d.restante!=null?'disabled':''}>${esc(d.nombres[1])}</button></div>
       <div class="c-fase">${d.completos?.every(Boolean)?(d.gano?'¡Meta alcanzada! La familia ganó Dinero Rápido.':'Ronda final terminada · '+d.total+' de '+d.meta+' puntos.'):d.completos?.[j-1]?'Respuestas reveladas. Continúa con el siguiente finalista.':j===1 ? `1) Saca a ${esc(d.nombres[1])} del cuarto. 2) Inicia el tiempo (${s.dr.durac}s) y lee las 5 preguntas rápido. 3) Toca la respuesta que más se parezca a lo que dijo. 4) Revela una por una.`
         : `Las respuestas de ${esc(d.nombres[0])} están tapadas en la pantalla. Inicia el tiempo (${s.dr.durac}s). Si repite una respuesta, toca “Repetida” para que diga otra.`}</div>
@@ -3821,10 +3989,11 @@ function iniciarMovil(rol, codigoIni){
       ${preguntas}
       <button class="btn gris" data-a2="dr_tapar">${d.tapar1?'👀 Destapar':'🙈 Tapar'} respuestas de ${esc(d.nombres[0])}</button>
       <button class="btn gris" data-a2="dr_revtodo" ${d.restante!=null?'disabled':''}>📺 Revelar todas las de ${esc(d.nombres[j-1])}</button>
-      <button class="btn oro" data-a2="final">🏆 ${s.final?'Quitar':'Mostrar'} pantalla de campeones</button>
+      ${controlesFinales(s)}
       <button class="btn gris" data-a2="dr_salir">↩ Salir del Dinero Rápido</button>
       <div class="estado-con" id="ec"></div>`;
-    con(conTxt, conMal);
+    con(conTxt, conMal);configurarMandoRapido();
+    mw.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(b.dataset.a==='revancha'&&!confirm(revanchaMensaje(s)))return;acc(b.dataset.a)});
     mw.querySelectorAll('[data-dj]').forEach(b => b.onclick = () => acc('dr_jugador', {j:+b.dataset.dj}));
     $('#dr-t').onclick = () => acc('dr_tiempo');
     mw.querySelectorAll('[data-dq]').forEach(b => b.onclick = () => {
