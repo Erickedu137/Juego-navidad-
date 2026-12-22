@@ -952,6 +952,69 @@ body{--eq0-fondo:#97203e;--eq0-sombra:#490f28;--eq0-borde:#cc5267;--eq1-fondo:#0
 .registro-finalistas input{font-size:17px;background:#fff8ea;color:#152b40;border:0;border-radius:10px;padding:12px}
 @media(max-width:600px){#pres-grupos{grid-template-columns:1fr}.registro-pres{padding:12px}.foto-duelo{transform:none}.foto-duelo .pres-avatar{width:88px;height:88px}}
 @media(max-height:650px){#inicio h1{width:min(84vw,55vh,600px)}}
+/* Panel vertical de concurso: identidad navideña propia, filas y taches integrados. */
+#marco-tablero{min-width:0;min-height:0;flex:1;display:flex;flex-direction:column;gap:clamp(6px,1.1vh,13px)}
+#marco-tablero>#encuentro{min-width:0;flex:1}
+#tv #tablero{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;grid-auto-rows:minmax(0,1fr);gap:clamp(3px,.6vh,7px);padding:clamp(9px,1.4vh,16px) 1vw;flex:1;min-height:0}
+#tv #tablero:before,#tv #tablero:after{height:clamp(3px,.65vh,6px);top:2px;background-size:clamp(12px,2.5vh,26px) 100%}
+#tv #tablero:after{top:auto;bottom:2px}
+#tablero .casilla{container-type:size;min-width:0;min-height:0}
+#tv #tablero .casilla .cara{display:grid;grid-template-columns:clamp(40px,6.8vw,95px) minmax(0,1fr) clamp(62px,8.8vw,135px);align-items:stretch;gap:0;padding:0;border-radius:clamp(5px,1.1vh,13px);overflow:hidden}
+#tv #tablero .casilla .frente:before,#tv #tablero .casilla .frente:after{display:none}
+#tv #tablero .casilla .frente{background:linear-gradient(100deg,#12365b,#194e75 52%,#0e294b);border:1px solid #5085ae;box-shadow:inset 0 1px #fff2,inset 0 -3px #00152b55}
+#tv #tablero .casilla .frente .cas-rango{background:linear-gradient(135deg,#ffe79e,#dfa73a);color:#32200d;box-shadow:inset -2px 0 #b5782c,0 0 14px #ffce4f55}
+#tv #tablero .casilla .cas-rango{display:grid;place-items:center;align-self:stretch;font-size:clamp(14px,2.9vh,32px);font-size:clamp(11px,min(61cqh,3.3vh),34px);font-weight:1000;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#tv #tablero .casilla .cas-rango span{display:inline;min-width:0;font-size:inherit;color:inherit;background:none;box-shadow:none}
+#tv #tablero .casilla .cas-texto{display:flex;align-items:center;padding:0 .9vw;text-align:left;min-width:0;font-weight:1000;line-height:1.05;font-size:clamp(14px,2.9vh,35px);font-size:clamp(11px,min(58cqh,3.8vh),38px);overflow-wrap:anywhere}
+#tv #tablero .casilla .frente .cas-texto{justify-content:center}
+#tv #tablero .casilla .frente .cas-texto:after{content:'';width:74%;height:1px;background:linear-gradient(90deg,transparent,#91c2e249,transparent)}
+#tv #tablero .casilla .cas-puntos{font-size:clamp(15px,3.3vh,36px);font-size:clamp(12px,min(65cqh,4vh),42px);font-weight:1000;display:grid;place-items:center;border-radius:0;margin:0;min-width:0;padding:0;line-height:1;font-variant-numeric:tabular-nums}
+#tv #tablero .casilla .frente .cas-puntos{color:#b7d5e9;background:#06192c9c;border-left:1px solid #6e9ab354;font-size:clamp(14px,2.5vh,28px)}
+#tv #tablero .casilla .atras{background:linear-gradient(95deg,#fff6dc,#ffefc6);color:#10213a;border:1px solid #ffdb87}
+#tv #tablero .casilla .atras .cas-rango{color:#3d230c;background:#edc16c}
+#tv #tablero .casilla .atras .cas-puntos{background:linear-gradient(135deg,#b52442,#78122e);color:white;border-left:1px solid #d65b6e}
+#tv #tablero .casilla.popular .atras{background:linear-gradient(95deg,#ffe9a3,#ffd16f);box-shadow:0 0 12px #ffc54650}
+#tv #tablero .casilla.popular .atras .cas-rango{background:#ffc34d;color:#452609}
+#tv #tablero .casilla.vacia .frente .cas-rango,#tv #tablero .casilla.vacia .frente .cas-puntos{visibility:hidden}
+#tv #tablero .casilla.vacia .frente .cas-texto:after{content:none}
+/* Tres indicadores fijos, sin cubrir las respuestas al fallar. */
+.taches-panel{display:flex;flex:none;align-items:center;justify-content:center;gap:clamp(8px,1.6vw,22px);border-radius:clamp(10px,1.5vh,17px);padding:5px 10px;background:linear-gradient(100deg,#0b2037,#16344b,#0b2037);border:1px solid #8c744c;box-shadow:inset 0 1px #ffe39c33,0 4px 12px #0003}
+.taches-panel .tach-label{display:flex;flex-direction:column;align-items:flex-end;min-width:0;max-width:40%;line-height:1.1;text-align:right}
+.tach-label b{font-size:clamp(12px,1.7vh,18px);text-transform:uppercase;letter-spacing:.08em;color:#ffdb8a}
+.tach-label small{font-size:clamp(12px,1.6vh,18px);color:#edf1f5;margin-top:3px}
+.tach-cajas{display:flex;gap:clamp(6px,1vw,12px);flex:none}
+.tach-caja{display:grid;place-items:center;background:linear-gradient(135deg,#0a192b,#071323);width:clamp(38px,7vh,82px);height:clamp(38px,7vh,82px);border:2px solid #7b6849;box-shadow:inset 0 0 0 2px #1d3044;border-radius:clamp(6px,1vh,11px);font-family:Arial,sans-serif;font-weight:900;font-size:clamp(31px,5.9vh,70px);line-height:1;color:#fef1d5}
+.tach-caja.apagada{opacity:.32}
+.tach-caja.encendida{background:radial-gradient(ellipse at center,#c32743,#750e28);color:#fff1d8;border-color:#ff927f;box-shadow:inset 0 0 0 2px #f74a5b55,0 0 14px #ff365966;text-shadow:0 2px #4b0617}
+.tach-caja.golpe{animation:golpe-casilla .48s ease-out}
+@keyframes golpe-casilla{0%{transform:scale(.78);filter:brightness(2)}55%{transform:scale(1.07);filter:brightness(1.35)}100%{transform:none;filter:none}}
+.taches-panel.riesgo-taches{border-color:#ffd270;background:linear-gradient(110deg,#221c24,#584020,#211c2a)}
+.taches-panel.robo-taches{border-color:#ee6176;background:linear-gradient(115deg,#4c0b22,#72102f,#24152a)}
+.taches-panel.robo-taches .tach-label b{color:#ffe3a1}
+.visor .publicas.panel-vertical{grid-template-columns:minmax(0,1fr);gap:5px;max-width:min(100%,1000px);width:100%;align-self:center}
+.visor .publicas.panel-vertical>div{display:grid;grid-template-columns:55px minmax(0,1fr) 70px;min-height:44px;text-align:left;padding:0;overflow:hidden}
+.visor .publicas.panel-vertical>div small{display:grid;place-items:center;align-self:stretch;padding:6px;background:#f0c46c;color:#34230f;font-weight:1000}
+.visor .publicas.panel-vertical>div span{padding:6px 5px;overflow-wrap:anywhere}
+.visor .publicas.panel-vertical>div b{display:grid;place-items:center;align-self:stretch;background:#10243b;color:#fffbdc}
+.visor .publicas.panel-vertical>div.vista b{background:#981934;color:white}
+.visor .taches-panel{max-width:min(100%,1000px);width:100%;align-self:center}
+@media(max-width:1000px) and (min-width:761px){#marco-tablero{gap:6px}#tv #tablero{padding:9px 10px}}
+@media(max-width:760px){
+ #marco-tablero{flex:none;gap:9px}
+ #tv #tablero{grid-auto-rows:52px;gap:6px;padding:10px;flex:none;grid-template-rows:none!important}
+ #tv #tablero .casilla .cara{grid-template-columns:42px minmax(0,1fr) 56px}
+ #tv #tablero .casilla .cas-texto{padding:0 9px;font-size:clamp(16px,4.1vw,22px)}
+ #tv #tablero .casilla .cas-rango,#tv #tablero .casilla .cas-puntos{font-size:23px}
+ .taches-panel{padding:9px 7px;gap:9px}
+ .tach-caja{width:43px;height:43px;font-size:36px}
+ .tach-label b,.tach-label small{font-size:12px}
+}
+@media(max-height:550px) and (min-width:761px){
+ #tv{height:auto;min-height:100vh}
+ #zona-juego,#marco-tablero{flex:none}
+ #tv #tablero{grid-template-rows:none!important;grid-auto-rows:44px;flex:none}
+}
+@media(prefers-reduced-motion:reduce){.tach-caja.golpe{animation:none}}
 </style>
 </head>
 <body>
@@ -1011,7 +1074,7 @@ body{--eq0-fondo:#97203e;--eq0-sombra:#490f28;--eq0-borde:#cc5267;--eq1-fondo:#0
   <div id="respuesta-tv" class="oculto" aria-live="polite"></div>
   <div id="zona-juego">
     <aside id="turno-pres" class="oculto" aria-live="polite" aria-atomic="true"></aside>
-    <div id="encuentro" class="oculto"></div><div class="tablero" id="tablero"></div>
+    <div id="marco-tablero"><div id="encuentro" class="oculto"></div><div class="tablero" id="tablero"></div><div id="taches-tablero" class="taches-panel" aria-live="polite"></div></div>
     <div class="dr oculto" id="dr-tv"></div>
   </div>
   <div class="tv-bottom"><div id="cuenta" class="oculto"><span></span></div>
@@ -1064,9 +1127,18 @@ function caraACara(s){
  const lado=i=>'<div class="lado"><small>'+esc(s.equipos[i].nombre)+'</small><strong>'+esc(s.reps[i]||('Equipo '+(i?'B':'A')))+'</strong></div>';
  return '<div class="duelo">'+lado(0)+'<div class="pulso '+(!s.salida?'ya':'')+'">'+(s.salida===4?'VS':s.salida||'¡YA!')+'</div>'+lado(1)+'</div>';
 }
+function htmlTaches(s){
+  const max=s.limite===1?1:3,cantidad=Math.max(0,Math.min(max,s.taches||0));
+  const evento=s.tacheVisual&&s.tacheVisual.qi===s.qi?s.tacheVisual:null;
+  const cara=evento?.tipo==='cara'&&cantidad===0;
+  const visibles=cara?1:cantidad;
+  const etiqueta=cara?'Cara a cara':evento?.tipo==='robo'?'Robo fallido':s.fase==='robo'?'¡Robo de puntos!':s.subita?'Muerte súbita':'Taches de ronda';
+  const nota=cara?'Respuesta incorrecta':evento?.tipo==='robo'?'No acertaron':s.fase==='robo'?'Otra familia responde':cantidad+' de '+max;
+  return '<div class="tach-label"><b>'+etiqueta+'</b><small>'+nota+'</small></div><div class="tach-cajas" role="img" aria-label="'+(cara?'Respuesta incorrecta en cara a cara':cantidad+' de '+max+' taches')+'">'+[0,1,2].map(i=>'<div class="tach-caja '+(i>=max?'apagada ':'')+(i<visibles?'encendida ':'')+(evento&&i===visibles-1?'golpe':'')+'" aria-hidden="true">'+(i<visibles?'✕':'')+'</div>').join('')+'</div>';
+}
 function momento(s){
  const robo=s.fase==='robo', equipo=esc(s.equipos[1-s.turno].nombre);
- return '<div class="aviso '+(robo?'robar':'')+'"><b>'+(robo?'¡Turno de robo!':'✕ ✕ &nbsp; Dos taches')+'</b><span>'+equipo+(robo?' tiene una oportunidad para robar ':' puede robar si hay otro fallo · ')+s.banco+' puntos</span></div>';
+ return '<div class="aviso '+(robo?'robar':'')+'"><b>'+(robo?'¡Turno de robo!':'Dos taches')+'</b><span>'+equipo+(robo?' tiene una oportunidad para robar ':' puede robar si hay otro fallo · ')+s.banco+' puntos</span></div>';
 }
 function victoria(s){
  const e=s.equipos[s.campeon];
@@ -1559,7 +1631,7 @@ function iniciarTV(solicitada,presencial=false){
   function enviarVisor(c){
     if(!c.open){visores.delete(c);return}
     const s=publico();
-    s.final=G.final;s.msCuenta=Math.max(0,(G.cuenta||0)-Date.now());
+    s.final=G.final;s.msCuenta=Math.max(0,(G.cuenta||0)-Date.now());s.tacheVisual=golpeVisual?.qi===G.qi?golpeVisual:null;
     
     try{c.send(s)}catch{}
   }
@@ -1604,7 +1676,7 @@ function iniciarTV(solicitada,presencial=false){
       G.quien=liderOAlguien(1-G.turno);ideas.clear();revision++;
     }
   }
-  let idTurno=azar();
+  let idTurno=azar(), golpeVisual=null;
   const enRespuesta=()=>['enf_resp','juego','robo'].includes(G.fase)&&!G.final;
   function contar(nuevo=true,forzado=false){
     if(!enRespuesta()||G.dice)return;
@@ -1986,9 +2058,20 @@ function iniciarTV(solicitada,presencial=false){
       G.rot[eq]++;
     });
   }
+  function pintarTachesTV(p=publico()){
+    const el=$('#taches-tablero'),evento=golpeVisual?.qi===p.qi?golpeVisual:null;
+    const marca=JSON.stringify([p.qi,p.fase,p.subita,p.taches,evento?.id]);
+    if(el.dataset.marca===marca)return;el.dataset.marca=marca;
+    el.classList.toggle('riesgo-taches',p.fase==='juego'&&p.taches===2);
+    el.classList.toggle('robo-taches',p.fase==='robo');
+    el.innerHTML=htmlTaches({...p,tacheVisual:evento});
+  }
   function mostrarTaches(n){
-    const t=$('#taches'); t.innerHTML = Array.from({length:n},()=>'<span>✕</span>').join('');
-    clearTimeout(mostrarTaches.t); mostrarTaches.t = setTimeout(()=>t.innerHTML='',1400);
+    const t=$('#taches');clearTimeout(mostrarTaches.t);t.innerHTML='';golpeVisual=null;
+    if(!n){pintarTachesTV();return}
+    if(G.fase==='dr'){t.innerHTML='<span>✕</span>';mostrarTaches.t=setTimeout(()=>t.innerHTML='',1400);return}
+    const ev=golpeVisual={id:azar(),qi:G.qi,tipo:G.fase==='enf_resp'?'cara':G.fase==='robo'?'robo':'ronda'};
+    mostrarTaches.t=setTimeout(()=>{if(golpeVisual!==ev)return;golpeVisual=null;pintarTachesTV();visores.forEach(enviarVisor)},1400);
   }
   function premiar(eq){
     G.equipos[eq].pts += G.banco; G.ganoRonda = eq; G.fase='fin'; G.dice=null; G.cuenta=null; G.quien=null;
@@ -2298,7 +2381,7 @@ function iniciarTV(solicitada,presencial=false){
       f.classList.toggle('ganadora',G.fase==='fin' && G.ganoRonda===eq);
       const activo = (G.fase==='juego' && G.turno===eq) || (G.fase==='robo' && G.turno===1-eq) || (G.fase==='decide' && G.control===eq) || (G.fase==='enf_resp' && G.enf && G.enf.contesta===eq);
       f.classList.toggle('turno', !!activo);
-      f.querySelector('.ft').textContent = (G.turno===eq && (G.fase==='juego'||G.fase==='robo')) ? '✕'.repeat(G.taches) : '';
+      f.querySelector('.ft').textContent = '';
     });
     $('#bv').textContent = G.fase==='dr' ? drTotal() : G.banco;
     const escenario=$('#tv');
@@ -2324,11 +2407,11 @@ function iniciarTV(solicitada,presencial=false){
       const marca=JSON.stringify([P.duelo,P.reps,P.equipos,P.salida]);
       if(vista.dataset.marca!==marca){vista.innerHTML=caraACara(P);vista.dataset.marca=marca}
     }
-    $('#tablero').classList.toggle('oculto', enDR||dueloVisible); $('#dr-tv').classList.toggle('oculto', !enDR);
+    $('#tablero').classList.toggle('oculto', enDR||dueloVisible);$('#marco-tablero').classList.toggle('oculto',enDR); $('#dr-tv').classList.toggle('oculto', !enDR);
     if (enDR) { $('#preg').innerHTML = '<small>Ronda final</small>💰 Dinero Rápido'; pintarDR(); }
     else {
       $('#preg').innerHTML = G.qi>=0 ? `<small>${esc(P.categoria)} · ${tituloRonda()}</small>${esc(P.pregunta)}` : '<small>100 personas dijeron…</small>¡Bienvenidos!';
-      const n = P.n, filas = Math.max(1, Math.ceil(Math.max(n,1)/2)), tot = filas*2;
+      const n=P.n,filas=Math.max(1,n),tot=filas;
       const tb=$('#tablero');
       const clave=JSON.stringify([G.qi,P.revel,n]);
       if(tb.dataset.clave!==clave){
@@ -2337,9 +2420,9 @@ function iniciarTV(solicitada,presencial=false){
       let h=''; for (let i=0;i<tot;i++) {
         const r = P.revel[i]; const existe = i<n;
         const nueva=r && previo && previo[0]===G.qi && !previo[1][i];
-        h += `<div class="casilla ${r?.top?'popular':''} ${nueva?'nueva':''} ${r?'rev':''} ${existe?'':'vacia'}"><div class="in" style="animation-delay:${nueva?orden++*100:0}ms"><div class="cara frente"><span>${i+1}</span></div><div class="cara atras">${r?`<span><small class="rango">${r.top?'★ ':''}#${i+1}</small> ${esc(r.txt)}</span><b>${r.pts}</b>`:''}</div></div></div>`;
+        h += `<div class="casilla ${r?.top?'popular':''} ${nueva?'nueva':''} ${r?'rev':''} ${existe?'':'vacia'}"><div class="in" style="animation-delay:${nueva?orden++*100:0}ms"><div class="cara frente"><div class="cas-rango">${i+1}</div><div class="cas-texto"></div><div class="cas-puntos">—</div></div><div class="cara atras">${r?`<div class="cas-rango">${r.top?'★ ':''}${i+1}</div><div class="cas-texto">${esc(r.txt)}</div><b class="cas-puntos">${r.pts}</b>`:''}</div></div></div>`;
       }
-      tb.dataset.clave=clave; tb.style.gridTemplateRows = `repeat(${filas},1fr)`; tb.innerHTML = h;
+      tb.dataset.clave=clave; tb.style.gridTemplateRows = `repeat(${filas},minmax(0,1fr))`; tb.innerHTML = h;
       }
     }
 
@@ -2375,7 +2458,7 @@ function iniciarTV(solicitada,presencial=false){
     pintarCampeon();
     pintarFinal();
     pintarFotos();
-    pintarTurnoPres();
+    pintarTurnoPres();pintarTachesTV(P);
   }
 
   function pintarFinal(){
@@ -2955,7 +3038,7 @@ function iniciarMovil(rol, codigoIni){
     }
   }
   function filasPublicas(s){
-    return '<div class="publicas">'+s.revel.map((r,i)=>'<div class="'+(r?'vista':'')+'"><small>'+(r?.top?'★ ':'')+'#'+(i+1)+'</small>'+(r?'<span>'+esc(r.txt)+'</span><b>'+r.pts+'</b>':'')+'</div>').join('')+'</div>';
+    return '<div class="publicas panel-vertical">'+s.revel.map((r,i)=>'<div class="'+(r?'vista':'')+'"><small>'+(r?.top?'★ ':'')+'#'+(i+1)+'</small><span>'+(r?esc(r.txt):'')+'</span><b>'+(r?r.pts:'—')+'</b></div>').join('')+'</div>';
   }
   function verTablero(antes){
     const s=S,d=s.dr,fam=e=>esc(s.equipos[e].nombre);aplicarColores(s.equipos);
@@ -2973,11 +3056,12 @@ function iniciarMovil(rol, codigoIni){
     }else if(s.fase==='enf')pie=s.reps.map((n,i)=>esc(n||s.equipos[i].nombre)).join(' vs ')+' · '+(s.salida===4?'Prepárense':s.salida||'¡YA!');
     else if(s.fase==='decide')pie=fam(s.control)+' · ¿Juegan o pasan?';
     else if(s.fase==='fin')pie='🏆 '+fam(s.ganoRonda)+' gana '+s.banco+' puntos'+(s.espera?' · ¿Listos? '+s.espera.listos+'/'+s.espera.total:'');
-    else pie=(s.fase==='robo'?'¡Robo! ':'Contesta ')+esc(juega)+' '+('✕'.repeat(s.taches||0));
+    else pie=(s.fase==='robo'?'¡Robo! ':'Contesta ')+esc(juega);
     if(s.final&&s.campeon!=null){contenido=victoria(s);pie='Gracias por jugar'}
     else if(s.fase==='enf')contenido=caraACara(s);
     else if(s.fase==='fin'&&s.campeon!=null){titulo='¡Tenemos campeones!';contenido=victoria(s);pie='Sigue el Dinero Rápido'}
     else if(s.fase==='robo'||(s.fase==='juego'&&s.taches===2))contenido=momento(s)+contenido;
+    if(!s.final&&s.fase!=='lobby'&&s.fase!=='dr'&&!(s.fase==='fin'&&s.campeon!=null))contenido+='<div class="taches-panel '+(s.fase==='robo'?'robo-taches':s.fase==='juego'&&s.taches===2?'riesgo-taches':'')+'">'+htmlTaches(s)+'</div>';
     mw.innerHTML='<div class="cab"><b>Sala '+esc(codigo)+'</b><span id="ec"></span><b id="tiempo-remoto"></b><button class="configurar" id="audio-local">'+(vozLocal?'Silenciar':'Activar voz')+'</button></div>'+
     '<div class="marcador">'+s.equipos.map((e,i)=>'<div class="'+(i?'b':'a')+'">'+fam(i)+'<b>'+e.pts+'</b></div>').join('')+'</div>'+
     '<h2>'+titulo+'</h2>'+(s.dice&&['juego','robo','enf_resp'].includes(s.fase)?'<div class="riesgo">'+esc(s.dice.nombre)+' · '+esc(s.dice.texto)+'</div>':'')+
