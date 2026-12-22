@@ -1,0 +1,28 @@
+{
+  "rewrites": [
+    {
+      "source": "/sonidos/boton.mp3",
+      "destination": "https://www.myinstants.com/media/sounds/boton-10-mexicanos-digieron.mp3"
+    },
+    {
+      "source": "/sonidos/inicio.mp3",
+      "destination": "https://www.myinstants.com/media/sounds/vamos-a-jugar-100.mp3"
+    },
+    {
+      "source": "/sonidos/triunfo.mp3",
+      "destination": "https://www.myinstants.com/media/sounds/triunfo-100-mexicanos-dijeron.mp3"
+    },
+    {
+      "source": "/sonidos/correcto.mp3",
+      "destination": "https://www.myinstants.com/media/sounds/correcto-100-mexicanos-dijeron.mp3"
+    },
+    {
+      "source": "/sonidos/mejor.mp3",
+      "destination": "https://www.myinstants.com/media/sounds/correcto_AT9HIQH.mp3"
+    },
+    {
+      "source": "/sonidos/tache.mp3",
+      "destination": "https://www.myinstants.com/media/sounds/incorrecto-100-mexicanos-dijeron.mp3"
+    }
+  ]
+}
