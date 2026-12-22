@@ -1331,6 +1331,41 @@ body.tache-en-curso .tach-caja.golpe{animation:none;background:linear-gradient(1
 .sesiones-dialog select{color:#14263c;background:#fff6e2;font:inherit;padding:10px;border:0;border-radius:9px;width:100%}
 .sesiones-dialog input{font-size:16px}
 .sesiones-dialog .sesion-estado{font-size:13px;color:#ffe3a1;margin-top:6px}
+/* Inicio: configuración y colaboración */
+#inicio #config-inicio{background:linear-gradient(145deg,#224b62,#102d43);border:1px solid #80b7c9;box-shadow:0 3px #0b1d2b;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 24px;min-width:min(90vw,330px);border-radius:12px;color:#fff5d6;font-size:16px}
+#config-inicio small{color:#c4dce4;font-size:12px;font-weight:700}
+.centro-dialog,.aporte-pagina{color:#fff8e6;max-width:min(94vw,680px);width:100%;background:linear-gradient(160deg,#183d55,#102539);border:1px solid #6890a5;border-radius:20px;padding:19px;box-shadow:0 20px 60px #0008;max-height:92dvh;overflow:auto;text-align:left}
+.centro-dialog .centro-cab{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:13px}
+.centro-dialog h2,.aporte-pagina h1{color:#ffe09b;font-size:clamp(23px,4vw,29px);line-height:1.12}
+.centro-dialog h3{color:#ffdf9b;margin:15px 0 7px;font-size:17px}
+.centro-dialog p,.aporte-pagina p{font-size:14px;color:#cfe2eb;line-height:1.45;margin:8px 0}
+.centro-cerrar{background:#314b60;border:1px solid #6f8c9c;border-radius:10px;width:40px;height:40px;flex:none;font-size:20px}
+.centro-dialog label,.aporte-pagina label{display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:14px;margin:8px 0}
+.centro-dialog input:not([type=checkbox]),.centro-dialog select,.aporte-pagina input{display:block;width:100%;min-width:0;min-height:42px;border:1px solid #8099a7;border-radius:10px;background:#f4f8fb;color:#122b3f;font-size:16px;padding:8px 10px;font-family:inherit}
+.centro-dialog .btn,.aporte-pagina .btn{min-height:42px;font-size:14px;padding:11px 14px;margin:6px 0;text-align:center}
+.centro-dialog .btn.verde,.aporte-pagina .btn.verde{background:#187d56;color:white}
+.centro-dialog .check-line{display:flex;flex-direction:row;align-items:center;gap:10px;text-align:left;margin:5px 0;padding:8px 7px;border-radius:9px;background:#ffffff08}
+.centro-dialog .check-line input{width:18px;height:18px;accent-color:#e6bd63;flex:none}
+.centro-dialog .check-line span{flex:1}
+.centro-dialog .check-line small{color:#a9c8d6;margin-left:auto}
+.centro-dialog .cfg-cols,.centro-dialog .centro-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
+.centro-dialog .centro-cats label{font-size:13px}
+.centro-dialog .fila-btn{display:flex;gap:8px;flex-wrap:wrap}
+.centro-dialog .fila-btn button,.centro-dialog #pq-auto{background:#304e65;color:#fff0c6;border:1px solid #7794a5;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:800;min-height:37px}
+.banco-top{display:flex;gap:8px;flex-wrap:wrap}.banco-top button{flex:1}
+.banco-red{font-size:12px;color:#cbdfe8;margin:6px 0 9px}
+.banco-lista{display:grid;gap:8px;margin:12px 0;max-height:min(43vh,410px);overflow:auto}
+.banco-lista article{display:grid;gap:7px;background:#0a1d2e;padding:12px;border:1px solid #506d81;border-radius:12px}
+.banco-lista strong{font-size:16px;overflow-wrap:anywhere;color:#fff5db}.banco-lista small{color:#bad4e1;font-size:12px}
+.categoria-pill{display:inline-block;border:1px solid #c6a65d;border-radius:999px;padding:5px 11px;color:#ffe2a3!important;font-weight:800;background:#45381755}
+.pq-filas{display:grid;gap:7px}.pq-filas>div{display:grid;grid-template-columns:20px minmax(0,1fr) 75px;gap:5px;align-items:center}.pq-filas>div span{font-weight:800;text-align:center;color:#e6c274}
+.pq-total{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:11px 0}.pq-total .mal{color:#fbb3ac}.pq-total strong{color:#9bedb5}
+.centro-dialog #pq-error,.centro-dialog #cfg-estado{color:#ffd88d;text-align:left}
+.lista-aporte{display:grid;gap:4px}.lista-aporte span{display:flex;justify-content:space-between;background:#233d51;border-radius:6px;padding:4px 8px;color:#ffefd0}
+.centro-wa{text-decoration:none;display:block}.aporte-pagina{margin:22px auto;max-height:none;position:relative;z-index:2;display:grid;gap:8px}
+.sesion-eliminar{border:1px solid #d78d8d!important;color:#ffc0bc!important;background:#562733!important}
+@media(max-width:430px){.centro-dialog{padding:14px}.centro-dialog .centro-cats{grid-template-columns:1fr}.banco-top button{min-width:120px}.centro-dialog .cfg-cols{gap:5px}.pq-filas>div{grid-template-columns:18px minmax(0,1fr) 64px}}
+
 </style>
 </head>
 <body>
@@ -1375,7 +1410,7 @@ body.tache-en-curso .tach-caja.golpe{animation:none;background:linear-gradient(1
   <div class="menu-fiesta"><button class="btn oro" id="btn-presencial"><span aria-hidden="true">🎉</span><span>Jugar en persona<small>El tablero se abre en esta pantalla</small></span></button><button class="btn verde" id="btn-presentar">🎤 Presentar desde mi celular<small>Conecta otra pantalla para el tablero</small></button><button class="btn oro" id="btn-crear" title="Mantén abierta esta pantalla durante la partida"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Crear sala en línea</button>
   <button class="btn verde" id="btn-unirme"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Jugar con código</button>
   <div class="accesos-mando"><button class="btn gris" id="btn-ver">📺 Ver tablero</button><button class="btn gris" id="btn-conductor">🎤 Soy conductor</button></div></div>
-  <button class="btn gris oculto" id="reanudar"></button><button type="button" class="hist-inicio" id="sesiones-inicio">Mis sesiones / crear otra</button><button type="button" class="hist-inicio" id="historial-inicio">Historial de partidas</button>
+  <button type="button" id="config-inicio"><span>⚙ Configurar juego y preguntas</span><small id="cfg-resumen"></small></button><button class="btn gris oculto" id="reanudar"></button><button type="button" class="hist-inicio" id="sesiones-inicio">Mis sesiones / crear otra</button><button type="button" class="hist-inicio" id="historial-inicio">Historial de partidas</button>
 </section>
 
 <!-- ============ PANTALLA TV ============ -->
@@ -2036,10 +2071,17 @@ function gestionarSesiones(actual=null){
    const tipo=x.modo==='linea'?'En línea':x.modo==='presentador'?'Presentador móvil':'Presencial';
    const marcador=x.g?.equipos?.map(e=>esc(e.nombre)+' '+e.pts).join(' · ')||'Sin comenzar';
    const url=formatoSalaURL(x.codigo,x.modo),ver=location.pathname+'?ver='+x.codigo+(store.get('tv:'+x.codigo+':clave-vista')?'#pantalla='+store.get('tv:'+x.codigo+':clave-vista'):'');
-   el.innerHTML='<header><strong>'+esc(x.etiqueta)+'</strong><small>'+esc(x.codigo)+'</small></header><small>'+tipo+' · '+(x.codigo===actual?'Esta sala':x.g?.campeon!=null?'Campeón definido':x.g?.fase==='lobby'||!x.g?'Sala de espera':'Partida guardada')+'</small><p>'+marcador+'</p><div class="fila-btn"><button type="button" class="btn oro sesion-abrir">'+(x.codigo===actual?'Volver al juego':'Abrir sesión')+'</button><button type="button" class="btn gris sesion-ver">Ver tablero</button><button type="button" class="btn gris sesion-ren">Nombre</button></div>';
+   el.innerHTML='<header><strong>'+esc(x.etiqueta)+'</strong><small>'+esc(x.codigo)+'</small></header><small>'+tipo+' · '+(x.codigo===actual?'Esta sala':x.g?.campeon!=null?'Campeón definido':x.g?.fase==='lobby'||!x.g?'Sala de espera':'Partida guardada')+'</small><p>'+marcador+'</p><div class="fila-btn"><button type="button" class="btn oro sesion-abrir">'+(x.codigo===actual?'Volver al juego':'Abrir sesión')+'</button><button type="button" class="btn gris sesion-ver">Ver tablero</button><button type="button" class="btn gris sesion-ren">Nombre</button><button type="button" class="btn gris sesion-eliminar" '+(x.codigo===actual?'disabled':'')+'>Eliminar</button></div>';
    el.querySelector('.sesion-abrir').onclick=()=>{if(x.codigo===actual)d.close();else abrir(url)};
    el.querySelector('.sesion-ver').onclick=()=>abrir(ver);
    el.querySelector('.sesion-ren').onclick=()=>{const n=prompt('Nombre de la sesión',x.etiqueta);if(n===null)return;store.set('tv:'+x.codigo+':etiqueta',limpio(n,32)||'Sala '+x.codigo);render()};
+   el.querySelector('.sesion-eliminar').onclick=async()=>{
+      if(x.codigo===actual)return;
+      if(navigator.locks?.query)try{const l=await navigator.locks.query();if(l.held.some(v=>v.name==='cn-anfitrion:'+x.codigo)){estado.textContent='Cierra primero la pestaña anfitriona de la sala '+x.codigo+'.';return}}catch{}
+      if(!confirm('¿Eliminar la sesión '+x.etiqueta+' ('+x.codigo+') de este dispositivo? Se perderán su marcador, jugadores, fotos y ajustes guardados.'))return;
+      const pref='tv:'+x.codigo+':';
+      try{const keys=Array.from({length:localStorage.length},(_,i)=>localStorage.key(i)).filter(k=>k?.startsWith(pref));for(const k of keys)localStorage.removeItem(k);if(store.get('cn-codigo')===x.codigo){localStorage.removeItem('cn-codigo');$('#reanudar')?.classList.add('oculto')}estado.textContent='Sesión eliminada.';render()}catch{estado.textContent='No se pudo eliminar esta sesión.'}
+   };
    cont.append(el);
   }
  }
@@ -2052,12 +2094,184 @@ function gestionarSesiones(actual=null){
  d.querySelector('.sesion-cerrar').onclick=()=>d.close();d.onclose=()=>d.remove();render();d.showModal();
 }
 
+/* Configuración previa y banco personal: se guardan en este navegador. */
+const CL_BANCO='cn-banco-inicio-v1', CL_CONFIG='cn-config-inicio-v1', CL_INV='cn-aportes-invitaciones-v1', CL_INBOX='cn-aportes-recibidos-v1', CL_OWNER='cn-aportes-owner-v1';
+function leerLocal(k,def){try{const x=JSON.parse(store.get(k)||'null');return x??def}catch{return def}}
+function guardarLocal(k,x){try{localStorage.setItem(k,JSON.stringify(x));return true}catch{alert('No hay espacio para guardar. Libera espacio en este navegador.');return false}}
+function bancoInicio(){
+  const b=leerLocal(CL_BANCO,null);
+  if(!b||!Array.isArray(b.q)||!b.q.length||!Array.isArray(b.d)||b.d.length!==5)return {q:clon(ORIG_Q),d:clon(ORIG_D),cats:[]};
+  const conocidas=new Set(b.q.map(q=>norm(q.p)));
+  if(!b.extraDic){b.q.push(...clon(PREGUNTAS_DIC_EXTRA.filter(q=>!conocidas.has(norm(q.p)))));b.extraDic=true;guardarLocal(CL_BANCO,b)}
+  b.cats=Array.isArray(b.cats)?b.cats:[];return b;
+}
+function guardarBancoInicio(b){b.extraDic=true;return guardarLocal(CL_BANCO,b)}
+const categoriasInicio=b=>[...new Set([...nombresTemas(b.q),...b.cats])];
+function preferenciasInicio(){
+  const c=leerLocal(CL_CONFIG,{});
+  const t=Array.isArray(c.tiempos)&&c.tiempos.length===5&&c.tiempos.every(n=>Number.isInteger(n)&&n>=1&&n<=180)?c.tiempos:[15,15,15,...TIEMPO_DR];
+  return {tiempos:t,nombres:Array.isArray(c.nombres)&&c.nombres.length===2?c.nombres:NOMBRES_FAMILIAS.slice(),colores:Array.isArray(c.colores)&&c.colores.length===2?c.colores:[0,1],temas:Array.isArray(c.temas)?c.temas:['Navidad'],mezcla:!!c.mezcla,relojManual:!!c.relojManual};
+}
+function dialogoInicio(titulo,contenido,clase=''){
+  const d=document.createElement('dialog');d.className='invitar centro-dialog '+clase;
+  d.innerHTML='<header class="centro-cab"><h2>'+esc(titulo)+'</h2><button type="button" class="centro-cerrar" aria-label="Cerrar">✕</button></header>'+contenido;
+  document.body.append(d);d.querySelector('.centro-cerrar').onclick=()=>d.close();d.addEventListener('close',()=>d.remove());d.showModal();return d;
+}
+function configurarInicio(){
+  const c=preferenciasInicio(),b=bancoInicio();
+  const d=dialogoInicio('Configurar próximo juego','<p>Prepara la partida antes de crear una sala. Las sesiones existentes conservan su configuración.</p><button type="button" id="cfg-banco" class="btn oro">📝 Banco de preguntas y categorías</button><form id="cfg-form"><h3>Familias</h3><div class="cfg-cols">'+[0,1].map(i=>'<label>Familia '+(i+1)+'<input name="fam'+i+'" maxlength="24" required value="'+esc(c.nombres[i])+'"><select name="color'+i+'" aria-label="Color de la familia '+(i+1)+'">'+COLORES.map((x,k)=>'<option value="'+k+'" '+(c.colores[i]===k?'selected':'')+'>'+esc(x[0])+'</option>').join('')+'</select></label>').join('')+'</div><h3>Categorías para jugar</h3><div class="fila-btn"><button type="button" id="cfg-todas">Todas</button><button type="button" id="cfg-ninguna">Limpiar</button></div><div id="cfg-categorias" class="centro-cats"></div><label class="check-line"><input type="checkbox" name="mezcla" '+(c.mezcla?'checked':'')+'> Mezclar preguntas al azar</label><h3>Tiempo en segundos</h3><div class="cfg-cols">'+['Cara a cara','Turno normal','Robo','Dinero Rápido 1','Dinero Rápido 2'].map((n,i)=>'<label>'+n+'<input type="number" name="t'+i+'" required min="1" max="180" value="'+c.tiempos[i]+'"></label>').join('')+'</div><label class="check-line"><input type="checkbox" name="manual" '+(c.relojManual?'checked':'')+'> En presencial, iniciar cronómetro manualmente</label><h3>Audio</h3><label class="check-line"><input name="voz" type="checkbox" '+(voz?'checked':'')+'> Locución</label><label class="check-line"><input name="sonido" type="checkbox" '+(sonido?'checked':'')+'> Efectos de sonido</label><label class="check-line"><input name="musica" type="checkbox" '+(musica?'checked':'')+'> Música ambiental</label><p id="cfg-estado" role="status"></p><button type="submit" class="btn verde">Guardar configuración</button></form>','config-inicio');
+  const cats=d.querySelector('#cfg-categorias');
+  function render(sel){
+    const banco=bancoInicio();
+    cats.innerHTML=categoriasInicio(banco).map(cat=>{const n=banco.q.filter(q=>tema(q)===cat).length;return '<label class="check-line"><input type="checkbox" name="categoria" value="'+esc(cat)+'" '+(sel.includes(cat)&&n?'checked':'')+' '+(!n?'disabled':'')+'><span>'+esc(cat)+'</span><small>'+n+'</small></label>'}).join('');
+  }
+  const seleccion=()=>[...cats.querySelectorAll('input:checked')].map(x=>x.value);
+  render(c.temas);
+  d.querySelector('#cfg-todas').onclick=()=>cats.querySelectorAll('input:not(:disabled)').forEach(x=>x.checked=true);
+  d.querySelector('#cfg-ninguna').onclick=()=>cats.querySelectorAll('input').forEach(x=>x.checked=false);
+  d.querySelector('#cfg-banco').onclick=()=>{const sel=seleccion(),antes=categoriasInicio(bancoInicio());abrirBancoInicio(()=>render([...sel,...categoriasInicio(bancoInicio()).filter(x=>!antes.includes(x))]))};
+  d.querySelector('form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.currentTarget),temas=seleccion(),estado=d.querySelector('#cfg-estado');if(!temas.length){estado.textContent='Selecciona al menos una categoría con preguntas.';return}
+    const cfg={temas,mezcla:f.has('mezcla'),relojManual:f.has('manual'),nombres:[0,1].map(i=>limpio(f.get('fam'+i),24)),colores:[0,1].map(i=>+f.get('color'+i)),tiempos:[0,1,2,3,4].map(i=>+f.get('t'+i))};
+    if(cfg.nombres.some(n=>!n)){estado.textContent='Escribe los nombres de ambas familias.';return}
+    if(!guardarLocal(CL_CONFIG,cfg))return;voz=f.has('voz');sonido=f.has('sonido');musica=f.has('musica');store.set('cn-voz',voz?'1':'0');store.set('cn-son',sonido?'1':'0');store.set('cn-musica',musica?'1':'0');d.close();actualizarResumenInicio();
+  };
+}
+function actualizarResumenInicio(){
+  const e=$('#cfg-resumen');if(e){const b=bancoInicio(),c=preferenciasInicio(),n=b.q.filter(q=>c.temas.includes(tema(q))).length;e.textContent=n+' preguntas seleccionadas · '+c.tiempos[1]+' s por turno'}
+}
+function preguntaValidada(q,cat){
+  if(!q||typeof q.p!=='string'||!Array.isArray(q.r)||q.r.length<2||q.r.length>8)return null;
+  const p=limpio(q.p,120),r=q.r.map(x=>Array.isArray(x)&&typeof x[0]==='string'&&Number.isInteger(x[1])?[limpio(x[0],40),x[1]]:null);
+  if(!p||!norm(p)||r.some(x=>!x||!norm(x[0])||x[1]<1||x[1]>100)||new Set(r.map(x=>norm(x[0]))).size!==r.length||r.reduce((s,x)=>s+x[1],0)!==100)return null;
+  return {p,r:r.sort((a,b)=>b[1]-a[1]),cat:limpio(cat,32)||'Personalizadas'};
+}
+function formularioPregunta(cat,guardar,q=null,titulo='Nueva pregunta'){
+  const filas=Array.from({length:8},(_,i)=>q?.r[i]||['','']);
+  const d=dialogoInicio(titulo,'<p class="categoria-pill">'+esc(cat)+'</p><form class="crear-pregunta"><label>Pregunta<input id="pq-texto" required maxlength="120" placeholder="Ej. Algo que nunca falta en casa" value="'+esc(q?.p||'')+'"></label><h3>Respuestas y puntos</h3><p>Escribe entre 2 y 8 respuestas diferentes. Los puntos deben sumar 100.</p><div class="pq-filas">'+filas.map((r,i)=>'<div><span>'+(i+1)+'</span><input aria-label="Respuesta '+(i+1)+'" class="pq-resp" maxlength="40" placeholder="Respuesta" value="'+esc(r[0])+'"><input aria-label="Puntos '+(i+1)+'" class="pq-puntos" type="number" min="1" max="100" placeholder="pts" value="'+esc(r[1])+'"></div>').join('')+'</div><div class="pq-total"><strong id="pq-suma"></strong><button type="button" id="pq-auto">Repartir 100 puntos</button></div><p id="pq-error" role="status"></p><button class="btn verde" type="submit" id="pq-guardar">'+(titulo==='Aportar una pregunta'?'Enviar aportación':'Guardar pregunta')+'</button></form>','pregunta-dialog');
+  const rs=[...d.querySelectorAll('.pq-resp')],ps=[...d.querySelectorAll('.pq-puntos')],suma=()=>ps.reduce((s,x,i)=>s+(rs[i].value.trim()?+x.value||0:0),0);
+  const pintar=()=>{d.querySelector('#pq-suma').textContent=suma()+' / 100 pts';d.querySelector('#pq-suma').classList.toggle('mal',suma()!==100)};
+  d.querySelector('form').addEventListener('input',pintar);
+  d.querySelector('#pq-auto').onclick=()=>{const ids=rs.map((x,i)=>x.value.trim()?i:-1).filter(i=>i>=0);if(ids.length<2){d.querySelector('#pq-error').textContent='Agrega al menos dos respuestas antes de repartir los puntos.';return}const pesos=ids.map((_,i)=>ids.length-i),total=pesos.reduce((a,b)=>a+b),pts=pesos.map(x=>Math.floor(100*x/total));let resto=100-pts.reduce((a,b)=>a+b);for(let i=0;resto>0;i++,resto--)pts[i%pts.length]++;ps.forEach((x,i)=>x.value=ids.includes(i)?pts[ids.indexOf(i)]:'');d.querySelector('#pq-error').textContent='';pintar()};
+  d.querySelector('form').onsubmit=async e=>{e.preventDefault();const err=d.querySelector('#pq-error'),b=d.querySelector('#pq-guardar');const res=preguntaValidada({p:d.querySelector('#pq-texto').value,r:rs.map((x,i)=>[x.value,+ps[i].value]).filter(r=>r[0].trim())},cat);if(!res){err.textContent='Revisa que haya 2–8 respuestas distintas, puntos positivos y un total de 100.';return}b.disabled=true;try{const cerrar=await guardar(res,d);if(cerrar!==false&&d.open)d.close()}catch(x){err.textContent=x.message||'No se guardó la pregunta.'}finally{b.disabled=false}};
+  pintar();return d;
+}
+function guardarPreguntaPersonal(q,indice=null){
+  const b=bancoInicio();
+  if(b.q.some((x,i)=>i!==indice&&tema(x)===q.cat&&norm(x.p)===norm(q.p)))throw Error('Ya existe esta pregunta en la categoría.');
+  if(indice==null)b.q.push(q);else if(b.q[indice])b.q[indice]=q;else throw Error('La pregunta ya no existe.');
+  if(!guardarBancoInicio(b))throw Error('No se guardó la pregunta.');actualizarResumenInicio();
+}
+function invitacionesAporte(){const a=leerLocal(CL_INV,[]);return Array.isArray(a)?a:[]}
+function aportesRecibidos(){const a=leerLocal(CL_INBOX,[]);return Array.isArray(a)?a:[]}
+const ownerAporte=()=>{let x=store.get(CL_OWNER);if(!/^[a-f0-9]{32}$/.test(x||'')){x=fotoRandom()?.slice(0,32);if(x)store.set(CL_OWNER,x)}return x};
+function cadenaAporte(data){return aBase64(new TextEncoder().encode(JSON.stringify(data))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function leerCadenaAporte(x){if(!x||x.length>12000||!/^[\w-]+$/.test(x))throw Error('Enlace no válido.');return JSON.parse(new TextDecoder().decode(deBase64(x.replace(/-/g,'+').replace(/_/g,'/'))))}
+function enlaceAporte(tipo,data){return location.origin+location.pathname+'?'+tipo+'=1#'+cadenaAporte(data)}
+function comprobarInv(x){return x&&/^[a-f0-9]{32}$/.test(x.id||'')&&/^[a-f0-9]{32}$/.test(x.owner||'')&&/^[a-f0-9]{64}$/.test(x.key||'')&&typeof x.cat==='string'&&x.cat.trim()&&x.cat.length<=32}
+function eventoAportes(){window.dispatchEvent(new Event('aportes-cambio'))}
+async function recibirAporte(m){
+  if(!m||typeof m.id!=='string'||m.id.length!==32)throw Error('Aportación inválida.');
+  const inv=invitacionesAporte().find(x=>x.id===m.id&&!x.revocada);
+  if(!inv)throw Error('Esta invitación no es de este navegador o fue cancelada.');
+  const data=JSON.parse(await descifrarVista(await llaveFoto(inv.key),m,'aporte:'+inv.id));
+  if(!data||!/^[a-f0-9]{32}$/.test(data.id||'')||typeof data.autor!=='string')throw Error('Aportación inválida.');
+  const q=preguntaValidada(data.q,inv.cat);if(!q)throw Error('Pregunta o puntos inválidos.');
+  const lista=aportesRecibidos();
+  if(lista.some(x=>x.id===data.id))return 'Ya recibida.';
+  if(lista.length>=400)throw Error('La bandeja de aportaciones está llena.');
+  lista.unshift({id:data.id,autor:limpio(data.autor,32)||'Invitado',q,fecha:Date.now(),estado:'pendiente'});
+  if(!guardarLocal(CL_INBOX,lista))throw Error('No se pudo guardar.');
+  eventoAportes();return 'Recibida para revisión.';
+}
+let receptorAportes=null,usuariosReceptor=0,estadoReceptor='Desconectado';
+function estadoAportes(s){estadoReceptor=s;eventoAportes()}
+function activarReceptor(){
+  usuariosReceptor++;
+  if(receptorAportes||!ownerAporte())return;
+  const p=new RedPeer('aporte-'+ownerAporte());receptorAportes=p;estadoAportes('Conectando…');
+  p.on('open',()=>estadoAportes('Recibiendo aportaciones en vivo'));
+  p.on('red',ok=>estadoAportes(ok?'Recibiendo aportaciones en vivo':'Sin conexión · pueden enviarte enlaces de retorno'));
+  p.on('error',()=>estadoAportes('Sin conexión · pueden enviarte enlaces de retorno'));
+  p.on('connection',c=>{c.on('data',async m=>{if(m?.t!=='aporte')return;try{const msg=await recibirAporte(m);if(c.open)c.send({t:'aporteOk',ok:true,msg})}catch(e){if(c.open)c.send({t:'aporteOk',ok:false,msg:e.message})}})});
+}
+function desactivarReceptor(){usuariosReceptor=Math.max(0,usuariosReceptor-1);if(!usuariosReceptor&&receptorAportes){receptorAportes.destroy();receptorAportes=null;estadoAportes('Desconectado')}}
+async function compartirTexto(url,titulo,estado){
+  try{if(navigator.share){await navigator.share({title:titulo,text:titulo,url});return}await navigator.clipboard.writeText(url);if(estado)estado.textContent='Enlace copiado.'}catch(e){if(e.name!=='AbortError'){if(estado)estado.textContent='Selecciona y copia el enlace.';}}
+}
+function invitarAportes(cat){
+  let lista=invitacionesAporte(),inv=lista.find(x=>x.cat===cat&&!x.revocada);
+  if(!inv){const owner=ownerAporte(),key=fotoRandom();if(!owner||!key){alert('Abre el juego con HTTPS para compartir invitaciones.');return}inv={id:fotoRandom().slice(0,32),owner,key,cat};lista.push(inv);if(!guardarLocal(CL_INV,lista))return}
+  const url=enlaceAporte('aportar',inv),d=dialogoInicio('Invitar a aportar','<p class="categoria-pill">'+esc(cat)+'</p><p>Envía este enlace a las personas que quieras invitar. Solo podrán crear preguntas para esta categoría; no verán el banco ni podrán controlar el juego.</p><label>Enlace de invitación<input readonly id="aporte-link" value="'+esc(url)+'"></label><button class="btn verde" id="aporte-compartir">Compartir invitación</button><a class="btn gris centro-wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('Ayúdame a crear preguntas para '+cat+' '+url)+'">Enviar por WhatsApp</a><p id="aporte-estado" role="status"></p><p>Deja el banco abierto para recibirlas en vivo. Si lo cierras, tus familiares podrán devolverte un enlace con su aportación.</p><button type="button" class="btn gris" id="aporte-revocar">Cancelar esta invitación</button>','aporte-dialog');
+  d.querySelector('#aporte-link').onclick=e=>e.target.select();d.querySelector('#aporte-compartir').onclick=()=>compartirTexto(url,'Agrega preguntas a '+cat,d.querySelector('#aporte-estado'));
+  d.querySelector('#aporte-revocar').onclick=()=>{if(!confirm('¿Dejar de aceptar aportaciones de este enlace?'))return;const a=invitacionesAporte();const x=a.find(x=>x.id===inv.id);if(x){x.revocada=true;if(guardarLocal(CL_INV,a))d.close()}};
+}
+function abrirBancoInicio(alCerrar=null){
+  let cat='',filtro='';
+  const d=dialogoInicio('Mi banco de preguntas','<p>Administra las preguntas que usarás al crear nuevas salas.</p><div class="banco-top"><button class="btn verde" id="b-cat">＋ Crear categoría</button><button class="btn oro" id="b-nueva">＋ Nueva pregunta</button></div><label>Categoría<select id="b-filtro"></select></label><div class="banco-top"><button class="btn gris" id="b-invitar">Compartir categoría</button><button class="btn gris" id="b-inbox">Aportaciones</button></div><div class="banco-red" id="b-red" role="status"></div><input id="b-buscar" placeholder="Buscar pregunta…" aria-label="Buscar pregunta"><div id="b-lista" class="banco-lista"></div><div class="banco-top"><button class="btn gris" id="b-dr">Editar Dinero Rápido (5)</button><button class="btn gris" id="b-exportar">Descargar copia del banco</button></div>','banco-inicio');
+  function render(){
+    const b=bancoInicio(),cats=categoriasInicio(b);if(!cats.includes(cat))cat=cats[0]||'Personalizadas';
+    const sel=d.querySelector('#b-filtro');sel.innerHTML=cats.map(x=>'<option value="'+esc(x)+'" '+(x===cat?'selected':'')+'>'+esc(x)+' ('+b.q.filter(q=>tema(q)===x).length+')</option>').join('');
+    const items=b.q.map((q,i)=>({q,i})).filter(x=>tema(x.q)===cat&&(!filtro||norm(x.q.p).includes(norm(filtro))));
+    d.querySelector('#b-lista').innerHTML=items.length?items.map(({q,i})=>'<article><strong>'+esc(q.p)+'</strong><small>'+q.r.length+' respuestas · '+q.r.reduce((s,x)=>s+x[1],0)+' pts</small><div class="fila-btn"><button data-editar="'+i+'">Editar</button><button data-borrar="'+i+'">Eliminar</button></div></article>').join(''):'<p>Sin preguntas aquí. Crea una o comparte esta categoría.</p>';
+    d.querySelector('#b-inbox').textContent='Aportaciones ('+aportesRecibidos().filter(x=>x.estado==='pendiente').length+')';d.querySelector('#b-red').textContent=estadoReceptor;
+  }
+  d.querySelector('#b-cat').onclick=()=>{const c=dialogoInicio('Crear categoría','<form><label>Nombre<input required maxlength="32" placeholder="Ej. Familia Martínez"></label><button class="btn verde">Crear categoría</button><p role="status"></p></form>');c.querySelector('form').onsubmit=e=>{e.preventDefault();const nombre=limpio(c.querySelector('input').value,32),b=bancoInicio();if(!norm(nombre)||categoriasInicio(b).some(x=>norm(x)===norm(nombre))){c.querySelector('p').textContent='Escribe un nombre nuevo y distinto.';return}b.cats.push(nombre);if(guardarBancoInicio(b)){cat=nombre;filtro='';d.querySelector('#b-buscar').value='';c.close();render()}}};
+  d.querySelector('#b-nueva').onclick=()=>formularioPregunta(cat,q=>{guardarPreguntaPersonal(q);render()});
+  d.querySelector('#b-invitar').onclick=()=>invitarAportes(cat);
+  d.querySelector('#b-inbox').onclick=()=>abrirBandejaAportes(render);
+  d.querySelector('#b-filtro').onchange=e=>{cat=e.target.value;render()};
+  d.querySelector('#b-buscar').oninput=e=>{filtro=e.target.value;render()};
+  d.querySelector('#b-lista').onclick=e=>{const ed=e.target.closest('[data-editar]'),del=e.target.closest('[data-borrar]'),b=bancoInicio();if(ed){const i=+ed.dataset.editar,q=b.q[i];if(q)formularioPregunta(cat,async x=>{guardarPreguntaPersonal(x,i);render()},q,'Editar pregunta')}if(del){const i=+del.dataset.borrar;if(b.q.length<=1){alert('Conserva al menos una pregunta en el banco.');return}if(b.q[i]&&confirm('¿Eliminar esta pregunta de tus próximas partidas?')){b.q.splice(i,1);if(guardarBancoInicio(b)){actualizarResumenInicio();render()}}}};
+  d.querySelector('#b-dr').onclick=()=>{
+    const dr=dialogoInicio('Dinero Rápido','<p>Conserva cinco preguntas para la ronda final. Puedes editar sus respuestas y puntos.</p><div class="banco-lista" id="dr-banco-lista"></div>');
+    function renderDR(){dr.querySelector('#dr-banco-lista').innerHTML=bancoInicio().d.map((q,i)=>'<article><strong>'+esc(q.p)+'</strong><small>'+q.r.length+' respuestas</small><div class="fila-btn"><button data-dr-edit="'+i+'">Editar pregunta '+(i+1)+'</button></div></article>').join('')}
+    dr.querySelector('#dr-banco-lista').onclick=e=>{const bt=e.target.closest('[data-dr-edit]');if(!bt)return;const i=+bt.dataset.drEdit,q=bancoInicio().d[i];formularioPregunta('Dinero Rápido',x=>{const b=bancoInicio();b.d[i]={p:x.p,r:x.r};if(!guardarBancoInicio(b))throw Error('No se guardó la pregunta.');renderDR()},q,'Editar Dinero Rápido')};
+    renderDR()
+  };
+  d.querySelector('#b-exportar').onclick=()=>{const b=bancoInicio(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(b,null,2)],{type:'application/json'}));a.download='mi-banco-navidenos.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+  window.addEventListener('aportes-cambio',render);d.addEventListener('close',()=>{window.removeEventListener('aportes-cambio',render);desactivarReceptor();alCerrar?.();actualizarResumenInicio()});activarReceptor();render();
+}
+function abrirBandejaAportes(alCambiar){
+  const d=dialogoInicio('Aportaciones recibidas','<p>Revisa las preguntas y acepta solo las que quieras agregar a tu banco personal.</p><div class="banco-lista" id="inbox-lista"></div>','banco-inicio');
+  function render(){const l=aportesRecibidos();d.querySelector('#inbox-lista').innerHTML=l.length?l.map(x=>'<article><small>'+esc(x.q.cat)+' · '+esc(x.autor)+' · '+esc(x.estado)+'</small><strong>'+esc(x.q.p)+'</strong><div class="lista-aporte">'+x.q.r.map(r=>'<span>'+esc(r[0])+' <b>'+r[1]+'</b></span>').join('')+'</div>'+(x.estado==='pendiente'?'<div class="fila-btn"><button data-aprobar="'+x.id+'">Revisar y aceptar</button><button data-rechazar="'+x.id+'">Rechazar</button></div>':'')+'</article>').join(''):'<p>Aún no recibes aportaciones.</p>'}
+  d.querySelector('#inbox-lista').onclick=e=>{const a=e.target.closest('[data-aprobar]'),r=e.target.closest('[data-rechazar]'),l=aportesRecibidos(),x=l.find(x=>x.id===(a?.dataset.aprobar||r?.dataset.rechazar));if(!x||x.estado!=='pendiente')return;
+    if(a)formularioPregunta(x.q.cat,q=>{guardarPreguntaPersonal(q);const actual=aportesRecibidos(),y=actual.find(y=>y.id===x.id);if(y)y.estado='aceptada';guardarLocal(CL_INBOX,actual);eventoAportes();alCambiar?.()},x.q,'Revisar aportación');
+    else if(confirm('¿Rechazar esta aportación?')){x.estado='rechazada';guardarLocal(CL_INBOX,l);eventoAportes();alCambiar?.()}
+  };window.addEventListener('aportes-cambio',render);d.addEventListener('close',()=>window.removeEventListener('aportes-cambio',render));render();
+}
+function enviarAporteEnVivo(inv,paquete){
+  return new Promise(resolve=>{const p=new RedPeer(),inicio=setTimeout(()=>fin(false),11000);let terminado=false;function fin(ok){if(terminado)return;terminado=true;clearTimeout(inicio);p.destroy();resolve(ok)}
+    p.on('open',()=>{const c=p.connect('aporte-'+inv.owner);c.on('open',()=>{try{c.send({t:'aporte',...paquete})}catch{fin(false)}});c.on('data',m=>{if(m?.t==='aporteOk')fin(!!m.ok)});c.on('close',()=>fin(false))});p.on('error',()=>fin(false));
+  });
+}
+function paginaAportar(){
+  document.body.classList.add('movil');const panel=document.createElement('main');panel.className='aporte-pagina';document.body.append(panel);
+  let inv;try{inv=leerCadenaAporte(location.hash.slice(1));if(!comprobarInv(inv))throw Error('Invitación inválida.')}catch(e){panel.innerHTML='<h1>Invitación inválida</h1><a href="'+location.pathname+'">Volver al inicio</a>';return}
+  panel.innerHTML='<h1>Agrega preguntas</h1><p class="categoria-pill">'+esc(inv.cat)+'</p><p>Tu propuesta llegará al anfitrión para que la revise. No necesitas entrar al juego.</p><label>Tu nombre (opcional)<input id="aporte-autor" maxlength="32" placeholder="Tu nombre"></label><button class="btn verde" id="aporte-nueva">＋ Escribir pregunta</button><p id="aporte-result" role="status"></p><div id="aporte-retorno"></div><a class="btn gris" href="'+location.pathname+'">Inicio</a>';
+  const resultado=panel.querySelector('#aporte-result'),retorno=panel.querySelector('#aporte-retorno');
+  panel.querySelector('#aporte-nueva').onclick=()=>formularioPregunta(inv.cat,async(q,d)=>{
+    const autor=limpio(panel.querySelector('#aporte-autor').value,32),data={id:fotoRandom().slice(0,32),autor,q},paquete={id:inv.id,...await cifrarVista(await llaveFoto(inv.key),JSON.stringify(data),'aporte:'+inv.id)};
+    const url=enlaceAporte('recibir',paquete),okMsg=d.querySelector('#pq-error');
+    retorno.innerHTML='<p>Si el anfitrión no está conectado, envíale este enlace de retorno para que reciba la pregunta.</p><input readonly value="'+esc(url)+'"><button class="btn gris retorno-copia">Compartir enlace de retorno</button><a class="btn verde centro-wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('Te envío mi pregunta para el juego: '+url)+'">Enviar por WhatsApp</a>';
+    retorno.querySelector('input').onclick=e=>e.target.select();retorno.querySelector('.retorno-copia').onclick=()=>compartirTexto(url,'Mi aportación para '+inv.cat,resultado);
+    okMsg.textContent='Intentando enviar al anfitrión…';resultado.textContent='Enviando…';
+    const ok=await enviarAporteEnVivo(inv,paquete);resultado.textContent=ok?'✓ Pregunta recibida por el anfitrión. Puedes agregar otra.':'La pregunta está lista. Envía el enlace de retorno al anfitrión para entregarla.';
+    if(ok)retorno.innerHTML='';
+  },null,'Aportar una pregunta');
+}
+async function paginaRecibir(){
+  $('#inicio').classList.remove('oculto');let mensaje='';try{mensaje=await recibirAporte(leerCadenaAporte(location.hash.slice(1)))}catch(e){mensaje=e.message||'No se pudo recibir la aportación.'}
+  history.replaceState(null,'',location.pathname);const d=dialogoInicio('Recibir aportación','<p>'+esc(mensaje)+'</p><button class="btn verde" id="recibir-ver">Ver aportaciones</button>');d.querySelector('#recibir-ver').onclick=()=>{d.close();abrirBancoInicio();abrirBandejaAportes()};
+}
+
 /* ---------- arranque ---------- */
 const params = new URLSearchParams(location.search);
 const salaURL = (params.get('sala')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const condURL = (params.get('conductor')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const verURL=(params.get('ver')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
-if(verURL)iniciarMovil('visor',verURL);
+if(params.has('aportar'))paginaAportar();
+else if(params.has('recibir'))paginaRecibir();
+else if(verURL)iniciarMovil('visor',verURL);
 else if (condURL) iniciarMovil('conductor', condURL);
 else if (salaURL) iniciarMovil('jugador', salaURL);
 else if(params.has('pantalla'))iniciarTV(params.get('pantalla'),params.get('presencial')==='1'||params.get('presentador')==='1',params.get('presentador')==='1');
@@ -2066,7 +2280,7 @@ else{
   const anterior=store.get('cn-codigo');
   if(anterior){const b=$('#reanudar');b.classList.remove('oculto');b.textContent='Retomar sala '+anterior;b.onclick=()=>location.href=formatoSalaURL(anterior,salasGuardadas().find(x=>x.codigo===anterior)?.modo||'linea')}
 }
-$('#historial-inicio').onclick=()=>verHistorial();$('#sesiones-inicio').onclick=()=>gestionarSesiones();
+$('#config-inicio').onclick=configurarInicio;if(!params.has('aportar'))actualizarResumenInicio();$('#historial-inicio').onclick=()=>verHistorial();$('#sesiones-inicio').onclick=()=>gestionarSesiones();
 $('#btn-presencial').onclick=()=>{$('#inicio').classList.add('oculto');iniciarTV('nueva',true)};
 $('#btn-crear').onclick=()=>{ $('#inicio').classList.add('oculto');iniciarTV('nueva') };
 $('#btn-ver').onclick=()=>{
@@ -2113,6 +2327,12 @@ async function iniciarTV(solicitada,presencial=false,presentador=false){
   history.replaceState(null,'',location.pathname+'?pantalla='+codigo+(presentador?'&presentador=1':''));
   store.set(llave('presentador'),presentador?'1':'0');store.set(llave('presencial'),presencial?'1':'0');
   $('#tv').classList.remove('oculto');
+  const salaNueva=!store.get(llave('juego')),configNueva=salaNueva?preferenciasInicio():null;
+  if(salaNueva&&!store.get(llave('preguntas'))&&store.get(CL_BANCO)){
+    const b=bancoInicio();store.set(llave('preguntas'),JSON.stringify({q:b.q,d:b.d}));
+    store.set(llave('categorias2026'),'1');store.set(llave('banco_extra_dic2026'),'1');
+  }
+  if(salaNueva&&configNueva&&!store.get(llave('tiempos')))store.set(llave('tiempos'),JSON.stringify(configNueva.tiempos));
   try { const c = JSON.parse(store.get(llave('preguntas'))||store.get('cn-preguntas')||'null');
     if (c && Array.isArray(c.q) && c.q.length && Array.isArray(c.d) && c.d.length===5) { PREGUNTAS = c.q; DINERO_RAPIDO = c.d; } } catch(e){}
   if(!PREGUNTAS.some(q=>q.cat)){
@@ -2315,8 +2535,9 @@ async function iniciarTV(solicitada,presencial=false,presentador=false){
   const historial=[];
   let revision=0;
   const G = {
-    partidaId:azar(),presencial:!!presencial,relojManual:false,stats:[],autor:null,demora:null,pausa:null,
-    equipos: NOMBRES_FAMILIAS.map(n => ({nombre:n, pts:0})),
+    partidaId:azar(),presencial:!!presencial,relojManual:!!(presencial&&configNueva?.relojManual),stats:[],autor:null,demora:null,pausa:null,
+    equipos: (configNueva?.nombres||NOMBRES_FAMILIAS).map((n,i) => ({nombre:n, pts:0,color:configNueva?.colores[i]??i})),
+    temas:configNueva?.temas||['Navidad'],mezcla:!!configNueva?.mezcla,
     fase: 'lobby',    // lobby | enf | enf_resp | decide | juego | robo | fin | dr
     qi: -1, revel: [], taches: 0, banco: 0, mult: 1,
     buzz: null,       // {eq, pid, nombre}
