@@ -1598,6 +1598,43 @@ body.tache-en-curso .tach-caja.golpe{animation:none;background:linear-gradient(1
 #aviso-aportes,#aviso-aportes *{text-shadow:none!important}#aviso-aportes[hidden]{display:none}#aviso-aportes p{margin:0}#aviso-aportes>div{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:10px}
 #inicio #aviso-aportes button{display:block;min-width:0;width:100%;min-height:46px;padding:8px;border-radius:12px;border:0;background:#0b7a5c;color:#fff;font:inherit;font-weight:900;box-shadow:none}#inicio #aviso-aportes button[data-ver]{background:#33475c}
 .aporte-mias{list-style:none;padding:0;margin:8px 0;display:grid;gap:7px;text-align:left}.aporte-mias li{display:flex;gap:10px;align-items:center;background:#0b2843;border:1px solid #31597a;border-radius:12px;padding:9px 11px}.aporte-mias small{display:block;opacity:.8}
+
+/* Barra del reloj del conductor */
+.c-tiempo{display:grid;grid-template-columns:auto 1fr;gap:9px;align-items:center}
+.c-tiempo b{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#0d4743;border:4px solid #70f4cc;color:#fff;font-size:29px;font-weight:900;font-variant-numeric:tabular-nums}
+.c-tiempo b.prisa{background:#9f1333;border-color:#ffce77}
+.c-tiempo button{min-height:64px;border-radius:15px;border:2px solid #fff2b6;background:#ffcf5e;color:#2b1a05;font:inherit;font-weight:900;font-size:20px;padding:6px 10px;touch-action:manipulation}
+.c-tiempo button small{display:block;font-size:13px;font-weight:700}
+.c-tiempo p{margin:0;text-align:left;font-size:15px;line-height:1.3}.c-tiempo strong{display:block;font-size:18px;color:#ffe19a}
+.c-tiempo[data-modo=fin]{grid-template-columns:1fr;background:#6d1129;border:2px solid #ffb0bd;border-radius:15px;padding:10px 13px}
+.c-tiempo[data-modo=quieto]{grid-template-columns:1fr auto;background:#0c2a42;border:1px solid #6b93aa;border-radius:15px;padding:9px 11px}.c-tiempo[data-modo=quieto] button{min-height:48px;font-size:15px;background:#174777;color:#fff;border-color:#6fb1e0}
+#ticker .tk-tiempo{color:#ffd0d6}
+/* Reglas en ajustes */
+.regla{display:flex!important;align-items:center;justify-content:space-between;gap:14px;text-align:left;padding:10px 0;border-bottom:1px solid #ffffff24}
+.regla span{display:block;min-width:0}.regla small{display:block;font-size:13.5px;opacity:.82;font-weight:500;line-height:1.3;margin-top:2px}
+.regla input[type=checkbox]{width:26px!important;height:26px!important;flex:none;margin:0}.regla select{width:auto!important;max-width:52%;min-height:44px;font:inherit;border-radius:10px;padding:6px}
+/* Dinero Rápido */
+.dr.con-pregunta{grid-template-rows:auto 1fr auto}
+.dr-pregunta{grid-column:1/-1;background:linear-gradient(#fff8dd,#ffe39a);border:3px solid #fff;border-radius:2.2vh;color:#14293d;text-align:center;padding:1.1vh 2vw}
+.dr-pregunta small{display:block;font-size:clamp(13px,2.1vh,24px);font-weight:900;color:#8d2b08}.dr-pregunta strong{font-size:clamp(20px,4.6vh,56px);line-height:1.08;font-weight:900;text-wrap:balance}
+.dr-reloj.quieto{opacity:.6}
+.tab-preg{margin:0;background:#fff1c9;color:#14293d;border-radius:12px;padding:9px 11px;font-size:19px;font-weight:900;line-height:1.2;text-align:center}.tab-preg small{display:block;font-size:12.5px;color:#8d2b08}
+.drg-alto{flex:1;min-height:72px;border-radius:16px;border:2px solid #fff2b6;background:#ffcf5e;color:#2b1a05;font:inherit;font-weight:900;font-size:21px;touch-action:manipulation}.drg-alto small{display:block;font-size:13px;font-weight:700}.drg-alto.sigue{background:#0e7a5f;border-color:#6fe6bd;color:#fff}
+.drg-tiempo #c-reloj.pausa{background:#33475c;border-color:#9fb4c4}
+.drg-preg small{display:block;font-size:14px;color:#ffdc84;font-weight:800}.drg-guia{font-size:15px;text-align:center;color:#d6e6ee}
+.drg-puntos{justify-content:center!important}.drg-puntos button{width:36px!important;height:36px!important;font-size:15px!important}
+.fin-chips{display:grid;grid-template-columns:1fr 1fr;gap:9px}.fin-chips button{position:relative;min-height:58px;border-radius:14px;background:#174777;border:2px solid #6fb1e0;color:#fff;font:inherit;font-weight:900;font-size:18px;padding:8px 10px 8px 42px;text-align:left;overflow-wrap:anywhere}.fin-chips i{position:absolute;left:9px;top:50%;translate:0 -50%;width:26px;height:26px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:15px}.fin-chips .si{background:#ffcf5e;border-color:#fff;color:#2b1a05}
+.fin-otros{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}.registro-finalistas summary{min-height:44px;padding:10px 0;font-weight:800}
+/* Los que ya jugaron */
+.previos{margin:8px 0}.previos>small{font-weight:800;display:block;margin-bottom:5px}.previos>div{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.previos button{flex:none;width:78px;display:grid;justify-items:center;gap:3px;background:#ffffff14;border:1px solid #ffffff4d;border-radius:14px;color:inherit;font:inherit;font-size:13px;font-weight:800;padding:7px 4px;min-height:80px}
+.previos .pres-avatar{width:46px;height:46px;font-size:17px}.previos button span:last-child{max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pres-ultimas{width:100%;margin-bottom:8px}#pres-ultimas small{display:block;font-size:13px;font-weight:700}#pres-editar-previos{margin-bottom:8px}
+#pres-grupos,#pres-grupos>*,.registro-equipo,.previos{min-width:0;max-width:100%}.registro-add{min-width:0}.registro-add input{min-width:0}
+#mw .pie-mando .fila-btn[hidden]{display:none!important}
+#mw.mando-rapido .c-resp button{min-height:60px;padding:5px 8px}
+#mw.mando-rapido:has(.c-tiempo) .preg-m{padding-block:7px}#mw.mando-rapido:has(.c-tiempo) .c-fase{padding-block:6px}
+#mw.mando-rapido:has(.c-tiempo) .barra>span{display:none}
 </style>
 </head>
 <body>
@@ -1926,7 +1963,7 @@ function abrirRegistro(datos,accionFoto,guardarFoto,puedeFoto,verFoto=null){
 function actualizarRegistro(datos){
   const r=registroPres;if(!r)return;
   r.datos=datos;
-  const firma=JSON.stringify([datos.equipos.map(e=>e.nombre),datos.famsC,datos.fotosMarcadas,datos.relojManual,datos.fotoRevision]);
+  const firma=JSON.stringify([datos.equipos.map(e=>e.nombre),datos.famsC,datos.fotosMarcadas,datos.relojManual,datos.fotoRevision,datos.previos,datos.ultimas,r.editaPrevios]);
   if(firma===r.firma)return;r.firma=firma;
   const cont=r.d.querySelector('#pres-grupos');
   const prev=[0,1].map(i=>cont.querySelector('#pres-nuevo-'+i)?.value||'');
@@ -1937,15 +1974,22 @@ function actualizarRegistro(datos){
     const des=r.puedeFoto()?'':'disabled';
     return '<div class="foto-ed">'+miniFoto(u,n)+'<div><button type="button" class="foto-boton cam-btn" aria-label="Tomar foto de '+esc(n)+'" data-cam-pres="'+esc(key)+'" data-nombre="'+esc(n)+'" '+des+'>📷 Cámara</button><label class="foto-boton '+(!r.puedeFoto()?'no-foto':'')+'">Galería<input type="file" accept="image/*" aria-label="Elegir foto de '+esc(n)+'" data-foto-pres="'+esc(key)+'" '+des+'></label>'+(marcada?'<button class="mini-accion" data-borrar-foto="'+esc(key)+'" '+des+'>Quitar</button>':'')+'</div></div>';
   };
-  cont.innerHTML=datos.equipos.map((e,i)=>{
+  const gente=r.verFoto?new Map(participantes().map(x=>[norm(x.n),x.foto])):new Map(),prevs=datos.previos||[];
+  const tira=i=>{const l=[...prevs.filter(x=>x.eq===i),...prevs.filter(x=>x.eq!==i)];return l.length?'<div class="previos"><small>⚡ Ya jugaron: '+(r.editaPrevios?'toca para olvidar':'toca para agregar')+'</small><div>'+l.map(x=>'<button type="button" data-previo="'+esc(x.n)+'" data-peq="'+i+'">'+miniFoto(gente.get(norm(x.n)),x.n)+'<span>'+(r.editaPrevios?'✕ ':'')+esc(x.n)+'</span></button>').join('')+'</div></div>':''};
+  const sc2=[...cont.querySelectorAll('.previos>div')].map(x=>x.scrollLeft);
+  cont.innerHTML=(datos.ultimas?'<button type="button" class="btn oro" id="pres-ultimas">↻ Las mismas familias de la última vez<small>'+esc(datos.ultimas.join(' y '))+'</small></button>':'')+(prevs.length?'<button type="button" class="mini-accion" id="pres-editar-previos">'+(r.editaPrevios?'✓ Terminar de editar':'Editar la lista de los que ya jugaron')+'</button>':'')+datos.equipos.map((e,i)=>{
     const l=datos.famsC[i]||[];
-    return '<section class="registro-equipo equipo-'+i+'"><div class="equipo-header">'+foto(String(i),e.nombre)+'<div><small>Familia '+(i+1)+'</small><h3>'+esc(e.nombre)+'</h3><button class="mini-accion" data-fam-pres="'+i+'">Cambiar nombre</button></div></div><div class="personas-pres">'+(l.length?l.map(j=>'<article class="persona-fila">'+foto('p:'+j.pid,j.n)+'<div class="persona-nombre"><b>'+esc(j.n)+'</b><small>'+(j.lider?'Capitán':'Participante')+'</small></div><div class="persona-mandos"><button class="mini-accion" data-cap-pres="'+esc(j.pid)+'" '+(j.lider?'disabled':'')+' title="Hacer capitán">👑</button><button class="mini-accion" data-edit-pres="'+esc(j.pid)+'" title="Editar nombre">✎</button><button class="mini-accion" data-mov-pres="'+esc(j.pid)+'" title="Cambiar de familia">⇄</button><button class="mini-accion" data-del-pres="'+esc(j.pid)+'" title="Quitar jugador">✕</button></div></article>').join(''):'<p class="sin-personas">También pueden jugar solo como familia.</p>')+'</div><form class="registro-add" data-eq-pres="'+i+'"><input id="pres-nuevo-'+i+'" aria-label="Nombre de integrante" placeholder="Nombre de integrante" maxlength="24" required value="'+esc(prev[i])+'"><button type="submit">+ Agregar</button></form></section>';
+    return '<section class="registro-equipo equipo-'+i+'"><div class="equipo-header">'+foto(String(i),e.nombre)+'<div><small>Familia '+(i+1)+'</small><h3>'+esc(e.nombre)+'</h3><button class="mini-accion" data-fam-pres="'+i+'">Cambiar nombre</button></div></div><div class="personas-pres">'+(l.length?l.map(j=>'<article class="persona-fila">'+foto('p:'+j.pid,j.n)+'<div class="persona-nombre"><b>'+esc(j.n)+'</b><small>'+(j.lider?'Capitán':'Participante')+'</small></div><div class="persona-mandos"><button class="mini-accion" data-cap-pres="'+esc(j.pid)+'" '+(j.lider?'disabled':'')+' title="Hacer capitán">👑</button><button class="mini-accion" data-edit-pres="'+esc(j.pid)+'" title="Editar nombre">✎</button><button class="mini-accion" data-mov-pres="'+esc(j.pid)+'" title="Cambiar de familia">⇄</button><button class="mini-accion" data-del-pres="'+esc(j.pid)+'" title="Quitar jugador">✕</button></div></article>').join(''):'<p class="sin-personas">También pueden jugar solo como familia.</p>')+'</div>'+tira(i)+'<form class="registro-add" data-eq-pres="'+i+'"><input id="pres-nuevo-'+i+'" aria-label="Nombre de integrante" placeholder="Nombre de integrante" maxlength="24" required value="'+esc(prev[i])+'"><button type="submit">+ Agregar</button></form></section>';
   }).join('');
   r.d.querySelector('#pres-reloj-manual').checked=!!datos.relojManual;
   if(!r.puedeFoto())r.d.querySelector('#pres-foto-aviso').textContent='Para usar la cámara de este celular, escanea el QR privado del conductor. También puedes cargar las fotos desde el tablero.';
   const enviar=(op,extra)=>r.accionFoto({a:'registroPres',op,...extra});
   cont.querySelectorAll('[data-eq-pres]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const eq=+f.dataset.eqPres,inp=f.querySelector('input'),nombre=inp.value.trim();if(!nombre)return;inp.value='';enviar('agregar',{eq,nombre})});
   cont.querySelectorAll('[data-fam-pres]').forEach(b=>b.onclick=()=>{const eq=+b.dataset.famPres,nombre=prompt('Nombre de la familia',r.datos.equipos[eq].nombre);if(nombre?.trim())enviar('familia',{eq,nombre})});
+  cont.querySelectorAll('.previos>div').forEach((x,i)=>x.scrollLeft=sc2[i]||0);
+  cont.querySelectorAll('[data-previo]').forEach(b=>b.onclick=()=>enviar(r.editaPrevios?'olvidar':'previo',{eq:+b.dataset.peq,nombre:b.dataset.previo}));
+  if(cont.querySelector('#pres-ultimas'))cont.querySelector('#pres-ultimas').onclick=()=>enviar('ultimas',{});
+  if(cont.querySelector('#pres-editar-previos'))cont.querySelector('#pres-editar-previos').onclick=()=>{r.editaPrevios=!r.editaPrevios;actualizarRegistro(r.datos)};
   const jugadores=()=>r.datos.famsC.flat();
   cont.querySelectorAll('[data-edit-pres]').forEach(b=>b.onclick=()=>{const pid=b.dataset.editPres,nombre=prompt('Nombre del jugador',jugadores().find(j=>j.pid===pid)?.n||'');if(nombre?.trim())enviar('editar',{pid,nombre})});
   cont.querySelectorAll('[data-cap-pres]').forEach(b=>b.onclick=()=>enviar('capitan',{pid:b.dataset.capPres}));
@@ -1961,8 +2005,12 @@ function actualizarRegistro(datos){
 function elegirFinalistas(s,aceptar){
   const d=document.createElement('dialog');d.className='invitar registro-pres';document.body.append(d);
   const l=s.famsC?.[s.campeon]||[];
-  d.innerHTML='<h2>Dinero Rápido</h2><p>Elige dos integrantes de '+esc(s.equipos[s.campeon].nombre)+'.</p><form class="registro-finalistas">'+[0,1].map(i=>'<label>Finalista '+(i+1)+'<input name="finalista" list="pres-finalistas" required maxlength="24" value="'+esc(l[i]?.n||'')+'" placeholder="Nombre"></label>').join('')+'<datalist id="pres-finalistas">'+l.map(j=>'<option value="'+esc(j.n)+'"></option>').join('')+'</datalist><label>Preguntas<select name="src"><option value="azar">🎲 Al azar de todas las categorías</option>'+(s.temas||[]).map(x=>'<option value="'+esc(x.nombre)+'">Solo '+esc(x.nombre)+'</option>').join('')+'<option value="lista">Mi lista fija de 5</option></select></label><p>El segundo finalista debe esperar sin escuchar al primero.</p><button class="btn verde">Empezar Dinero Rápido</button><button class="btn gris" type="button" id="pres-cancel-final">Cancelar</button></form>';
-  d.querySelector('form').onsubmit=e=>{e.preventDefault();const ns=[...d.querySelectorAll('input')].map(x=>x.value.trim());if(!ns[0]||!ns[1]||ns[0]===ns[1]){alert('Elige dos finalistas distintos.');return}aceptar(ns[0],ns[1],d.querySelector('[name=src]').value);d.close()};
+  let elegidos=l.length===2?l.map(j=>j.n):[];
+  d.innerHTML='<h2>💰 Dinero Rápido</h2><p>Toca a los dos que van a jugar, en orden.</p><form class="registro-finalistas"><div class="fin-chips">'+l.map(j=>'<button type="button" data-fin="'+esc(j.n)+'"><i></i>'+esc(j.n)+'</button>').join('')+'</div><div class="fin-otros"><label>Va primero<input name="finalista" required maxlength="24" placeholder="Nombre"></label><label>Va después<input name="finalista" required maxlength="24" placeholder="Nombre"></label></div><details><summary>Elegir las preguntas (opcional)</summary><label>Preguntas<select name="src"><option value="azar">🎲 Al azar de todas las categorías</option>'+(s.temas||[]).map(x=>'<option value="'+esc(x.nombre)+'">Solo '+esc(x.nombre)+'</option>').join('')+'<option value="lista">Mi lista fija de 5</option></select></label></details><button class="btn verde">Seguir</button><button class="btn gris" type="button" id="pres-cancel-final">Cancelar</button></form>';
+  const campos=[...d.querySelectorAll('[name=finalista]')],pintarFin=()=>{campos.forEach((x,i)=>x.value=elegidos[i]||'');marcar()},marcar=()=>d.querySelectorAll('[data-fin]').forEach(b=>{const i=campos.findIndex(x=>x.value.trim()===b.dataset.fin);b.classList.toggle('si',i>=0);b.querySelector('i').textContent=i>=0?i+1:''});
+  d.querySelectorAll('[data-fin]').forEach(b=>b.onclick=()=>{const n=b.dataset.fin;elegidos=campos.map(x=>x.value.trim()).filter(Boolean);elegidos=elegidos.includes(n)?elegidos.filter(x=>x!==n):[...elegidos.slice(0,1),n].slice(-2);if(elegidos.length>2)elegidos.shift();pintarFin()});
+  campos.forEach(x=>x.oninput=marcar);pintarFin();
+  d.querySelector('form').onsubmit=e=>{e.preventDefault();const ns=campos.map(x=>x.value.trim());if(!ns[0]||!ns[1]||norm(ns[0])===norm(ns[1])){alert('Elige dos finalistas distintos.');return}aceptar(ns[0],ns[1],d.querySelector('[name=src]').value);d.close()};
   d.querySelector('#pres-cancel-final').onclick=()=>d.close();d.onclose=()=>d.remove();d.showModal();
 }
 
@@ -2085,7 +2133,7 @@ const multDe = orden => orden===3?2:orden===4?3:1;
 const nombreMult = m => m===3 ? 'TRIPLE' : m===2 ? 'DOBLE' : 'SIMPLE';
 const REGLAS = [
   '<b>Cara a cara:</b> pasa uno de cada familia. El primero que presiona el botón contesta. Si no dice la respuesta #1, contesta el otro, y gana el control quien diga la respuesta más alta.',
-  '<b>Jugar o pasar:</b> el líder 👑 de la familia con el control decide si juegan la pregunta o se la pasan a la otra familia.',
+  '<b>El turno:</b> la familia que gana el cara a cara juega la pregunta. (En Ajustes puedes activar que el líder 👑 elija entre jugar o pasar.)',
   '<b>Por turnos:</b> la familia que juega contesta uno por uno hasta descubrir todo el tablero y se lleva los puntos.',
   '<b>3 taches = robo:</b> si fallan tres veces, la otra familia tiene UNA oportunidad (la da su líder). Si atina, se roba todos los puntos.',
   '<b>Victoria</b> · Las tres primeras rondas valen sencillo, la cuarta doble y la quinta triple. La primera familia que suma 300 gana.',
@@ -2169,7 +2217,85 @@ function desbloquearSonido(){
   (cargarClips.els||[]).forEach(el=>{if(el.listo)return;el.listo=true;el.muted=true;el.play().then(()=>{el.pause();el.currentTime=0;el.muted=false}).catch(()=>{el.muted=false;el.listo=false})});
   if(window.parent!==window)try{window.parent.desbloquearSonido?.()}catch{}
 }
+window.desbloquearSonido=desbloquearSonido; // el control integrado lo llama desde su marco
 for(const e of ['pointerdown','touchend','click','keydown'])document.addEventListener(e,desbloquearSonido,true);
+
+/* ---------- reglas y ritmo (se guardan en este aparato) ---------- */
+const VELOCIDADES=[[.85,'Lenta'],[1,'Normal'],[1.2,'Rápida'],[1.4,'Muy rápida'],[1.7,'Rapidísima']];
+const reglas={cuenta321:true,autoJugar:true,autoTache:false,drVoz:false,vel:1.2,cancion:-1};
+function ponerReglas(x,guardar=true){
+  if(!x||typeof x!=='object')return;
+  for(const k of ['cuenta321','autoJugar','autoTache','drVoz'])if(typeof x[k]==='boolean')reglas[k]=x[k];
+  if(VELOCIDADES.some(v=>v[0]===x.vel))reglas.vel=x.vel;
+  if(Number.isInteger(x.cancion)&&x.cancion>=-1&&x.cancion<VILLANCICOS.length)reglas.cancion=x.cancion;
+  if(guardar)store.set('cn-reglas-v1',JSON.stringify(reglas));
+}
+function reglasFormulario(o,relojManual){
+  const si=(n,t,d,v)=>'<label class="regla"><span><b>'+t+'</b><small>'+d+'</small></span><input type="checkbox" name="'+n+'" '+(v?'checked':'')+'></label>';
+  return si('rg-321','Contar 3, 2, 1 después de la pregunta','Apagado: el botón se abre en cuanto termina la pregunta.',o.cuenta321)+
+    si('rg-reloj','El reloj para contestar empieza solo','Apagado: tú lo inicias con un toque.',!relojManual)+
+    si('rg-tache','Al acabarse el tiempo, tache automático','Apagado: el juego te espera para que busques la respuesta.',o.autoTache)+
+    si('rg-pasar','Preguntar si juegan o pasan','Apagado: quien gana el turno juega en automático.',!o.autoJugar)+
+    '<label class="regla"><span><b>Velocidad de la voz</b></span><select name="rg-vel">'+VELOCIDADES.map(v=>'<option value="'+v[0]+'" '+(v[0]===o.vel?'selected':'')+'>'+v[1]+'</option>').join('')+'</select></label>'+
+    '<label class="regla"><span><b>Música de fondo</b></span><select name="rg-cancion"><option value="-1">Todos los villancicos</option>'+VILLANCICOS.map((v,i)=>'<option value="'+i+'" '+(i===o.cancion?'selected':'')+'>'+v.n+'</option>').join('')+'</select></label>';
+}
+const leerReglasForm=f=>{const c=n=>f.querySelector('[name="'+n+'"]');return {reglas:{cuenta321:c('rg-321').checked,autoTache:c('rg-tache').checked,autoJugar:!c('rg-pasar').checked,vel:+c('rg-vel').value,cancion:+c('rg-cancion').value},relojManual:!c('rg-reloj').checked}};
+
+/* ---------- villancicos de fondo (melodías tradicionales, tocadas con campanitas) ----------
+   Cada nota es «nota:tiempos»; los acordes duran lo que dice su número. */
+const VILLANCICOS=[
+ {n:'Navidad, Navidad (Jingle Bells)',bpm:168,c:4,
+  m:'E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4 F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:.5 E5:.5 E5:1 D5:1 D5:1 E5:1 D5:2 G5:2 E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4 F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:.5 E5:.5 G5:1 G5:1 F5:1 D5:1 C5:4',
+  a:'C C C C F C D G C C C C F C G C'},
+ {n:'Te deseamos feliz Navidad',bpm:150,c:3,pre:1,
+  m:'G4:1 C5:1 C5:.5 D5:.5 C5:.5 B4:.5 A4:1 A4:1 A4:1 D5:1 D5:.5 E5:.5 D5:.5 C5:.5 B4:1 G4:1 G4:1 E5:1 E5:.5 F5:.5 E5:.5 D5:.5 C5:1 A4:1 G4:.5 G4:.5 A4:1 D5:1 B4:1 C5:2 G4:1 C5:1 C5:1 C5:1 B4:2 B4:1 C5:1 B4:1 A4:1 G4:2 D5:1 E5:1 D5:1 C5:1 G5:1 G4:1 G4:.5 G4:.5 A4:1 D5:1 B4:1 C5:2',
+  a:'C F D G E Am F C C G D G C C F C'},
+ {n:'Ya llegó la Navidad (Deck the Halls)',bpm:156,c:4,
+  m:'G5:1.5 F5:.5 E5:1 D5:1 C5:1 D5:1 E5:1 C5:1 D5:.5 E5:.5 F5:.5 D5:.5 E5:1.5 D5:.5 C5:1 B4:1 C5:2 G5:1.5 F5:.5 E5:1 D5:1 C5:1 D5:1 E5:1 C5:1 D5:.5 E5:.5 F5:.5 D5:.5 E5:1.5 D5:.5 C5:1 B4:1 C5:2 D5:1.5 E5:.5 F5:1 D5:1 E5:1.5 F5:.5 G5:1 D5:1 E5:.5 F#5:.5 G5:1 A5:.5 B5:.5 C6:1 B5:1 A5:1 G5:2 G5:1.5 F5:.5 E5:1 D5:1 C5:1 D5:1 E5:1 C5:1 A5:.5 A5:.5 A5:.5 A5:.5 G5:1.5 F5:.5 E5:1 D5:1 C5:2',
+  a:'C C G C C C G C G C C G C C F C'},
+ {n:'Noche de paz',bpm:96,c:3,
+  m:'G4:1.5 A4:.5 G4:1 E4:3 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 B4:3 C5:2 C5:1 G4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 F5:1.5 D5:.5 B4:1 C5:3 E5:3 C5:1.5 G4:.5 E4:1 G4:1.5 F4:.5 D4:1 C4:3 C4:3',
+  a:'C C C C G G C C F F C C F F C C G G C C C G C C'}
+];
+const ACORDES={C:[48,52,55],D:[50,54,57],E:[52,56,59],F:[53,57,60],G:[43,47,50],Am:[45,48,52]};
+const midiHz=n=>440*2**((n-69)/12);
+const notaMidi=x=>{const m=/^([A-G])(#?)(\d)$/.exec(x);return {C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]?1:0)+12*(+m[3]+1)};
+const musicaNav={bus:null,cola:[],hasta:0,i:-1,on:false};
+function partituraVillancico(v){ // [{t,d,f,tipo}] en tiempos
+  const l=[];let t=0;
+  for(const x of v.m.split(' ')){const [n,d]=x.split(':');l.push({t,d:+d,f:midiHz(notaMidi(n)),k:'m'});t+=+d}
+  const largo=t,ini=v.pre||0;
+  v.a.split(' ').forEach((a,i)=>{const b=ini+i*v.c,ac=ACORDES[a];if(b>=largo)return;
+    l.push({t:b,d:v.c*.9,f:midiHz(ac[0]-12+(ac[0]<46?12:0)),k:'b'});
+    for(let q=1;q<v.c;q++)for(const n of ac)l.push({t:b+q,d:.8,f:midiHz(n+12),k:'a'});
+    for(let q=0;q<v.c;q+=.5)l.push({t:b+q,d:.1,f:0,k:q%1?'s':'S'});
+  });
+  return {notas:l.sort((x,y)=>x.t-y.t),largo};
+}
+function sonarNota(a,bus,x,t,seg){
+  if(x.k==='s'||x.k==='S'){ // cascabeles
+    const b=musicaNav.ruido??=(()=>{const z=a.createBuffer(1,a.sampleRate*.12,a.sampleRate),d=z.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(a.sampleRate*.022));return z})();
+    const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=7600;f.Q.value=2.2;g.gain.value=x.k==='S'?.34:.17;s.connect(f);f.connect(g);g.connect(bus);s.start(t);return}
+  const toca=(f,v,tipo,dur)=>{const o=a.createOscillator(),g=a.createGain();o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(g);g.connect(bus);o.start(t);o.stop(t+dur+.03)};
+  if(x.k==='m'){const d=Math.max(.75,seg*x.d+.55);toca(x.f*2,.3,'sine',d);toca(x.f,.22,'triangle',d);toca(x.f*5.4,.05,'sine',.16)}
+  else if(x.k==='b')toca(x.f,.3,'triangle',Math.max(.4,seg*x.d));
+  else toca(x.f,.05,'triangle',.45);
+}
+function tocarMusica(activa,baja){ // se llama varias veces por segundo
+  const M=musicaNav;
+  if(!activa||!vMusica||audio?.state!=='running'){if(M.on){M.on=false;M.bus?.gain.setTargetAtTime(0,audio.currentTime,.15);const b=M.bus;M.bus=null;setTimeout(()=>b?.disconnect(),900);M.cola=[]}return}
+  const a=audio;
+  if(!M.on){M.on=true;M.bus=a.createGain();M.bus.gain.value=0;M.bus.connect(a.destination);M.hasta=a.currentTime+.3;M.cola=[]}
+  M.bus.gain.setTargetAtTime(vMusica*(baja?.3:1),a.currentTime,baja?.12:.5);
+  if(M.cancion!==reglas.cancion){M.cancion=reglas.cancion;M.cola=[];M.hasta=a.currentTime+.8}
+  if(!M.cola.length&&M.hasta<a.currentTime+1){
+    M.i=reglas.cancion>=0?reglas.cancion:(M.i+1)%VILLANCICOS.length;
+    const v=VILLANCICOS[M.i],p=partituraVillancico(v),seg=60/v.bpm,ini=Math.max(M.hasta,a.currentTime+.1);
+    M.cola=p.notas.map(x=>({...x,abs:ini+x.t*seg,seg}));M.hasta=ini+p.largo*seg+.9;
+  }
+  while(M.cola.length&&M.cola[0].abs<a.currentTime+.7){const x=M.cola.shift();if(x.abs>=a.currentTime-.05)sonarNota(a,M.bus,x,Math.max(x.abs,a.currentTime),x.seg)}
+}
+try{ponerReglas(JSON.parse(store.get('cn-reglas-v1')||'null'),false)}catch{}
 
 /* ---------- voz (lee en voz alta en la pantalla) ---------- */
 let voz = store.get('cn-voz') !== '0', vozES = null;
@@ -2184,12 +2310,12 @@ function elegirVoz(nombre=preferida){
 }
 try{ elegirVoz(); speechSynthesis.onvoiceschanged = ()=>elegirVoz(); }catch(e){}
 let versionVoz=0;
-function hablar(texto, {cortar=true, demora=0, prueba=null}={}){
-  if(prueba===null&&texto)alSonar?.('voz',texto,{cortar,demora});
+function hablar(texto, {cortar=true, demora=0, prueba=null, vel=reglas.vel}={}){
+  if(prueba===null&&texto)alSonar?.('voz',texto,{cortar,demora,vel});
   if ((!voz && prueba===null) || !('speechSynthesis' in window) || !texto) return;
   demora=Math.max(demora,finClip-Date.now());vozEnCola=Math.max(vozEnCola,Date.now()+demora+500);
   const version=versionVoz; setTimeout(() => { if(version!==versionVoz)return; try{ if (cortar) speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(texto); const v=prueba===null?vozES:(voces().find(x=>x.name===prueba)||voces()[0]); u.lang=v?.lang||'es-MX'; if(v)u.voice=v;
-    const fiesta=texto.includes('¡');u.rate=fiesta?1.06:.97;u.pitch=fiesta?1.14:1.04;u.volume=vVoz; speechSynthesis.speak(u); }catch(e){} }, demora);
+    const fiesta=texto.includes('¡');u.rate=(fiesta?1.05:.98)*vel;u.pitch=fiesta?1.14:1.04;u.volume=vVoz; speechSynthesis.speak(u); }catch(e){} }, demora);
 }
 
 /* ---------- confeti ---------- */
@@ -2415,6 +2541,24 @@ function gestionarSesiones(actual=null){
 
 /* Configuración previa y banco personal: se guardan en este navegador. */
 const CL_BANCO='cn-banco-inicio-v1', CL_CONFIG='cn-config-inicio-v1', CL_INV='cn-aportes-invitaciones-v1', CL_INBOX='cn-aportes-recibidos-v1', CL_OWNER='cn-aportes-owner-v1';
+const CL_GENTE='cn-participantes-v1',CL_ULTIMAS='cn-familias-ultimas-v1';
+const participantes=()=>{const a=leerLocal(CL_GENTE,[]);return Array.isArray(a)?a.filter(x=>x&&typeof x.n==='string'&&norm(x.n)):[]};
+function guardarGente(l){
+  l=l.slice(0,60);
+  for(;;){try{localStorage.setItem(CL_GENTE,JSON.stringify(l));return}catch{const i=l.findLastIndex(x=>x.foto);if(i<0)return;l[i]={...l[i],foto:null}}} // sin espacio: suelta las fotos más viejas
+}
+function recordarGente(nuevos){
+  const m=new Map(participantes().map(x=>[norm(x.n),x]));
+  for(const x of nuevos.slice().reverse()){const k=norm(x.n);if(!k)continue;const antes=m.get(k);m.delete(k);m.set(k,{n:x.n,eq:x.eq,foto:fotoValida(x.foto)?x.foto:antes?.foto||null})}
+  const claves=new Set(nuevos.map(x=>norm(x.n))),l=[...m.values()];
+  guardarGente([...l.filter(x=>claves.has(norm(x.n))).reverse(),...l.filter(x=>!claves.has(norm(x.n)))]);
+}
+// La primera vez junta a quienes ya habían jugado en las salas guardadas en este aparato.
+function juntarGenteAnterior(){
+  if(store.get(CL_GENTE))return;
+  const salas=[];try{for(let i=0;i<localStorage.length;i++){const m=/^tv:([A-Z0-9]+):jug$/.exec(localStorage.key(i));if(m)salas.push([+store.get('tv:'+m[1]+':actualizada')||0,m[1]])}}catch{}
+  salas.sort((a,b)=>a[0]-b[0]).forEach(([,c])=>{const j=leerLocal('tv:'+c+':jug',[]),f=leerLocal('tv:'+c+':fotos',{});if(Array.isArray(j)&&j.length)recordarGente(j.filter(x=>x?.nombre).map(x=>({n:x.nombre,eq:x.eq===1?1:0,foto:f[x.manual?'p:'+x.pid:'j:'+x.fotoId]})))});
+}
 function leerLocal(k,def){try{const x=JSON.parse(store.get(k)||'null');return x??def}catch{return def}}
 function guardarLocal(k,x){try{localStorage.setItem(k,JSON.stringify(x));return true}catch{alert('No hay espacio para guardar. Libera espacio en este navegador.');return false}}
 function bancoInicio(){
@@ -2438,7 +2582,7 @@ function dialogoInicio(titulo,contenido,clase=''){
 }
 function configurarInicio(){
   const c=preferenciasInicio(),b=bancoInicio();
-  const d=dialogoInicio('Configurar próximo juego','<p>Prepara la partida antes de crear una sala. Las sesiones existentes conservan su configuración.</p><button type="button" id="cfg-banco" class="btn oro">📝 Banco de preguntas y categorías</button><form id="cfg-form"><h3>Familias</h3><div class="cfg-cols">'+[0,1].map(i=>'<label>Familia '+(i+1)+'<input name="fam'+i+'" maxlength="24" required value="'+esc(c.nombres[i])+'"><select name="color'+i+'" aria-label="Color de la familia '+(i+1)+'">'+COLORES.map((x,k)=>'<option value="'+k+'" '+(c.colores[i]===k?'selected':'')+'>'+esc(x[0])+'</option>').join('')+'</select></label>').join('')+'</div><h3>Categorías para jugar</h3><div class="fila-btn"><button type="button" id="cfg-todas">Todas</button><button type="button" id="cfg-ninguna">Limpiar</button></div><div id="cfg-categorias" class="centro-cats"></div><label class="check-line"><input type="checkbox" name="mezcla" '+(c.mezcla?'checked':'')+'> Mezclar preguntas al azar</label><h3>Tiempo en segundos</h3><div class="cfg-cols">'+['Cara a cara','Turno normal','Robo','Dinero Rápido 1','Dinero Rápido 2'].map((n,i)=>'<label>'+n+'<input type="number" name="t'+i+'" required min="1" max="180" value="'+c.tiempos[i]+'"></label>').join('')+'</div><label class="check-line"><input type="checkbox" name="manual" '+(c.relojManual?'checked':'')+'> En presencial, iniciar cronómetro manualmente</label><h3>Audio</h3><label class="check-line"><input name="voz" type="checkbox" '+(voz?'checked':'')+'> Locución</label><label class="check-line"><input name="sonido" type="checkbox" '+(sonido?'checked':'')+'> Efectos de sonido</label><label class="check-line"><input name="musica" type="checkbox" '+(musica?'checked':'')+'> Música ambiental</label><p id="cfg-estado" role="status"></p><button type="submit" class="btn verde">Guardar configuración</button></form>','config-inicio');
+  const d=dialogoInicio('Configurar próximo juego','<p>Prepara la partida antes de crear una sala. Las sesiones existentes conservan su configuración.</p><button type="button" id="cfg-banco" class="btn oro">📝 Banco de preguntas y categorías</button><form id="cfg-form"><h3>Familias</h3><div class="cfg-cols">'+[0,1].map(i=>'<label>Familia '+(i+1)+'<input name="fam'+i+'" maxlength="24" required value="'+esc(c.nombres[i])+'"><select name="color'+i+'" aria-label="Color de la familia '+(i+1)+'">'+COLORES.map((x,k)=>'<option value="'+k+'" '+(c.colores[i]===k?'selected':'')+'>'+esc(x[0])+'</option>').join('')+'</select></label>').join('')+'</div><h3>Categorías para jugar</h3><div class="fila-btn"><button type="button" id="cfg-todas">Todas</button><button type="button" id="cfg-ninguna">Limpiar</button></div><div id="cfg-categorias" class="centro-cats"></div><label class="check-line"><input type="checkbox" name="mezcla" '+(c.mezcla?'checked':'')+'> Mezclar preguntas al azar</label><h3>Tiempo en segundos</h3><div class="cfg-cols">'+['Cara a cara','Turno normal','Robo','Dinero Rápido 1','Dinero Rápido 2'].map((n,i)=>'<label>'+n+'<input type="number" name="t'+i+'" required min="1" max="180" value="'+c.tiempos[i]+'"></label>').join('')+'</div><h3>Ritmo y reglas</h3>'+reglasFormulario(reglas,c.relojManual)+'<h3>Audio</h3><label class="check-line"><input name="voz" type="checkbox" '+(voz?'checked':'')+'> Locución</label><label class="check-line"><input name="sonido" type="checkbox" '+(sonido?'checked':'')+'> Efectos de sonido</label><label class="check-line"><input name="musica" type="checkbox" '+(musica?'checked':'')+'> Villancicos de fondo</label><p id="cfg-estado" role="status"></p><button type="submit" class="btn verde">Guardar configuración</button></form>','config-inicio');
   const cats=d.querySelector('#cfg-categorias');
   function render(sel){
     const banco=bancoInicio();
@@ -2450,9 +2594,9 @@ function configurarInicio(){
   d.querySelector('#cfg-ninguna').onclick=()=>cats.querySelectorAll('input').forEach(x=>x.checked=false);
   d.querySelector('#cfg-banco').onclick=()=>{const sel=seleccion(),antes=nombresTemas(bancoInicio().q);abrirBancoInicio(()=>render([...sel,...nombresTemas(bancoInicio().q).filter(x=>!antes.includes(x))]))};
   d.querySelector('form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.currentTarget),temas=seleccion(),estado=d.querySelector('#cfg-estado');if(!temas.length){estado.textContent='Selecciona al menos una categoría con preguntas.';return}
-    const cfg={temas,mezcla:f.has('mezcla'),relojManual:f.has('manual'),nombres:[0,1].map(i=>limpio(f.get('fam'+i),24)),colores:[0,1].map(i=>+f.get('color'+i)),tiempos:[0,1,2,3,4].map(i=>+f.get('t'+i))};
+    const cfg={temas,mezcla:f.has('mezcla'),relojManual:leerReglasForm(e.currentTarget).relojManual,nombres:[0,1].map(i=>limpio(f.get('fam'+i),24)),colores:[0,1].map(i=>+f.get('color'+i)),tiempos:[0,1,2,3,4].map(i=>+f.get('t'+i))};
     if(cfg.nombres.some(n=>!n)){estado.textContent='Escribe los nombres de ambas familias.';return}
-    if(!guardarLocal(CL_CONFIG,cfg))return;voz=f.has('voz');sonido=f.has('sonido');musica=f.has('musica');store.set('cn-voz',voz?'1':'0');store.set('cn-son',sonido?'1':'0');store.set('cn-musica',musica?'1':'0');d.close();actualizarResumenInicio();
+    if(!guardarLocal(CL_CONFIG,cfg))return;ponerReglas(leerReglasForm(d).reglas);voz=f.has('voz');sonido=f.has('sonido');musica=f.has('musica');store.set('cn-voz',voz?'1':'0');store.set('cn-son',sonido?'1':'0');store.set('cn-musica',musica?'1':'0');d.close();actualizarResumenInicio();
   };
 }
 function actualizarResumenInicio(){
@@ -2663,7 +2807,7 @@ else if (condURL) iniciarMovil('conductor', condURL);
 else if (salaURL) iniciarMovil('jugador', salaURL);
 else if(params.has('pantalla'))iniciarTV(params.get('pantalla'),params.get('presencial')==='1'||params.get('presentador')==='1'&&!params.has('celulares'),params.get('presentador')==='1');
 else{
-  $('#inicio').classList.remove('oculto');setTimeout(()=>{rescatarCategorias();actualizarResumenInicio();activarBuzon();avisoAportes()});
+  $('#inicio').classList.remove('oculto');setTimeout(()=>{rescatarCategorias();juntarGenteAnterior();actualizarResumenInicio();activarBuzon();avisoAportes()});
   const anterior=store.get('cn-codigo');
   if(anterior&&store.get('tv:'+anterior+':pin')){const b=$('#reanudar');b.classList.remove('oculto');b.textContent='↩ Seguir con la sala '+nombreDeSala(anterior);b.onclick=()=>location.href=formatoSalaURL(anterior,salasGuardadas().find(x=>x.codigo===anterior)?.modo||'linea')}
 }
@@ -2843,6 +2987,7 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
     try{c.send(s)}catch{}
   }
   const conductores = new Set(); // conexiones de conductor
+  juntarGenteAnterior();
   cargarClips();
   alSonar=(k,x,o)=>{
     const m={t:'son',h:Date.now(),k,x,...o};
@@ -2884,7 +3029,7 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
       if(G.pausa||G.final || (salida===4 && voz && Date.now()<limite && (vozEnCola>Date.now()||window.speechSynthesis?.speaking||window.speechSynthesis?.pending))){
         setTimeout(paso,150);return;
       }
-      salida--; revision++;
+      salida=reglas.cuenta321?salida-1:0; revision++;
       if(salida)sfx.tic();else{sfx.campana();abierto=Date.now()}
       pintar();difundir();
       if(salida)setTimeout(paso,1000);
@@ -2892,7 +3037,7 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
     setTimeout(paso,1100);
   }
   function admiteIdeas(){
-    return !G.presencial&&G.fase==='robo'&&!G.final&&!G.dice&&G.quien&&jugadores.get(G.quien)?.online;
+    return !G.vencido&&!G.presencial&&G.fase==='robo'&&!G.final&&!G.dice&&G.quien&&jugadores.get(G.quien)?.online;
   }
   function actualizarCapitan(){
     if(G.fase==='robo'&&!G.dice&&!jugadores.get(G.quien)?.online){
@@ -2926,11 +3071,12 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
   const enRespuesta=()=>['enf_resp','juego','robo'].includes(G.fase)&&!G.final;
   function contar(nuevo=true,forzado=false){
     if(!enRespuesta()||G.dice)return;
+    G.vencido=false;
     if(nuevo){idTurno=azar();ideas.clear();G.autor=null;G.demora=null}
     if(!nuevo&&forzado){G.demora=null;G.autor=null}
     G.totalMs=duracion()*1000;
     const gracia=nuevo?ponerFoco():0; // el tiempo empieza cuando termina la presentación
-    G.cuenta=G.presencial&&G.relojManual&&!forzado?null:Date.now()+G.totalMs+gracia;
+    G.cuenta=G.relojManual&&!forzado?null:Date.now()+G.totalMs+gracia;
   }
   let foco=null,focoAnterior='';
   function ponerFoco(){
@@ -2952,7 +3098,10 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
   function vencer(){
     if(!G.cuenta||Date.now()<G.cuenta)return false;
     G.cuenta=null;
-    if(enRespuesta()&&!G.dice)accion({a:'tache',automatico:true});
+    if(!enRespuesta()||G.dice)return true;
+    if(reglas.autoTache){accion({a:'tache',automatico:true});return true}
+    // El reloj ya no pone el tache: espera a que el conductor marque lo que alcanzaron a decir.
+    G.vencido=true;G.demora=G.totalMs;G.autor=G.quien;revision++;sfx.fin();hablar('¡Tiempo!');guardar();pintar();difundir();
     return true;
   }
   function registros(){
@@ -2993,7 +3142,7 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
   const historial=[];
   let revision=0;
   const G = {
-    partidaId:azar(),presencial:!!presencial,tableroCel:!!sinTV,relojManual:!!(presencial&&configNueva?.relojManual),stats:[],autor:null,demora:null,pausa:null,
+    partidaId:azar(),presencial:!!presencial,tableroCel:!!sinTV,relojManual:!!configNueva?.relojManual,stats:[],autor:null,demora:null,pausa:null,
     equipos: (configNueva?.nombres||NOMBRES_FAMILIAS).map((n,i) => ({nombre:n, pts:0,color:configNueva?.colores[i]??i})),
     temas:configNueva?.temas||['Navidad'],mezcla:!!configNueva?.mezcla,
     fase: 'lobby',    // lobby | enf | enf_resp | decide | juego | robo | fin | dr
@@ -3050,7 +3199,18 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
     });
     return {temas,mezcla:!!G.mezcla};
   }
+  let relojGente=null,firmaGente='';
+  function anotarGente(){
+    if(relojGente||!jugadores.size)return;
+    relojGente=setTimeout(()=>{relojGente=null;
+      const f=fotos(),l=[...jugadores].sort((a,b)=>a[1].orden-b[1].orden).map(([pid,j])=>({n:j.nombre,eq:j.eq,foto:f[refFoto(pid)]||null}));
+      const firma=JSON.stringify([l.map(x=>[x.n,x.eq,x.foto?.length]),G.equipos.map(e=>[e.nombre,e.color])]);
+      if(!l.length||firma===firmaGente)return;firmaGente=firma;
+      recordarGente(l);guardarLocal(CL_ULTIMAS,G.equipos.map((e,i)=>({nombre:e.nombre,color:e.color,l:l.filter(x=>x.eq===i).map(x=>x.n)})));
+    },2000);
+  }
   function guardar(){
+    anotarGente();
     let lista=historialLocal(),pos=lista.findIndex(p=>p.id===G.partidaId);
     if(G.campeon!=null){
       const entrada={id:G.partidaId,codigo,fecha:pos>=0?lista[pos].fecha:Date.now(),gan:G.campeon,equipos:G.equipos.map(({nombre,pts})=>({nombre,pts})),subita:!!G.subita,dr:G.dr&&G.dr.r.some(col=>col.some(x=>x?.vis))?drTotal():null};
@@ -3205,9 +3365,9 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
         if(m.t==='sync'){enviarCond(conn);return}
         if(m.t==='banco')conn.send({t:'banco',q:PREGUNTAS,d:DINERO_RAPIDO,id:versionBanco});
         if(m.t==='guardarBanco')conn.send({t:'resultado',error:guardarBanco(m.q,m.d,m.id)});
-        if(m.t==='probar')hablar('¡Bienvenidas, familias! ¿Están listas? ¡Que empiece el juego!',{prueba:String(m.nombre||'')});
+        if(m.t==='probar')hablar('¡Bienvenidas, familias! ¿Están listas? ¡Que empiece el juego!',{prueba:String(m.nombre||''),vel:VELOCIDADES.some(v=>v[0]===m.vel)?m.vel:reglas.vel});
         if(m.t==='opciones' && valido(m.tiempos)){
-          tiempos=m.tiempos;
+          tiempos=m.tiempos;if(m.reglas)ponerReglas(m.reglas);if(typeof m.relojManual==='boolean')G.relojManual=m.relojManual;revision++;
           if(m.audio){vSfx=volumen(m.audio.efectos,vSfx);vVoz=volumen(m.audio.voz,vVoz);vMusica=volumen(m.audio.musica,vMusica);musica=!!m.audio.activa;
           store.set('cn-vsfx',String(vSfx));store.set('cn-vvoz',String(vVoz));store.set('cn-vmusica',String(vMusica));store.set('cn-musica',musica?'1':'0')}
           preferida=String(m.nombre||'');voz=!!m.voz;sonido=!!m.sonido;
@@ -3293,7 +3453,7 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
   function mandaLider(pid){ const j=jugadores.get(pid); if (!j) return false; return G.lideres[j.eq]===pid || !liderActivo(j.eq); }
   function puedeTexto(pid){
     const j = jugadores.get(pid); if (!j) return false;
-    if (!['enf_resp','juego','robo'].includes(G.fase)) return false;
+    if (!['enf_resp','juego','robo'].includes(G.fase)||G.vencido) return false;
     if(G.presencial)return false;
     if (G.quien && jugadores.has(G.quien) && jugadores.get(G.quien).online) return pid===G.quien;
     // si quien tiene el turno no tiene celular conectado, puede escribir su familia
@@ -3318,7 +3478,7 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
     const rn = G.reps.map(p => p && jugadores.has(p) ? jugadores.get(p).nombre : null);
     const ln = [0,1].map(eq => { const p=G.lideres[eq]; return p && jugadores.has(p) && jugadores.get(p).eq===eq ? jugadores.get(p).nombre : null; });
     return {
-      t:'estado', sala:nombreSala(), tableroCel:!!G.tableroCel, foco, totalMs:G.totalMs, sonCel:G.sonCel??(G.tableroCel||sinTV?2:0), final:!!G.final, intro:G.fase==='lobby'?intro:null, presencial:!!G.presencial,relojManual:!!G.relojManual, pausa:G.pausa?{ms:G.pausa.ms,dr:G.pausa.dr,motivo:G.pausa.id?'Esperando a '+(nombreDe(G.pausa.id)||'un jugador')+' para recuperar su turno.':''}:null,registros:registros(), subita:!!G.subita,limite:limite(),tituloRonda:tituloRonda(),definicion:G.terminadas>=5&&G.campeon===null, categoria:q?tema(q):'', duelo, salida:G.fase==='enf'?salida:0, espera:espera(), equipos:G.equipos, fase:G.fase, qi:G.qi, totalQ:PREGUNTAS.length, pregunta:q?q.p:'',
+      t:'estado', vencido:!!G.vencido, sala:nombreSala(), tableroCel:!!G.tableroCel, foco, totalMs:G.totalMs, sonCel:G.sonCel??(G.tableroCel||sinTV?2:0), final:!!G.final, intro:G.fase==='lobby'?intro:null, presencial:!!G.presencial,relojManual:!!G.relojManual, pausa:G.pausa?{ms:G.pausa.ms,dr:G.pausa.dr,motivo:G.pausa.id?'Esperando a '+(nombreDe(G.pausa.id)||'un jugador')+' para recuperar su turno.':''}:null,registros:registros(), subita:!!G.subita,limite:limite(),tituloRonda:tituloRonda(),definicion:G.terminadas>=5&&G.campeon===null, categoria:q?tema(q):'', duelo, salida:G.fase==='enf'?salida:0, espera:espera(), equipos:G.equipos, fase:G.fase, qi:G.qi, totalQ:PREGUNTAS.length, pregunta:q?q.p:'',
       n: q ? q.r.length : 0, revel: q ? q.r.map((r,i)=>G.revel[i]?{txt:r[0],pts:r[1],top:r[1]===Math.max(...q.r.map(x=>x[1])),sinAcierto:G.revel[i]===2}:null) : [],
       taches:G.taches, banco:G.banco, mult:G.mult, buzz:G.buzz?{eq:G.buzz.eq,nombre:G.buzz.nombre}:null,
       reps:rn, control:G.control, turno:G.turno, dice:G.dice, ganoRonda:G.ganoRonda, campeon:G.campeon,
@@ -3331,9 +3491,25 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
   function drPublico(){
     const d=G.dr, ahora=Date.now();
     return { j:d.j, nombres:d.nombres, tapar1:d.tapar1, total:drTotal(), meta:META_DINERO_RAPIDO,
-      restante: d.timer ? Math.max(0, d.timer - ahora) : null, durac: tiempos[d.j+2],
+      restante: d.timer ? Math.max(0, d.timer - ahora) : d.resto??null, quieto:d.resto!=null, k:d.k||0, pregunta:d.ver?drPreg()[d.k||0].p:null, drVoz:reglas.drVoz, durac: tiempos[d.j+2],
       agotado:!!d.agotados?.[d.j-1], completos:d.r.map(col=>col.every(x=>x?.vis)), gano:drTotal()>=META_DINERO_RAPIDO,
       filas: d.r.map((col,c)=>col.map(x => c===0&&d.tapar1?null:x && x.vis ? {txt:x.txt, pts:x.pts} : (x ? {lleno:true} : null))) };
+  }
+  const drCorre=()=>!!G.dr&&(!!G.dr.timer||G.dr.resto!=null);
+  const siguienteDR=k=>{const l=G.dr.r[G.dr.j-1];for(let i=1;i<=5;i++){const x=(k+i+5)%5;if(!l[x])return x}return Math.max(0,k)};
+  function reanudarDR(){if(G.dr.resto!=null){G.dr.timer=Date.now()+G.dr.resto;G.dr.resto=null}}
+  function leerDR(){if(reglas.drVoz&&drCorre())hablar(drPreg()[G.dr.k||0].p)}
+  let destapandoDR='';
+  function destaparSolo(){
+    const clave=G.partidaId+'|'+G.dr.j;if(destapandoDR===clave)return;destapandoDR=clave;
+    const paso=()=>{
+      const l=G.dr?.r[G.dr.j-1];
+      if(G.fase!=='dr'||!l||G.partidaId+'|'+G.dr.j!==clave||G.final||drCorre()){destapandoDR='';return}
+      const k=l.findIndex(x=>x&&!x.vis);if(k<0){destapandoDR='';return}
+      accion({a:'dr_revelar',j:G.dr.j,q:k});
+      if(l.some(x=>x&&!x.vis))trasVoz(paso,2400);else destapandoDR='';
+    };
+    setTimeout(paso,60);
   }
   function drPreg(){return G.dr?.q?.length===5?G.dr.q:DINERO_RAPIDO}
   // Cinco preguntas sin repetir: primero una de cada categoría y, si faltan, otra vuelta.
@@ -3391,7 +3567,16 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
     return {i:r.i,motivo:G.revel[r.i]?'Ya descubierta':['','Posible coincidencia','Posible error de escritura','Sinónimo posible','Variante de número','Coincidencia exacta'][r.n]};
   }
   function familiasMando(){return [0,1].map(eq=>[...jugadores].filter(([,j])=>j.eq===eq).sort((a,b)=>a[1].orden-b[1].orden).map(([pid,j])=>({pid,n:j.nombre,on:j.online,lider:G.lideres[eq]===pid,manual:!!j.manual})))}
-  function datosPresencial(){return {equipos:G.equipos,famsC:familiasMando(),relojManual:G.relojManual,fotosMarcadas:Object.keys(fotos()),fotoRevision:G.fotoRevision||0}}
+  function previos(){
+    const estan=new Set([...jugadores.values()].map(j=>norm(j.nombre))),u=leerLocal(CL_ULTIMAS,null);
+    return {previos:participantes().filter(x=>!estan.has(norm(x.n))).slice(0,40).map(x=>({n:x.n,eq:x.eq,f:!!x.foto})),ultimas:!jugadores.size&&Array.isArray(u)&&u.length===2&&u.some(x=>x.l?.length)?u.map(x=>x.nombre+' ('+x.l.length+')'):null};
+  }
+  function agregarPrevio(eq,nombre){
+    const x=participantes().find(x=>norm(x.n)===norm(nombre));if(!x||jugadores.size>=40||[...jugadores.values()].some(j=>norm(j.nombre)===norm(x.n)))return;
+    const id='m'+azar();jugadores.set(id,{nombre:limpio(x.n,24),eq,manual:true,online:true,conn:null,orden:ordenSig++});if(!liderActivo(eq))G.lideres[eq]=id;
+    if(fotoValida(x.foto)){const f=fotos();f['p:'+id]=x.foto;store.set(llave('fotos'),JSON.stringify(f));G.fotoRevision=(G.fotoRevision||0)+1}
+  }
+  function datosPresencial(){return {...previos(),equipos:G.equipos,famsC:familiasMando(),relojManual:G.relojManual,fotosMarcadas:Object.keys(fotos()),fotoRevision:G.fotoRevision||0}}
   function enviarCond(conn){
     const s = publico(); s.rol='conductor';
     const q = PREGUNTAS[G.qi];
@@ -3401,12 +3586,12 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
     s.lista = disponibles().map(i=>({i,p:PREGUNTAS[i].p,c:tema(PREGUNTAS[i])})); s.usadas = G.usadas; s.final = G.final; s.cuenta = !!G.cuenta;
     const sugerida=sugerencia();s.sug=sugerida?.i??-1;s.motivo=sugerida?.motivo;
     s.archivo=historialLocal().filter(p=>p.codigo===codigo);
-    s.opciones={tiempos,voz,sonido,audio:{efectos:vSfx,voz:vVoz,musica:vMusica,activa:musica},preferida,voces:voces().map(v=>v.name),actual:vozES?.name||'Voz del sistema',seg:duracion(),sintesis:!!window.speechSynthesis};
+    s.opciones={tiempos,reglas,voz,sonido,audio:{efectos:vSfx,voz:vVoz,musica:vMusica,activa:musica},preferida,voces:voces().map(v=>v.name),actual:vozES?.name||'Voz del sistema',seg:duracion(),sintesis:!!window.speechSynthesis};
     s.verQR=verQR;s.revision=revision;s.turnoId=idTurno;
     s.deshacer=historial.at(-1)?.nombre || '';
     s.msCuenta=Math.max(0,(G.cuenta||0)-Date.now());
     if(s.espera)s.confirmaciones=[...jugadores].filter(([,j])=>j.online).map(([p,j])=>({nombre:j.nombre,eq:j.eq,ok:G.preparar.ids.includes(p)}));
-    s.famsC = familiasMando();if(G.presencial){s.fotosMarcadas=Object.keys(fotos());s.fotoRevision=G.fotoRevision||0;}
+    s.famsC = familiasMando();if(G.presencial&&G.fase==='lobby')Object.assign(s,previos());if(G.presencial){s.fotosMarcadas=Object.keys(fotos());s.fotoRevision=G.fotoRevision||0;}
     s.drQ = drPreg().map(x=>({p:x.p, cat:x.cat, r:x.r.map(r=>({txt:r[0],pts:r[1]}))}));
     if (G.dr) s.drFull = G.dr.r;
     try{ conn.send(s); }catch(e){}
@@ -3428,6 +3613,7 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
     s.puedeBuzz = G.fase==='enf' && !salida && !G.final && !G.buzz && G.reps.includes(pid);
     s.gane = !!(G.buzz && G.buzz.pid===pid);
     s.puedeTexto = puedeTexto(pid)&&enRespuesta();
+    if(s.dr?.pregunta&&G.dr.j===1&&norm(jugadores.get(pid)?.nombre)===norm(G.dr.nombres[1]))s.dr.pregunta=null; // el segundo finalista no debe verla
     s.turnoId=idTurno;
     s.msCuenta=Math.max(0,(G.cuenta||0)-Date.now());
     s.totalMs=G.totalMs;
@@ -3474,24 +3660,48 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
     animarTachePantalla(ev);
     mostrarTaches.t=setTimeout(()=>{if(golpeVisual!==ev)return;golpeVisual=null;pintarTachesTV();visores.forEach(enviarVisor)},1700);
   }
+  // Espera a que termine la voz (y un mínimo de tiempo) antes de seguir.
+  function trasVoz(fn,minimo){
+    const t=Date.now(),iv=setInterval(()=>{
+      const ya=Date.now()-t;if(ya<minimo||G.pausa)return;
+      if(ya<12000&&voz&&(vozEnCola>Date.now()||window.speechSynthesis?.speaking||window.speechSynthesis?.pending))return;
+      clearInterval(iv);fn();
+    },150);
+  }
+  // Al terminar la ronda destapa una por una las que nadie dijo, de la menos a la más popular.
+  function decirFaltantes(minimo,alFin){
+    const clave=G.partidaId+'|'+G.qi,q=PREGUNTAS[G.qi];let primera=true;
+    const paso=()=>{
+      if(G.partidaId+'|'+G.qi!==clave||G.fase!=='fin'||G.final)return;
+      const i=G.revel.lastIndexOf(false);
+      if(i<0||!q){alFin?.();return}
+      const quedan=G.revel.filter(x=>!x).length;
+      G.revel[i]=2;revision++;sfx.tic();
+      hablar((primera?(quedan===1?'Solo faltaba: ':'Las que faltaron son: '):quedan===1?'Y ':'')+q.r[i][0]+'.',{cortar:false});
+      primera=false;guardar();pintar();difundir();
+      trasVoz(paso,quedan>1?1500:1300);
+    };
+    if(G.revel.every(Boolean))trasVoz(()=>{if(G.partidaId+'|'+G.qi===clave&&G.fase==='fin')alFin?.()},minimo);else trasVoz(paso,minimo);
+  }
   function premiar(eq){
     G.equipos[eq].pts += G.banco; G.ganoRonda = eq; G.fase='fin'; G.dice=null; G.cuenta=null; G.quien=null;
     G.terminadas++;
     const nuevoCampeon = G.campeon===null && (G.subita||G.equipos[eq].pts >= META_PUNTOS);
     if (nuevoCampeon) G.campeon = eq;
-    G.preparar=null;
+    G.preparar=null;let alTerminar=null;
     if(G.campeon===null && sigPregunta()>=0){
       const id=azar();
       G.preparar={id,ids:[],preguntado:false};
-      setTimeout(()=>{
+      alTerminar=()=>{
         if(espera()?.id!==id||G.preparar.preguntado)return;
         G.preparar.preguntado=true;preguntarListos();guardar();
-      },3200);
+      };
     }
     const partida=G.partidaId,celebrar=()=>{if(G.partidaId!==partida||G.fase!=='fin')return;
     nuevoCampeon?sfx.triunfo():sfx.fanfarria(); confeti(nuevoCampeon ? 400 : 160);
     hablar(nuevoCampeon ? `¡${G.equipos[eq].nombre} gana el juego ${G.subita?'en muerte súbita':'con '+G.equipos[eq].pts+' puntos'}! ¡Vamos al Dinero Rápido!` : `${G.equipos[eq].nombre} se lleva ${G.banco} puntos`, {cortar:false, demora:300});
     };
+    decirFaltantes((recienDestapada()?2350:0)+(nuevoCampeon?5600:2600),alTerminar);
     if(recienDestapada())setTimeout(()=>{celebrar();pintar()},2350);else celebrar(); // primero se ve la respuesta
   }
   function alBuzz(){
@@ -3510,6 +3720,12 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
   function darControl(eq){
     G.control = eq; G.fase = 'decide'; G.enf = null; G.cuenta = null; G.dice = null;
     G.quien = liderOAlguien(eq);
+    if(reglas.autoJugar){
+      G.turno=eq;G.fase='juego';G.taches=0;G.quien=siguienteQuien(eq,G.reps[eq]);
+      hablar(`¡${G.equipos[eq].nombre} gana el turno y juega! Contesta ${nombreDe(G.quien)||'la familia'}`,{cortar:false,demora:400});
+      if(G.revel.every(Boolean))premiar(eq);else contar();
+      return;
+    }
     hablar(`¡${G.equipos[eq].nombre} gana el control! ¿Juegan o pasan?`, {cortar:false, demora:400});
   }
   function nuevoEnf(){
@@ -3524,7 +3740,7 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
     if (i >= q.r.length || (i >= 0 && G.revel[i])) return;
     if (G.fase === 'fin') { if (i >= 0) { G.revel[i] = 2; sfx.tic();hablar('Respuesta que faltó. '+ranking(q.r,i,q.r[i][1]*G.mult)+' No suma al marcador.'); } return; }
     if (!['enf_resp','juego','robo'].includes(G.fase)) return;
-    registrar(i,q);G.autor=null;G.demora=null;
+    registrar(i,q);G.autor=null;G.demora=null;agotado=agotado||!!G.vencido;G.vencido=false;
     const persona=G.dice?.nombre||nombreDe(G.quien)||'';
     G.cuenta = null; G.dice = null;
     if (i >= 0) { ultimoDestape=Date.now(); G.revel[i] = true; G.banco += q.r[i][1] * G.mult; if(q.r[i][1]===Math.max(...q.r.map(r=>r[1])))sfx.mejor();else sfx.correcto(); hablar(`${['¡Muy bien','¡Eso es','¡Excelente'][i%3]}${persona?', '+persona:''}! ${ranking(q.r,i,q.r[i][1]*G.mult)}`); }
@@ -3586,16 +3802,16 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
     if(m.a==='continuar'){continuar();return}
     if(G.pausa)return;
     if(G.campeon!==null && ['siguiente','lobby','ajustar'].includes(m.a))return;
-    if(m.a==='final'&&((G.campeon===null&&!G.final)||G.dr?.timer))return;
+    if(m.a==='final'&&((G.campeon===null&&!G.final)||drCorre()))return;
     if(m.a==='dr_iniciar'&&(G.campeon===null||G.fase!=='fin'))return;
     if(typeof m.a!=='string')return;
     if(m.a.startsWith('dr_')&&m.a!=='dr_iniciar'&&(G.fase!=='dr'||!G.dr))return;
-    if(m.revision!=null && m.revision!==revision && !['saltarPresentacion','dr_asignar'].includes(m.a)){ difundirCond(); return; }
+    if(m.revision!=null && m.revision!==revision && !['saltarPresentacion','dr_asignar','dr_ver','dr_saltar','dr_pausa','detener'].includes(m.a)){ difundirCond(); return; }
     if(m.a==='presentarFamilias'&&G.fase==='lobby'){iniciarPresentacion();return}
     if(m.a==='saltarPresentacion'&&G.fase==='lobby'&&intro){terminarPresentacion(true);revision++;pintar();difundir();return}
-    if(m.a==='revancha'&&(G.campeon==null||G.dr?.timer))return;
+    if(m.a==='revancha'&&(G.campeon==null||drCorre()))return;
     if((m.a==='respuestaPres'||m.a==='retirarRespuestaPres'||m.a==='detener'&&m.turnoId!=null)&&(!enRespuesta()||m.turnoId!==idTurno||((m.a!=='detener')&&!G.presencial))){difundirCond();return}
-    if(!m.automatico && ['tache','revelar','cuenta','detener','respuestaPres','retirarRespuestaPres'].includes(m.a) && vencer())return;
+    if(!m.automatico && ['tache','revelar','cuenta','detener','respuestaPres','retirarRespuestaPres'].includes(m.a) && vencer() && reglas.autoTache)return;
     if(verQR&&(corregibles.has(m.a)||['siguiente','deshacer','cuenta','final','reiniciar','dr_iniciar','dr_tiempo'].includes(m.a))){verQR=false;relojQR=false}
     const nombre=m.automatico?'tiempo agotado':corregibles.get(m.a);
     const antes=nombre && G.fase!=='dr' ? JSON.stringify(G) : null;
@@ -3603,7 +3819,7 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
       if(G.fase==='dr')return;
       const paso=historial.pop();
       if(!paso)return;
-      Object.assign(G,JSON.parse(paso.estado),{cuenta:null,temas:G.temas,mezcla:G.mezcla});
+      Object.assign(G,JSON.parse(paso.estado),{cuenta:null,vencido:false,temas:G.temas,mezcla:G.mezcla});
       revision++;
       versionVoz++;
       window.speechSynthesis?.cancel();
@@ -3617,6 +3833,9 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
         const eq=m.eq===1?1:0,n=limpio(m.nombre,24),p=String(m.pid||''),j=jugadores.get(p);
         if(m.op==='familia'){if(!n)return;G.equipos[eq].nombre=n}
         else if(m.op==='agregar'){if(!n||jugadores.size>=40)return;const id='m'+azar();jugadores.set(id,{nombre:n,eq,manual:true,online:true,conn:null,orden:ordenSig++});if(!liderActivo(eq))G.lideres[eq]=id}
+        else if(m.op==='previo')agregarPrevio(eq,m.nombre);
+        else if(m.op==='olvidar'){guardarGente(participantes().filter(x=>norm(x.n)!==norm(m.nombre)))}
+        else if(m.op==='ultimas'){const u=leerLocal(CL_ULTIMAS,[]);if(jugadores.size||!Array.isArray(u))return;u.slice(0,2).forEach((x,i)=>{const nom=limpio(x.nombre,24);if(nom)G.equipos[i].nombre=nom;if(COLORES[x.color])G.equipos[i].color=x.color;(x.l||[]).forEach(n=>agregarPrevio(i,n))})}
         else if(j?.manual){
           if(m.op==='editar'&&n)j.nombre=n;
           else if(m.op==='capitan')G.lideres[j.eq]=p;
@@ -3657,7 +3876,7 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
         break; }
       case 'leer': { if (G.fase==='dr') hablar('¡Dinero Rápido!'); else leerPregunta(); break; }
       case 'detener': {
-        if(G.presencial&&G.cuenta&&enRespuesta()&&!G.dice){G.demora=Math.max(0,G.totalMs-(G.cuenta-Date.now()));G.autor=G.quien}
+        if(G.cuenta&&enRespuesta()&&!G.dice){G.demora=Math.max(0,G.totalMs-(G.cuenta-Date.now()));G.autor=G.quien}
         G.cuenta=null;break; }
       case 'respuestaPres': {
         if(!G.presencial||!enRespuesta())return;
@@ -3712,38 +3931,45 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
         ponerFoco();sfx.jingle(); hablar(`¡Dinero Rápido! Juegan ${G.dr.nombres[0]} y ${G.dr.nombres[1]}. Necesitan ${META_DINERO_RAPIDO} puntos.`, {demora:1800}); break; }
       case 'dr_cambiar': {
         const ks=(m.k==null?[0,1,2,3,4]:[m.k|0]).filter(k=>k>=0&&k<5);
-        if(G.dr.timer||!G.dr.q||ks.some(k=>G.dr.r.some(col=>col[k]))||G.dr.agotados?.some(Boolean))break;
+        if(drCorre()||!G.dr.q||ks.some(k=>G.dr.r.some(col=>col[k]))||G.dr.agotados?.some(Boolean))break;
         const nuevas=sortearDR(G.dr.src==='lista'?'azar':G.dr.src,ks.length,G.dr.q.map(q=>q.p));
         if(nuevas.length===ks.length)ks.forEach((k,i)=>G.dr.q[k]=nuevas[i]);revision++;break; }
-      case 'dr_jugador': { if(!G.dr||G.dr.timer) break; G.dr.j = m.j===2?2:1; G.dr.tapar1 = G.dr.j===2&&!G.dr.r[1].every(x=>x?.vis);ponerFoco();revision++; break; }
-      case 'dr_tiempo': { if(!G.dr||G.dr.timer||G.dr.r[G.dr.j-1].every(x=>x?.vis)) break;
+      case 'dr_jugador': { if(!G.dr||drCorre()) break; G.dr.j = m.j===2?2:1;G.dr.ver=false;G.dr.k=0;destapandoDR=''; G.dr.tapar1 = G.dr.j===2&&!G.dr.r[1].every(x=>x?.vis);ponerFoco();revision++; break; }
+      case 'dr_tiempo': { if(!G.dr||drCorre()||G.dr.r[G.dr.j-1].every(x=>x?.vis)) break;
         (G.dr.agotados??=[false,false])[G.dr.j-1]=false;
         if(G.dr.j===2)G.dr.tapar1=true;
-        G.dr.timer = Date.now() + tiempos[G.dr.j+2]*1000; revision++;sfx.campana(); break; }
-      case 'dr_parar': { if(!G.dr) break; G.dr.timer=null; (G.dr.agotados??=[false,false])[G.dr.j-1]=true;revision++; break; }
+        G.dr.timer = Date.now() + tiempos[G.dr.j+2]*1000; G.dr.resto=null;G.dr.k=siguienteDR(-1);G.dr.ver=true;revision++;sfx.campana();leerDR(); break; }
+      case 'dr_pausa': { if(m.on===false)reanudarDR();else if(G.dr.timer){G.dr.resto=Math.max(500,G.dr.timer-Date.now());G.dr.timer=null} revision++; break; }
+      case 'dr_ver': { const k=m.q|0;if(k>=0&&k<5&&drCorre()){G.dr.k=k;revision++;leerDR()} break; }
+      case 'dr_saltar': { if(!drCorre())break;G.dr.k=siguienteDR(m.q|0);reanudarDR();revision++;leerDR();break; }
+      case 'dr_voz': { ponerReglas({drVoz:!reglas.drVoz});revision++;break; }
+      case 'dr_auto': { if(!drCorre())destaparSolo();break; }
+      case 'dr_parar': { if(!G.dr) break; G.dr.timer=null;G.dr.resto=null;G.dr.ver=false; (G.dr.agotados??=[false,false])[G.dr.j-1]=true;revision++; break; }
       case 'dr_asignar': {
         if(!G.dr) break; const c=(m.j===2?2:1)-1, k=m.q|0; if(k<0||k>4||G.dr.r[c][k]?.vis||c!==G.dr.j-1) break;
-        if((m.i>=0&&G.dr.r[1-c][k]?.i===m.i)||(m.i===-1&&norm(m.txt)&&norm(m.txt)===norm(G.dr.r[1-c][k]?.txt)&&!['sin respuesta','otra respuesta'].includes(norm(m.txt)))){sfx.tache();mostrarTaches(1);hablar('¡Repetida! Dime otra.');break}
+        if((m.i>=0&&G.dr.r[1-c][k]?.i===m.i)||(m.i===-1&&norm(m.txt)&&norm(m.txt)===norm(G.dr.r[1-c][k]?.txt)&&!['sin respuesta','otra respuesta'].includes(norm(m.txt)))){sfx.tache();mostrarTaches(1);hablar('¡Repetida! Dime otra.');reanudarDR();revision++;break}
         const dq = drPreg()[k]; if(!dq) break;
         if (m.i===-1) G.dr.r[c][k] = {txt: limpio(m.txt,30)||'—', pts:0, vis:false, i:-1};
         else if (dq.r[m.i]) G.dr.r[c][k] = {txt: dq.r[m.i][0], pts: dq.r[m.i][1], vis:false, i:m.i};
         else G.dr.r[c][k] = null;
-        if(G.dr.timer&&G.dr.r[c].every(Boolean)){G.dr.timer=null;(G.dr.agotados??=[false,false])[c]=true;sfx.campana()} // ya contestó las cinco
+        const corria=drCorre();G.dr.k=siguienteDR(k);
+        if(corria&&!G.dr.r[c].every(Boolean)){reanudarDR();leerDR()}
+        if(corria&&G.dr.r[c].every(Boolean)){G.dr.timer=null;G.dr.resto=null;G.dr.ver=false;(G.dr.agotados??=[false,false])[c]=true;sfx.campana()} // ya contestó las cinco
         revision++;break; }
       case 'dr_faltan': {
-        const c=G.dr.j-1;if(G.dr.timer)break;
+        const c=G.dr.j-1;if(drCorre())break;
         G.dr.r[c]=G.dr.r[c].map(x=>x||{txt:'Sin respuesta',pts:0,vis:false,i:-1});(G.dr.agotados??=[false,false])[c]=true;
         revision++;break; }
       case 'dr_revelar':
       case 'dr_revtodo': {
-        if(!G.dr||G.dr.timer)break; const c=(m.j===2?2:1)-1;
+        if(!G.dr||drCorre())break; const c=(m.j===2?2:1)-1;
         if(c!==G.dr.j-1)break;
         const indices=m.a==='dr_revtodo'?[0,1,2,3,4]:[m.q|0];
         let cambio=false;
         for(const k of indices){
           if(k<0||k>4)continue;
           const x=G.dr.r[c][k];if(!x||x.vis)continue;
-          x.vis=true;cambio=true;
+          x.vis=true;cambio=true;if(m.a==='dr_revelar'){G.dr.k=k;G.dr.ver=true}else G.dr.ver=false;
           if(m.a==='dr_revelar'){x.pts>0?sfx.correcto():sfx.tache();hablar(drPreg()[k].r[x.i]?ranking(drPreg()[k].r,x.i,x.pts):x.txt+'… '+x.pts+' puntos')}
         }
         if(!cambio)break;revision++;
@@ -3752,9 +3978,9 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
         if(drTotal()>=META_DINERO_RAPIDO&&!G.dr.gano){G.dr.gano=true;sfx.triunfo();confeti(500);hablar('¡Llegaron a '+META_DINERO_RAPIDO+' puntos! ¡Ganaron el Dinero Rápido!',{cortar:false,demora:700})}
         else if(G.dr.r.every(col=>col.every(x=>x?.vis))&&!G.dr.gano)hablar('¡Terminaron con '+drTotal()+' puntos! Gracias por jugar.',{cortar:false,demora:700});
         break; }
-      case 'dr_tapar': { if(!G.dr||G.dr.timer) break; G.dr.tapar1 = !G.dr.tapar1;revision++; break; }
+      case 'dr_tapar': { if(!G.dr||drCorre()) break; G.dr.tapar1 = !G.dr.tapar1;revision++; break; }
       case 'dr_repetida': { sfx.tache(); mostrarTaches(1); break; }
-      case 'dr_salir': { G.dr.timer=null; G.dr.tapar1=false; G.fase = G.qi>=0 ? 'fin' : 'lobby'; break; }
+      case 'dr_salir': { G.dr.timer=null;G.dr.resto=null;G.dr.ver=false; G.dr.tapar1=false; G.fase = G.qi>=0 ? 'fin' : 'lobby'; break; }
     }
     if(!enRespuesta())G.cuenta=null;
     if(antes && antes!==JSON.stringify(G)){
@@ -3776,7 +4002,7 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
     if (!G.dr || !G.dr.timer) { ultSeg=null; return; }
     const r = G.dr.timer - Date.now(); const s = Math.ceil(r/1000);
     if (s !== ultSeg) { ultSeg = s; if (s<=5 && s>0) sfx.tic(); }
-    if (r <= 0) { G.dr.timer=null;(G.dr.agotados??=[false,false])[G.dr.j-1]=true;revision++;sfx.fin();hablar('¡Tiempo!');guardar(); difundir(); }
+    if (r <= 0) { G.dr.timer=null;G.dr.ver=false;(G.dr.agotados??=[false,false])[G.dr.j-1]=true;revision++;sfx.fin();hablar('¡Tiempo!');guardar(); difundir(); }
     pintarDR();
   }, 200);
 
@@ -3800,16 +4026,10 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
   }, 100);
 
   /* ----- dibujo de la TV ----- */
-  let pulso=0;
   setInterval(()=>{
-    if(G.pausa||!musica||!['enf_resp','juego','robo','dr'].includes(G.fase)||G.final||document.hidden||audio?.state!=='running'||(G.fase==='dr'&&!G.dr?.timer)){pulso=0;return}
-    if(window.speechSynthesis?.speaking)return;
-    const intenso=G.fase==='robo'||G.subita;
-    const notas=intenso?[110,165,220,165,110,165,233,165]:[130.81,196,261.63,196,146.83,220,293.66,220];
-    const nota=notas[pulso++%8];
-    tono(nota,0,.28,'triangle',.16,'musica');
-    if(pulso%2)tono(nota/2,0,.3,'sine',.1,'musica');
-  },420);
+    const sigue=musica&&!G.pausa&&!document.hidden&&!intro;
+    tocarMusica(sigue,window.speechSynthesis?.speaking||finClip>Date.now()||G.fase==='enf'&&!!salida);
+  },200);
   // Los puntos suben contando después de que se destapa la respuesta.
   function contarNumero(el,valor,espera){
     if(el.dataset.meta===String(valor))return;
@@ -3905,9 +4125,10 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
       const titulo=salida===4?'Cara a cara':salida?'Prepárense':'¡YA!';
       t=`<span class="salida">${titulo} ${salida>0&&salida<4?salida:''}</span> ${esc(P.reps[0]||G.equipos[0].nombre)} vs ${esc(P.reps[1]||G.equipos[1].nombre)}`;
     }
+    if(G.vencido&&enRespuesta())t='<b class="tk-tiempo">⏰ ¡Tiempo!</b> '+t;
     const alerta=G.fase==='juego'&&G.taches===2;
     $('#tv').classList.toggle('alerta-robo',alerta);
-    if(alerta||G.fase==='robo') t=momento(P)+'<div>Contesta '+participante(alerta?G.turno:1-G.turno)+'</div>';
+    if(alerta||G.fase==='robo') t=momento(P)+'<div>Contesta '+participante(alerta?G.turno:1-G.turno)+(G.vencido?' · ⏰ ¡Tiempo!':'')+'</div>';
     if(P.revel.some(r=>r?.sinAcierto))t+=' <span class="sin-acierto-leyenda">No acertadas · no suman</span>';
     $('#ticker').innerHTML = t;
 
@@ -3938,8 +4159,9 @@ async function iniciarTV(solicitada,presencial=false,presentador=false,sinTV=nul
       `<div class="dr-fila ${x&&x.txt!==undefined?'vis':''}"><div class="t">${x&&x.txt!==undefined?esc(x.txt):''}</div><div class="p">${x&&x.txt!==undefined?x.pts:''}</div></div>`).join('')}</div>`;
     const seg = P.restante!=null ? Math.ceil(P.restante/1000) : null;
     const gano = P.total >= META_DINERO_RAPIDO;
-    $('#dr-tv').innerHTML = col(0) + col(1) + `<div class="dr-pie" style="grid-column:1/-1">
-      <div class="dr-reloj ${seg!=null&&seg<=5?'poco':''}">${seg!=null ? seg : (P.agotado||P.completos[d.j-1] ? 0 : tiempos[d.j+2])}</div>
+    $('#dr-tv').classList.toggle('con-pregunta',!!P.pregunta);
+    $('#dr-tv').innerHTML = (P.pregunta?`<div class="dr-pregunta"><small>Pregunta ${P.k+1} de 5</small><strong>${esc(P.pregunta)}</strong></div>`:'') + col(0) + col(1) + `<div class="dr-pie" style="grid-column:1/-1">
+      <div class="dr-reloj ${seg!=null&&seg<=5?'poco':''} ${P.quieto?'quieto':''}">${seg!=null ? seg : (P.agotado||P.completos[d.j-1] ? 0 : tiempos[d.j+2])}</div>
       <div class="dr-total"><small>${P.completos.every(Boolean)?'Ronda terminada':P.agotado?'Tiempo terminado':'Meta de '+P.meta+' puntos'}</small><div><b>${P.total}</b><span> / ${P.meta}</span></div><div class="dr-progreso"><i style="width:${Math.min(100,P.total/P.meta*100)}%"></i></div></div>
       ${gano?'<div class="gran-msg"><div class="t3" style="color:var(--oro)">🎉 ¡GANARON EL DINERO RÁPIDO! 🎉</div></div>':''}</div>`;
     $('#bv').textContent = P.total;
@@ -4220,7 +4442,7 @@ function iniciarMovil(rol, codigoIni){
   function sonar(m){
     if(!oigo()||S?.pausa)return;
     const tarde=Date.now()+(conn?.desfase||0)-m.h;if(tarde>3000)return;
-    if(m.k==='voz'){if(miSonido||S.sonCel!==1)hablar(String(m.x||'').slice(0,600),{cortar:!!m.cortar,demora:Math.max(0,(m.demora||0)-tarde),prueba:''});return}
+    if(m.k==='voz'){if(miSonido||S.sonCel!==1)hablar(String(m.x||'').slice(0,600),{cortar:!!m.cortar,demora:Math.max(0,(m.demora||0)-tarde),prueba:'',vel:VELOCIDADES.some(v=>v[0]===m.vel)?m.vel:1});return}
     if(Object.hasOwn(sfx,m.k))sfx[m.k]();
   }
   const soloLocal=rol==='conductor'&&params.get('local')==='1',integrado=soloLocal&&params.get('integrado')==='1';
@@ -4297,6 +4519,12 @@ function iniciarMovil(rol, codigoIni){
       if(!enviar({t:'fotoJugadorInicio',id,pub:par.pub})){clearTimeout(op.timer);fotoOperacion=null;reject(Error('No hay conexión con el tablero.'))}
     });
   }
+  let fotoReusada=false;
+  function reusarFoto(){
+    if(fotoReusada||rol!=='jugador'||!S?.yo||S.fase!=='lobby'||S.fotoPropia||S.presencial||fotoOperacion)return;
+    fotoReusada=true;const x=leerLocal('cn-foto-mia',null);
+    if(x&&fotoValida(x.f)&&norm(x.n)===norm(S.yo.nombre))subirFotoJugador(x.f).catch(()=>{});
+  }
   async function responderClaveFotoJugador(m){
     const op=fotoOperacion;
     if(!op||op.id!==m.id||op.conn!==conn)return;
@@ -4311,6 +4539,7 @@ function iniciarMovil(rol, codigoIni){
     if(!m.ok){op.reject(Error(m.error||'No se pudo guardar.'));return}
     miFoto=op.foto;
     try{if(miFoto)sessionStorage.setItem('foto-jugador:'+codigo,miFoto);else sessionStorage.removeItem('foto-jugador:'+codigo)}catch{}
+    if(miFoto)store.set('cn-foto-mia',JSON.stringify({n:S?.yo?.nombre||nombre,f:miFoto}));else try{localStorage.removeItem('cn-foto-mia')}catch{}
     if(S)S.fotoPropia=!!miFoto;
     actualizarFotoJugador();op.resolve();
   }
@@ -4372,7 +4601,7 @@ function iniciarMovil(rol, codigoIni){
       if(S.msCuenta>0 && S.msCuenta<=3000)ultimoPulso=Math.ceil(S.msCuenta/1000);
     }
   }
-  setInterval(()=>{const el=$('#reloj-dr');if(el&&S?.dr?.restante!=null){const n=Math.max(0,Math.ceil((S.dr.restante-(Date.now()-recibido))/1000));el.textContent=n;el.classList.toggle('prisa',n<=5)}},200);
+  setInterval(()=>{const el=$('#reloj-dr');if(el&&S?.dr?.restante!=null){const n=Math.max(0,Math.ceil((S.dr.restante-(S.dr.quieto?0:Date.now()-recibido))/1000));el.textContent=n;el.classList.toggle('prisa',n<=5)}},200);
   function relojJugador(){
     const el=$('#reloj-jugador');if(!el||!S||S.pausa)return;
     const ms=Math.min(S.totalMs||1e9,Math.max(0,S.msCuenta-(Date.now()-recibido)));
@@ -4451,7 +4680,7 @@ function iniciarMovil(rol, codigoIni){
     conectar();
     setInterval(()=>{
       const t=$('#tiempo-remoto'),ms=S&&!S.pausa&&!S.final?(S.fase==='dr'?S.dr?.restante:['enf_resp','juego','robo'].includes(S.fase)?S.msCuenta:0):0;
-      const real=ms>0?Math.max(0,ms-Date.now()+recibido):0,queda=S?.fase!=='dr'&&S?.totalMs&&real>S.totalMs?S.totalMs:real;
+      const real=ms>0?Math.max(0,S?.fase==='dr'&&S.dr?.quieto?ms:ms-Date.now()+recibido):0,queda=S?.fase!=='dr'&&S?.totalMs&&real>S.totalMs?S.totalMs:real;
       if(t)t.textContent=ms>0?Math.ceil(queda/1000)+' s':S?.fase==='dr'&&S.dr?.agotado?'0 s':'';
       relojGrande(real>queda?0:queda);
     },100);
@@ -4620,7 +4849,7 @@ function iniciarMovil(rol, codigoIni){
     // Periodic resync recovers lost updates without replacing an active input.
     const firma=st=>JSON.stringify({...st,msCuenta:0,dr:st.dr?{...st.dr,restante:st.dr.restante==null?null:1}:null});
     const igual=antes&&mismaConn&&firma(antes)===firma(m);
-    S = m; recibido = Date.now();avisarSonido();anotarFoco(m,antes);anotarDestape(m,()=>{if(!S||S.pausa||S.fase!=='fin')return;if(rol==='visor')verTablero(S);else if(rol==='jugador')pintarJug()});
+    S = m; recibido = Date.now();avisarSonido();anotarFoco(m,antes);setTimeout(reusarFoto,400);anotarDestape(m,()=>{if(!S||S.pausa||S.fase!=='fin')return;if(rol==='visor')verTablero(S);else if(rol==='jugador')pintarJug()});
     if(rol==='jugador'){if(S.fase!=='lobby'&&dialogoJugador?.open)dialogoJugador.close();actualizarFotoJugador();}
     if(rol==='conductor'){actualizarCapturaPres();actualizarVistaConductora();}
     if(igual){if(pendiente)reenviarTexto();return}
@@ -4706,7 +4935,7 @@ function iniciarMovil(rol, codigoIni){
       pie='Entra desde tu celular en la sala '+esc(sala());
     }else if(s.fase==='dr'&&d){
       titulo='Dinero Rápido · '+d.total+' / '+d.meta;
-      contenido='<div class="publicas">'+d.filas.map((l,i)=>'<section><b>'+esc(d.nombres[i])+'</b>'+l.map(r=>'<div>'+(r?.txt?esc(r.txt)+' · '+r.pts:'—')+'</div>').join('')+'</section>').join('')+'</div>';
+      contenido=(d.pregunta?'<p class="tab-preg"><small>Pregunta '+(d.k+1)+' de 5</small>'+esc(d.pregunta)+'</p>':'')+'<div class="publicas">'+d.filas.map((l,i)=>'<section><b>'+esc(d.nombres[i])+'</b>'+l.map(r=>'<div>'+(r?.txt?esc(r.txt)+' · '+r.pts:'—')+'</div>').join('')+'</section>').join('')+'</div>';
       pie=d.agotado?'Tiempo terminado': 'Turno de '+esc(d.nombres[d.j-1]);
     }else if(s.fase==='enf')pie=s.reps.map((n,i)=>esc(n||s.equipos[i].nombre)).join(' vs ')+' · '+(s.salida===4?'Prepárense':s.salida||'¡YA!');
     else if(s.fase==='decide')pie=fam(s.control)+' · ¿Juegan o pasan?';
@@ -4752,7 +4981,7 @@ function iniciarMovil(rol, codigoIni){
   // Tablero dentro del celular del jugador, para cuando no hay TV.
   function tableroJugador(s){
     if(s.final||s.fase==='lobby')return '';
-    if(s.fase==='dr')return s.dr?'<section class="tab-cel"><header><b>Dinero Rápido</b><span>'+s.dr.total+' / '+s.dr.meta+'</span></header><div class="tab-dr">'+s.dr.filas.map((l,i)=>'<div><b class="'+(s.dr.j-1===i?'activo':'')+'">'+esc(s.dr.nombres[i])+'</b>'+l.map(r=>'<p class="'+(r?.txt?'vista':'')+'"><span>'+(r?.txt?esc(r.txt):'')+'</span><i>'+(r?.txt?r.pts:'—')+'</i></p>').join('')+'</div>').join('')+'</div></section>':'';
+    if(s.fase==='dr')return s.dr?'<section class="tab-cel"><header><b>Dinero Rápido</b><span>'+s.dr.total+' / '+s.dr.meta+'</span></header>'+(s.dr.pregunta?'<p class="tab-preg"><small>Pregunta '+(s.dr.k+1)+' de 5</small>'+esc(s.dr.pregunta)+'</p>':'')+'<div class="tab-dr">'+s.dr.filas.map((l,i)=>'<div><b class="'+(s.dr.j-1===i?'activo':'')+'">'+esc(s.dr.nombres[i])+'</b>'+l.map(r=>'<p class="'+(r?.txt?'vista':'')+'"><span>'+(r?.txt?esc(r.txt):'')+'</span><i>'+(r?.txt?r.pts:'—')+'</i></p>').join('')+'</div>').join('')+'</div></section>':'';
     if(s.fase==='enf')return s.soyRep?'':'<section class="tab-cel">'+caraACara(s)+'</section>';
     const eq=s.fase==='robo'?1-s.turno:s.fase==='enf_resp'?s.enfContesta:s.fase==='juego'?s.turno:s.fase==='decide'?s.control:null;
     const quien=s.fase==='fin'?'Respuestas':s.fase==='decide'?'Decide '+s.equipos[eq].nombre:(s.fase==='robo'?'Roba ':'Contesta ')+(s.quien?.nombre||s.equipos[eq]?.nombre||'');
@@ -4806,7 +5035,7 @@ function iniciarMovil(rol, codigoIni){
                 <div class="sub">Ponle nombre a tu familia:</div>
                 <input id="j-fam" maxlength="24" placeholder="Ej. Los Martínez" value="${esc(s.equipos[yo.eq].nombre)}">
                 <button class="btn oro" id="j-fam-ok">Guardar nombre</button>
-                <div class="sub">En el juego tú decides si juegan o pasan, y das la respuesta para robar.</div>`
+                <div class="sub">En el juego tú das la respuesta para robar.</div>`
               : lider && liderOn ? `<div class="sub">Líder de tu familia</div><div class="msg">👑 ${esc(lider)}</div><div class="sub">Pone el nombre de la familia y toma las decisiones en el juego.</div>`
               : `<div class="sub">${lider ? `Su líder (${esc(lider)}) no está conectado.` : 'Tu familia todavía no tiene líder.'}</div><button class="btn oro" id="j-lider">👑 Quiero ser el líder</button>`}
           </div>
@@ -4936,7 +5165,7 @@ function iniciarMovil(rol, codigoIni){
   const ajustes=document.createElement('dialog');
   ajustes.id='panel-ajustes'; document.body.append(ajustes);
   const botonAjustes='<button class="configurar" type="button">⚙ Ajustes</button>';
-  let rapidoCond=rol==='conductor'&&store.get('cn-rapido')==='1';
+  let rapidoCond=rol==='conductor'&&store.get('cn-rapido')!=='0';
   const barraMando=()=>'<div class="barra-mando">'+botonAjustes+'<button type="button" id="rapido-cond" aria-pressed="'+rapidoCond+'">'+(rapidoCond?'Vista completa':'⚡ Control rápido')+'</button></div>';
   function configurarMandoRapido(){
     mw.classList.toggle('mando-rapido',rapidoCond);
@@ -4962,7 +5191,9 @@ function iniciarMovil(rol, codigoIni){
       <button type="button" id="preguntas">Editar preguntas y respuestas</button>
       <h3>Tiempo en segundos</h3>
       ${['Cara a cara','Turno normal','Robo','Dinero Rápido · 1','Dinero Rápido · 2'].map((n,i)=>`<label>${n}<input type="number" inputmode="numeric" required min="1" max="180" value="${o.tiempos[i]}"></label>`).join('')}
-      <small>De 1 a 180 segundos. Se aplica al próximo conteo. El reloj inicia solo. Si se acaba sin respuesta, se marca un fallo. Puedes detenerlo para aceptar una respuesta en persona.</small>
+      <small>De 1 a 180 segundos. Se aplica al próximo conteo.</small>
+      <h3>Ritmo y reglas</h3>
+      ${reglasFormulario(o.reglas||reglas,S.relojManual)}
       <h3>Sonido en los celulares</h3>
       <select id="son-cel" aria-label="Sonido en los celulares de los participantes">${['No, solo en la pantalla principal','Solo efectos','Efectos y voz'].map((t,i)=>`<option value="${i}" ${i===(S.sonCel||0)?'selected':''}>${t}</option>`).join('')}</select>
       <small>Cada participante puede silenciar el suyo con el botón 🔊.</small>
@@ -4974,7 +5205,7 @@ function iniciarMovil(rol, codigoIni){
       <small>${o.sintesis?'Voz actual · '+esc(o.actual)+'. Toca la TV una vez para activar el audio.':'Esta TV no admite lectura en voz alta.'}</small>
       <button type="button" id="oir" ${o.sintesis?'':'disabled'}>Probar voz en la TV</button>
       <label>Efectos de sonido<input id="efectos" type="checkbox" ${o.sonido?'checked':''}></label>
-      <label>Música ambiental<input id="musica" type="checkbox" ${o.audio?.activa?'checked':''}></label>
+      <label>Villancicos de fondo<input id="musica" type="checkbox" ${o.audio?.activa?'checked':''}></label>
       ${[['Voz','voz',.95],['Efectos','efectos',.65],['Música','musica',.24]].map(([n,k,def])=>'<label>Volumen '+n+'<input aria-label="Volumen '+n+'" id="vol-'+k+'" type="range" min="0" max="100" value="'+Math.round(100*(o.audio?.[k]??def))+'"></label>').join('')}
       <button type="submit" class="aplicar">Guardar ajustes</button>
       <button type="button" data-op="lobby" ${S.campeon!==null?'hidden':''}>Mostrar QR y jugadores</button>
@@ -4990,7 +5221,7 @@ function iniciarMovil(rol, codigoIni){
     $('#salir').onclick=()=>ajustes.close();
     $('#son-cel').onchange=e=>acc('sonCel',{n:+e.target.value});
     ajustes.querySelectorAll('[data-son]').forEach(b=>b.onclick=()=>acc('probarSon',{k:b.dataset.son}));
-    $('#oir').onclick=()=>pedir({t:'probar',nombre:$('#voces').value});
+    $('#oir').onclick=()=>pedir({t:'probar',nombre:$('#voces').value,vel:+ajustes.querySelector('[name=rg-vel]').value});
     $('#aj-temas').onclick=()=>{ajustes.close();elegirTemas(S,m=>acc(m.a,m))};
     $('#preguntas').onclick=()=>pedir({t:'banco'});
     ajustes.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{
@@ -4999,9 +5230,20 @@ function iniciarMovil(rol, codigoIni){
       if(a==='lobby'&&S.fase!=='lobby'&&!confirm('¿Salir de la ronda y volver a la sala?'))return;
       ajustes.close();acc(a);
     });
-    $('#preferencias').onsubmit=e=>{e.preventDefault();pedir({t:'opciones',tiempos:[...ajustes.querySelectorAll('input[type=number]')].map(x=>+x.value),voz:$('#locucion').checked,sonido:$('#efectos').checked,nombre:$('#voces').value,audio:{activa:$('#musica').checked,voz:+$('#vol-voz').value/100,efectos:+$('#vol-efectos').value/100,musica:+$('#vol-musica').value/100}})};
+    $('#preferencias').onsubmit=e=>{e.preventDefault();pedir({t:'opciones',...leerReglasForm(ajustes),tiempos:[...ajustes.querySelectorAll('input[type=number]')].map(x=>+x.value),voz:$('#locucion').checked,sonido:$('#efectos').checked,nombre:$('#voces').value,audio:{activa:$('#musica').checked,voz:+$('#vol-voz').value/100,efectos:+$('#vol-efectos').value/100,musica:+$('#vol-musica').value/100}})};
   }
   function pintarCuenta(){
+    const barra=$('#c-tiempo');
+    if(barra&&S){
+      const ms=(S.msCuenta||0)-(Date.now()-recibido),modo=S.vencido||S.msCuenta>0&&ms<=0?'fin':S.msCuenta>0?'corre':'quieto';
+      if(barra.dataset.modo!==modo){barra.dataset.modo=modo;
+        barra.innerHTML=modo==='corre'?'<b></b><button type="button">✋ Ya contestó<small>para el reloj y busca con calma</small></button>':
+          modo==='fin'?'<p><strong>⏰ Se acabó el tiempo</strong>¿Alcanzó a contestar? Toca su respuesta: sí cuenta. Si no, toca ✕.</p>':
+          '<p><strong>⏸ Reloj parado</strong>Toca la respuesta cuando la encuentres.</p><button type="button">▶ '+(S.relojManual?'Iniciar':'Reiniciar')+' reloj</button>';
+        const b=barra.querySelector('button');if(b)b.onclick=()=>acc(modo==='corre'?'detener':'cuenta',modo==='corre'?{turnoId:S.turnoId}:{});
+      }
+      if(modo==='corre'){const n=Math.max(0,Math.ceil(Math.min(S.totalMs||1e9,ms)/1000)),x=barra.querySelector('b');x.textContent=n;x.classList.toggle('prisa',n<=3)}
+    }
     const el=$('#segundos');
     if(!el)return;
     const seg=Math.max(0,Math.ceil(Math.min(S.totalMs||1e9,(S.msCuenta||0)-(Date.now()-recibido))/1000));
@@ -5045,8 +5287,8 @@ function iniciarMovil(rol, codigoIni){
         botones = `<div class="fila-btn"><button class="btn verde" data-a="decidir" data-jugar="1">▶ Juegan</button><button class="btn gris" data-a="decidir" data-jugar="0">↪ Pasan</button></div>`; break;
       case 'juego': fase = `🎤 ¿Qué contestó <b>${s.quien ? esc(s.quien.nombre) : fam(s.turno)}</b> (${fam(s.turno)})?<br><span style="font-weight:700;font-size:14px">Taches: ${'✕'.repeat(s.taches)||'ninguno'} (${s.taches}/${s.limite}). ${s.subita?'Un fallo abre el robo.':'Al tercero, la otra familia roba.'}</span>`; break;
       case 'robo': fase = `🦹 ROBO: ¿qué contestó <b>${s.quien ? esc(s.quien.nombre) : fam(1-s.turno)}</b> (${fam(1-s.turno)})?<br><span style="font-weight:700;font-size:14px">Si está en el tablero se llevan los ${s.banco} puntos; si no, se los queda ${fam(s.turno)}.</span>`; break;
-      case 'fin': fase = s.campeon!==null ? `🏆 ${fam(s.campeon)} ganó ${s.subita?'en muerte súbita':'con '+s.equipos[s.campeon].pts+' puntos'}. ${s.dr?.completos?.every(Boolean)?'Dinero Rápido terminado.':'¡Vamos al Dinero Rápido!'}` : `⭐ ${fam(s.ganoRonda)} se llevó ${s.banco} puntos. Puedes voltear las que faltaron.`;
-        botones = `<button class="btn oro" data-a="mostrarResto">👀 Mostrar respuestas que faltaron</button>
+      case 'fin': fase = s.campeon!==null ? `🏆 ${fam(s.campeon)} ganó ${s.subita?'en muerte súbita':'con '+s.equipos[s.campeon].pts+' puntos'}. ${s.dr?.completos?.every(Boolean)?'Dinero Rápido terminado.':'¡Vamos al Dinero Rápido!'}` : `⭐ ${fam(s.ganoRonda)} se llevó ${s.banco} puntos.${s.revel.every(Boolean)?'':' La TV va diciendo las que faltaron.'}`;
+        botones = `<button class="btn oro" data-a="mostrarResto">👀 Mostrar todas de una vez</button>
           ${s.espera?`<div class="preparados ${s.espera.todos?'completo':''}">
           ${s.espera.total?s.espera.listos+' de '+s.espera.total+' listos':s.presencial?'Confirma que las familias estén listas':'Sin celulares conectados'}
           ${[0,1].map(eq=>{const grupo=s.confirmaciones.filter(j=>j.eq===eq);return grupo.length?`<small><b>${fam(eq)}</b> · ${grupo.map(j=>(j.ok?'✓ ':'… ')+esc(j.nombre)).join(' · ')}</small>`:''}).join('')}
@@ -5075,11 +5317,11 @@ function iniciarMovil(rol, codigoIni){
       ${['lobby','fin'].includes(s.fase)?`<button id="c-temas" class="btn oro">Categorías · ${esc(resumenTemas(s.temas))}</button>`:''}
       ${accionArriba?botones:''}
       ${califica&&s.presencial&&!s.dice&&!rapidoCond?`<div class="c-captura"><p><b>¿Ya respondió?</b>Captura lo que dijo o elige directamente una respuesta.</p><button class="btn oro" id="capturar-pres">🎙 Registrar</button></div>`:''}
-      ${califica ? `<div class="c-resp">${resp}</div>
+      ${califica ? `${s.dice?'':'<div class="c-tiempo" id="c-tiempo"></div>'}<div class="c-resp">${resp}</div>
         <div class="pie-mando">
-        ${rapidoCond?'<div class="fila-btn">'+(s.presencial&&!s.dice?'<button class="btn oro" id="capturar-pres">🎙 Registrar</button>':'')+(s.deshacer?'<button class="btn gris" data-a="deshacer">↶ Deshacer</button>':'')+'</div>':''}
+        ${rapidoCond?'<div class="fila-btn">'+(s.presencial&&!s.dice?'<button class="btn oro" id="capturar-pres">🎙 Registrar</button>':'')+(s.deshacer?'<button class="btn gris" data-a="deshacer">↶ Deshacer</button>':'')+'<button class="btn gris" data-a="leer">🗣 Leer</button></div>':''}
         <button class="btn" data-a="tache">✕ No está en el tablero</button>
-        <div class="fila-btn"><button class="btn gris" id="segundos" data-a="cuenta" ${s.dice?'disabled':''}>Contar</button>${s.cuenta?'<button class="btn gris" data-a="detener">'+(s.presencial?'Ya respondió':'Detener')+'</button>':''}<button class="btn gris" data-a="leer">Leer pregunta</button></div></div>`
+        <div class="fila-btn" ${rapidoCond?'hidden':''}><button class="btn gris" id="segundos" data-a="cuenta" ${s.dice?'disabled':''}>Contar</button><button class="btn gris" data-a="leer">Leer pregunta</button></div></div>`
       : enJuego ? `<div class="c-sec">${s.fase==='fin'?'Toca para voltear las que faltaron':'Respuestas (solo tú las ves)'}</div><div class="c-resp">${resp}</div>
         ${s.fase==='enf' ? `<button class="btn gris" data-a="leer">🗣️ Leer pregunta</button>` : ''}` : ''}
       ${accionArriba?'':botones}
@@ -5128,7 +5370,7 @@ function iniciarMovil(rol, codigoIni){
 
   function pintarCondReloj(){
     const r=$('#c-reloj'),d=S?.dr;if(!r||!d||d.restante==null)return;
-    const n=Math.ceil(Math.max(0,d.restante-(Date.now()-recibido))/1000);r.textContent=n;r.classList.toggle('prisa',n<=5);
+    const n=Math.ceil(Math.max(0,d.restante-(d.quieto?0:Date.now()-recibido))/1000);r.textContent=n;r.classList.toggle('prisa',n<=5);
   }
   setInterval(() => { if (rol==='conductor' && S && S.fase==='dr') pintarCondReloj(); }, 250);
 
@@ -5139,57 +5381,64 @@ function iniciarMovil(rol, codigoIni){
     const j=d.j, c=j-1, full=s.drFull||[[],[]], n1=d.nombres[0], n2=d.nombres[1], yo=d.nombres[c];
     const clave=s.codigo+'|'+j+'|'+s.drQ.map(q=>q.p).join('|');if(drPaso.clave!==clave)drPaso={clave,k:0,corrige:null,pend:{}};
     const mias=[0,1,2,3,4].map(k=>full[c]?.[k]||null),corre=d.restante!=null;
-    mias.forEach((x,k)=>{if(x||Date.now()-(drPaso.pend[k]||0)>2500)delete drPaso.pend[k]});
+    mias.forEach((x,k)=>{if(x||drPaso.pend[k]&&Date.now()-(drPaso.pend[k]||0)>2500)delete drPaso.pend[k]});
     const lista=k=>mias[k]||drPaso.pend[k],faltan=[0,1,2,3,4].filter(k=>!lista(k)),vistas=mias.filter(x=>x?.vis).length;
     const terminado=d.completos?.every(Boolean),completo=d.completos?.[c];
     const paso=completo?'fin':drPaso.corrige!=null?'anotar':corre||d.agotado&&faltan.length?'anotar':!faltan.length?'destapar':'preparar';
     const suma=l=>(l||[]).reduce((t,x)=>t+(x?.vis?x.pts:0),0),adelante=(k,saltar)=>{const f=[1,2,3,4,5].map(i=>(k+i)%5).filter(i=>!lista(i)&&i!==k);return f.length?f[0]:k};
     if(paso==='anotar'&&drPaso.corrige==null&&lista(drPaso.k)&&faltan.length)drPaso.k=adelante(drPaso.k);
+    if(corre&&drPaso.corrige==null&&!Object.keys(drPaso.pend).length&&!mias[d.k])drPaso.k=d.k;
     const pasos=['preparar','anotar','destapar'],nPaso=paso==='fin'?3:pasos.indexOf(paso);
     let cuerpo='';
     if(paso==='preparar')cuerpo=`
-      <div class="drg-aviso">${j===1?`🚪 Pide a <b>${esc(n2)}</b> que salga y no escuche.`:`📣 Llama a <b>${esc(n2)}</b>. Las respuestas de ${esc(n1)} están tapadas.`}</div>
-      <button class="btn verde drg-gran" id="dr-t">▶ Empezar<small>${d.durac} segundos · lee las 5 preguntas rápido</small></button>
-      <div class="drg-lista"><div class="drg-cab"><b>Las 5 preguntas</b>${j===1?'<button data-cambia="">🎲 Cambiar todas</button>':''}</div>${s.drQ.map((q,k)=>`<div class="drg-fila"><i>${k+1}</i><span>${esc(q.p)}</span>${j===1?`<button data-cambia="${k}" aria-label="Cambiar la pregunta ${k+1}">🎲</button>`:''}</div>`).join('')}</div>`;
+      <div class="drg-aviso">${j===1?`🚪 <b>${esc(n2)}</b> sale y no escucha. Pasa <b>${esc(n1)}</b>.`:`📣 Entra <b>${esc(n2)}</b>. En la TV están tapadas las respuestas de ${esc(n1)}.`}</div>
+      <button class="btn verde drg-gran" id="dr-t">▶ Empezar<small>${d.durac} segundos · las preguntas salen en la TV</small></button>
+      <button class="btn gris" data-a2="dr_voz" aria-pressed="${!!d.drVoz}">🗣 ${d.drVoz?'La voz lee las preguntas':'Tú lees las preguntas'} · cambiar</button>
+      <details class="drg-mas drg-ver"><summary>Ver ${j===1?'o cambiar ':''}las 5 preguntas</summary><div class="drg-lista">${j===1?'<div class="drg-cab"><button data-cambia="">🎲 Cambiar todas</button></div>':''}${s.drQ.map((q,k)=>`<div class="drg-fila"><i>${k+1}</i><span>${esc(q.p)}</span>${j===1?`<button data-cambia="${k}" aria-label="Cambiar la pregunta ${k+1}">🎲</button>`:''}</div>`).join('')}</div></details>`;
     else if(paso==='anotar'){
       const k=drPaso.corrige??drPaso.k,q=s.drQ[k],otro=c===1?full[0]?.[k]:null,mio=mias[k];
       cuerpo=`
-      <div class="drg-tiempo"><div id="c-reloj" class="${corre?'':'quieto'}">${corre?'':d.agotado?'¡Tiempo!':''}</div><div class="drg-puntos">${[0,1,2,3,4].map(i=>`<button data-ir="${i}" class="${i===k?'aqui':''} ${lista(i)?'lista':''}" aria-label="Pregunta ${i+1}${lista(i)?', anotada':''}">${lista(i)&&i!==k?'✓':i+1}</button>`).join('')}</div></div>
-      <div class="drg-preg">${esc(q.p)}</div>
+      ${corre?`<div class="drg-tiempo"><div id="c-reloj" class="${d.quieto?'pausa':''}"></div><button class="drg-alto ${d.quieto?'sigue':''}" data-pausa="${d.quieto?0:1}">${d.quieto?'▶ Seguir el reloj<small>o toca la respuesta y sigue solo</small>':'✋ Ya contestó<small>para el reloj mientras la buscas</small>'}</button></div>`:drPaso.corrige!=null?'<div class="drg-aviso">✏️ Corrige esta respuesta.</div>':'<div class="drg-aviso">⏰ <b>Se acabó el tiempo.</b> Anota lo que sí alcanzó a decir. Lo demás, sin respuesta.</div>'}
+      <div class="drg-preg"><small>Pregunta ${k+1} de 5</small>${esc(q.p)}</div>
+      <div class="drg-guia">👇 Toca lo que contestó <b>${esc(yo)}</b></div>
       <div class="drg-ops">${q.r.map((r,i)=>{const rep=otro&&otro.i===i;return `<button class="${mio?.i===i?'sel':''} ${rep?'rep':''}" data-dq="${k}" data-di="${i}"><span>${esc(r.txt)}</span><b>${rep?'Repetida':r.pts}</b></button>`}).join('')}</div>
-      <div class="drg-otras">${drPaso.corrige!=null?`<button data-escribe="${k}">✏️ Otra<small>escribir · 0 puntos</small></button>`:`<button data-dq="${k}" data-di="-1">✕ No está<small>0 puntos</small></button>`}${drPaso.corrige!=null?'<button data-cancela>Dejar igual</button>':corre?`<button data-salta="${k}" ${faltan.length<2?'disabled':''}>↪ Pasó<small>vuelve al final</small></button>`:'<button data-a2="dr_faltan">Las que faltan<small>sin respuesta</small></button>'}</div>`;
+      <div class="drg-otras">${drPaso.corrige!=null?`<button data-escribe="${k}">✏️ Otra<small>escribir · 0 puntos</small></button>`:`<button data-dq="${k}" data-di="-1">✕ No está<small>0 puntos</small></button>`}${drPaso.corrige!=null?'<button data-cancela>Dejar igual</button>':corre?`<button data-salta="${k}" ${faltan.length<2?'disabled':''}>↪ Pasó<small>vuelve al final</small></button>`:'<button data-a2="dr_faltan">Terminar<small>lo demás, sin respuesta</small></button>'}</div>
+      <div class="drg-puntos">${[0,1,2,3,4].map(i=>`<button data-ir="${i}" class="${i===k?'aqui':''} ${lista(i)?'lista':''}" aria-label="Pregunta ${i+1}${lista(i)?', anotada':''}">${lista(i)&&i!==k?'✓':i+1}</button>`).join('')}</div>`;
     }else if(paso==='destapar'){
-      const k=mias.findIndex(x=>!x.vis),x=mias[k];
+      const k=mias.findIndex(x=>!x.vis);
       cuerpo=`
-      <button class="btn oro drg-gran" data-dv="${k}">📺 Destapar la ${k+1}<small>${esc(x.txt)} · ${x.pts} puntos</small></button>
-      <div class="drg-lista"><div class="drg-cab"><b>Respuestas de ${esc(yo)}</b><button data-a2="dr_revtodo">Destapar todas</button></div>${s.drQ.map((q,i)=>`<div class="drg-fila ${mias[i].vis?'vista':i===k?'sigue':''}"><i>${i+1}</i><span><small>${esc(q.p)}</small><b>${esc(mias[i].txt)}</b></span><em>${mias[i].vis?mias[i].pts:''}</em>${mias[i].vis?'':`<button data-corrige="${i}" aria-label="Corregir la ${i+1}">✏️</button>`}</div>`).join('')}</div>`;
+      <button class="btn oro drg-gran" data-a2="dr_auto">📺 Mostrar respuestas<small>se destapan solas, una por una, en la TV</small></button>
+      <div class="drg-lista"><div class="drg-cab"><b>Lo que contestó ${esc(yo)}</b></div>${s.drQ.map((q,i)=>`<div class="drg-fila ${mias[i].vis?'vista':i===k?'sigue':''}"><i>${i+1}</i><span><small>${esc(q.p)}</small><b>${esc(mias[i].txt)}</b></span><em>${mias[i].pts}</em>${mias[i].vis?'':`<button data-corrige="${i}" aria-label="Corregir la ${i+1}">✏️</button>`}</div>`).join('')}</div>`;
     }else if(!terminado){
       const sig=j===1?2:1;
       cuerpo=`<div class="drg-res"><small>${esc(yo)} hizo</small><strong>${suma(full[c])}</strong><span>${d.gano?'¡Ya llegaron a la meta!':'Faltan '+(d.meta-d.total)+' puntos'}</span></div>
       <button class="btn verde drg-gran" data-dj="${sig}">Sigue ${esc(d.nombres[sig-1])} →</button>`;
     }else cuerpo=`<div class="drg-res ${d.gano?'gano':''}"><small>${d.gano?'🎉 ¡Ganaron el Dinero Rápido!':'Terminaron con'}</small><strong>${d.total}</strong><span>${esc(n1)}: ${suma(full[0])} · ${esc(n2)}: ${suma(full[1])}</span></div>${controlesFinales(s)}`;
-    const abierto=mw.querySelector('.drg-mas')?.open;
+    const abierto=mw.querySelector('.drg-fin')?.open,abiertoVer=mw.querySelector('.drg-ver')?.open;
     mw.innerHTML=`${barraMando()}
       <div class="drg-top"><div><small>💰 Dinero Rápido · finalista ${j} de 2</small><strong>${esc(yo)}</strong></div><div class="drg-total"><b>${d.total}</b><small>de ${d.meta}</small></div></div>
-      <div class="drg-pasos" aria-label="Paso ${Math.min(3,nPaso+1)} de 3">${['Preparar','Anotar','Destapar'].map((t,i)=>`<span class="${i<nPaso?'hecho':i===nPaso?'aqui':''}">${i<nPaso?'✓ ':''}${t}</span>`).join('')}</div>
+      <div class="drg-pasos" aria-label="Paso ${Math.min(3,nPaso+1)} de 3">${['1 · Empezar','2 · Contestar','3 · Mostrar'].map((t,i)=>`<span class="${i<nPaso?'hecho':i===nPaso?'aqui':''}">${i<nPaso?'✓ ':''}${t}</span>`).join('')}</div>
       ${cuerpo}
-      <details class="drg-mas" ${abierto?'open':''}><summary>Más opciones</summary>
-        ${corre?'<button class="btn gris" data-a2="dr_parar">Detener el tiempo</button>':d.agotado&&!vistas?'<button class="btn gris" id="dr-otra-vez">↻ Volver a correr el tiempo</button>':''}
+      <details class="drg-mas drg-fin" ${abierto?'open':''}><summary>Más opciones</summary>
+        ${paso==='destapar'?`<button class="btn gris" data-dv="${mias.findIndex(x=>!x.vis)}">Destapar solo la ${mias.findIndex(x=>!x.vis)+1}</button><button class="btn gris" data-a2="dr_revtodo">Destapar todas de golpe</button>`:''}
+        ${corre?'<button class="btn gris" data-a2="dr_parar">Terminar el tiempo ya</button>':d.agotado&&!vistas?'<button class="btn gris" id="dr-otra-vez">↻ Volver a correr el tiempo</button>':''}
         <button class="btn gris" data-dj="${3-j}" ${corre?'disabled':''}>Cambiar a ${esc(d.nombres[2-j])}</button>
         ${j===2&&!completo?'<button class="btn gris" data-a2="dr_repetida">🔁 Sonar «repetida»</button>':''}
         <button class="btn gris" data-a2="dr_tapar" ${corre?'disabled':''}>${d.tapar1?'👀 Destapar':'🙈 Tapar'} respuestas de ${esc(n1)}</button>
         ${terminado?'':controlesFinales(s)}
         <button class="btn gris" data-a2="dr_salir">↩ Salir del Dinero Rápido</button></details>
       <div class="estado-con" id="ec"></div>`;
+    if(abiertoVer&&mw.querySelector('.drg-ver'))mw.querySelector('.drg-ver').open=true;
     con(conTxt, conMal);configurarMandoRapido();pintarCondReloj();
     mw.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(b.dataset.a==='revancha'&&!confirm(revanchaMensaje(s)))return;acc(b.dataset.a)});
     mw.querySelectorAll('[data-dj]').forEach(b=>b.onclick=()=>acc('dr_jugador',{j:+b.dataset.dj}));
     mw.querySelectorAll('[data-cambia]').forEach(b=>b.onclick=()=>acc('dr_cambiar',b.dataset.cambia===''?{}:{k:+b.dataset.cambia}));
     for(const id of ['#dr-t','#dr-otra-vez'])if($(id))$(id).onclick=()=>acc('dr_tiempo');
-    mw.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>{const k=+b.dataset.ir;if(drPaso.corrige!=null||lista(k))drPaso.corrige=k;else drPaso.k=k;pintarCondDR()});
+    mw.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>{const k=+b.dataset.ir;if(drPaso.corrige!=null||lista(k))drPaso.corrige=k;else{drPaso.k=k;if(corre)acc('dr_ver',{q:k})}pintarCondDR()});
+    mw.querySelectorAll('[data-pausa]').forEach(b=>b.onclick=()=>acc('dr_pausa',{on:b.dataset.pausa==='1'}));
     mw.querySelectorAll('[data-corrige]').forEach(b=>b.onclick=()=>{drPaso.corrige=+b.dataset.corrige;pintarCondDR()});
     mw.querySelectorAll('[data-cancela]').forEach(b=>b.onclick=()=>{drPaso.corrige=null;pintarCondDR()});
-    mw.querySelectorAll('[data-salta]').forEach(b=>b.onclick=()=>{drPaso.k=adelante(+b.dataset.salta);pintarCondDR()});
+    mw.querySelectorAll('[data-salta]').forEach(b=>b.onclick=()=>{const k=+b.dataset.salta;drPaso.k=adelante(k);drPaso.pend[-1]=Date.now();setTimeout(()=>delete drPaso.pend[-1],700);acc('dr_saltar',{q:k});pintarCondDR()});
     mw.querySelectorAll('[data-dq]').forEach(b=>b.onclick=()=>{
       const q=+b.dataset.dq,i=+b.dataset.di;
       acc('dr_asignar',{j,q,i,txt:i===-1?'Otra respuesta':''});
